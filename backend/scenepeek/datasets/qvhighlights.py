@@ -3,7 +3,9 @@ moment windows. Annotations are the `highlight_{train,val}_release.jsonl` files 
 moment_detr release, placed under `--dir`; videos are fetched with yt-dlp on demand."""
 
 import json
+import os
 import shutil
+import signal
 import subprocess
 from collections.abc import Iterable
 from pathlib import Path
@@ -71,6 +73,10 @@ class QVHighlights:
             "--quiet",
             "--no-warnings",
             "--no-playlist",
+            "--socket-timeout",
+            "30",
+            "--retries",
+            "3",
             "-f",
             "bv*[height<=480][ext=mp4]+ba[ext=m4a]/b[height<=480][ext=mp4]/b[height<=480]",
             "--download-sections",
@@ -82,9 +88,20 @@ class QVHighlights:
             str(dest),
             video.source_url,
         ]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+        # yt-dlp hands the section download to ffmpeg; a stalled stream would otherwise hang the
+        # worker forever, because a plain timeout kills yt-dlp but not the ffmpeg it spawned
+        proc = subprocess.Popen(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True
+        )
+        try:
+            out, err = proc.communicate(timeout=600)
+        except subprocess.TimeoutExpired:
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.communicate()
+            dest.unlink(missing_ok=True)
+            raise RuntimeError(f"yt-dlp stalled for 10 minutes on {video.external_id}") from None
         if proc.returncode != 0 or not dest.exists():
-            err = (proc.stderr or proc.stdout)[-2000:]
+            err = (err or out)[-2000:]
             if any(m in err.lower() for m in _UNAVAILABLE_MARKERS):
                 raise Unavailable(err)
             raise RuntimeError(f"yt-dlp failed: {err}")
