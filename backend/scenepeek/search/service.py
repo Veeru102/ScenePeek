@@ -304,7 +304,7 @@ async def _localized(s, hits, seg_rows, videos, qv, cfg: SearchConfig, opts: Sea
             vals = [(a, b, rr[i]) for i, _, a, b, _ in vsegs if i in rr]
             floor = min((v for *_, v in vals), default=0.0)
             ev["rerank"] = _paint(ts, vals, floor)
-        for sp in localize(ts, ev, cfg.localize_evidence, cfg.span_delta, per_video):
+        for sp in localize(ts, ev, cfg.localize_evidence, cfg.span_delta, per_video, gate=cfg.localize_gate):
             cands.append(
                 ((vnorm + cfg.localize_mix * sp.score, sp.score), vid, sp.start_s, sp.end_s, sp.score, None)
             )

@@ -72,6 +72,14 @@ def zscore(x: np.ndarray) -> np.ndarray:
     return (x - x.mean()) / sd if sd > 1e-9 else np.zeros_like(x)
 
 
+def sharpness(c: np.ndarray) -> float:
+    """How much one moment stands out: (smoothed peak - median) / std. A transcript that matches
+    the query in one place scores high; an unrelated one (most QVHighlights vlogs) stays flat."""
+    s = np.convolve(c, _KERNEL, mode="same")
+    sd = float(c.std())
+    return float((s.max() - np.median(s)) / sd) if sd > 1e-9 else 0.0
+
+
 def localize(
     ts: np.ndarray,
     curves: dict[str, np.ndarray],
@@ -79,12 +87,17 @@ def localize(
     delta: float,
     k: int,
     step: float = 1.0,
+    gate: str = "none",
 ) -> list[Span]:
     """Spans for one video. `curves` are per-second evidence aligned with `ts` (seconds, ascending).
-    One curve with weight 1 is used raw (the measured method); several are z-scored and mixed."""
+    One curve with weight 1 is used raw (the measured method); several are z-scored and mixed.
+    gate="sharpest" keeps only the curve whose peak stands out most (evidence selection, no weights)."""
     active = {m: c for m, c in curves.items() if weights.get(m, 0.0) > 0 and c.size == ts.size}
     if not active or ts.size == 0:
         return []
+    if gate == "sharpest" and len(active) > 1:
+        best = max(active, key=lambda m: sharpness(active[m]))
+        active = {best: active[best]}
     if len(active) == 1:
         sim = next(iter(active.values()))
     else:

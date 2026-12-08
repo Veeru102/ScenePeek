@@ -192,3 +192,22 @@ def test_embed_span_timestamps_and_boundary(monkeypatch, tmp_path):
     ts, vecs = dense.embed_span("v", 1, 60.0, 120.0)
     assert ts[0] == 60.0 and ts[-1] == 119.0 and len(ts) == 60 and vecs.shape == (60, 768)
     assert not (tmp_path / "dense").exists()  # sampled frames are not left behind
+
+
+def test_sharpest_gate_picks_the_curve_with_a_clear_peak():
+    ts = np.arange(120.0)
+    rng = np.random.default_rng(0)
+    flat_vis = rng.normal(0, 0.01, 120).astype(np.float32)  # frames say nothing
+    txt = np.zeros(120, dtype=np.float32)
+    txt[30:40] = 0.8  # one segment of transcript matches the query
+    best = loc.localize(
+        ts, {"visual": flat_vis, "text": txt}, {"visual": 1, "text": 1}, 0.5, 5, gate="sharpest"
+    )[0]
+    assert abs(best.start_s - 30) <= 2 and abs(best.end_s - 40) <= 2
+    vis = np.zeros(120, dtype=np.float32)
+    vis[80:95] = 0.3
+    noisy_txt = rng.normal(0, 0.05, 120).astype(np.float32)  # unrelated speech: no clear peak
+    best = loc.localize(
+        ts, {"visual": vis, "text": noisy_txt}, {"visual": 1, "text": 1}, 0.5, 5, gate="sharpest"
+    )[0]
+    assert abs(best.start_s - 80) <= 2
