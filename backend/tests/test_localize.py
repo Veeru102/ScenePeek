@@ -169,3 +169,26 @@ def test_dense_lane_maps_nearest_seconds_to_their_segments(engine, test_db_url, 
     res = asyncio.run(go())
     assert res.lanes_run == ["dense"]
     assert {(h.video.id, h.start_s) for h in res.hits[:2]} == {(a, 100.0), (a, 110.0)}
+
+
+def test_embed_span_timestamps_and_boundary(monkeypatch, tmp_path):
+    from PIL import Image
+
+    from scenepeek.pipeline import dense
+
+    def fake_sample(src, out_dir, start, end, fps, width):
+        paths = []
+        for i in range(int(end - start) + 1):  # ffmpeg may emit one frame on the end boundary
+            p = out_dir / f"f_{i:05d}.jpg"
+            Image.new("RGB", (8, 8)).save(p)
+            paths.append(p)
+        return paths
+
+    monkeypatch.setattr(dense.media, "cached", lambda *a, **k: tmp_path / "web.mp4")
+    monkeypatch.setattr(dense.media, "workdir", lambda *a: tmp_path / "dense")
+    (tmp_path / "dense").mkdir()
+    monkeypatch.setattr(dense.media, "sample_frames", fake_sample)
+    monkeypatch.setattr(dense.siglip, "embed_images", lambda ims: np.ones((len(ims), 768), dtype=np.float32))
+    ts, vecs = dense.embed_span("v", 1, 60.0, 120.0)
+    assert ts[0] == 60.0 and ts[-1] == 119.0 and len(ts) == 60 and vecs.shape == (60, 768)
+    assert not (tmp_path / "dense").exists()  # sampled frames are not left behind
