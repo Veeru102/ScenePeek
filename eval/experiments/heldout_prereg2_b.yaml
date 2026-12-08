@@ -1,0 +1,31 @@
+# SEALED. Pre-registration 2 (eval/PROTOCOL.md). Frozen: do not edit.
+dataset: qvhighlights
+split: val
+scope: corpus
+limit: 10
+tolerance_s: 3.0
+subset:
+  videos_file: eval/subsets/qvh_val_heldout_150.txt
+corpus:
+- dataset: qvhighlights
+  split: val
+  videos_file: eval/subsets/qvh_val_heldout_150.txt
+- dataset: qvhighlights
+  split: val
+  videos_file: eval/subsets/qvh_val_150.txt
+- dataset: qvhighlights
+  split: train
+- dataset: scenepeek_human
+role: heldout
+name: heldout_prereg2_b
+search:
+  localizer: dense
+  rerank: false
+  lanes:
+    dense: 0.8
+  localize_order: interleave
+  localize_videos: 10
+  span_delta: 0.5
+  localize_gate: none
+  localize_evidence:
+    visual: 1.0

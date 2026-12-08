@@ -93,6 +93,41 @@ Written before any held-out clip was fetched. Results of the method are known on
   - 2026-12-08: Docker Desktop crashed mid-indexing. Held-out indexing resumed on workers at a9a6592 instead of 9906751. The changes between the two that affect indexing are none: scratch cleanup after finalize, and `dense_frames` (off by default). Arm B computes its own embeddings either way.
   - The integration criterion was checked on dev before unsealing: integrated mAP 0.355 vs script 0.352 (±0.01 required).
 
+### Pre-registration 2 (2026-12-08): the Phase 1 search configuration, end to end
+
+Written before either arm runs. The held-out queries have been used once, in pre-registration 1 (video scope, aggregate metrics only; no per-query held-out output was inspected). Every Phase 1 setting below was chosen on dev (`eval/results/phase1/grid/`), with a partial replication on train queries.
+
+- **Data:**
+  - Every `qvh_val_heldout` query whose clip is indexed (the 134 of pre-registration 1).
+  - Scope `corpus`. Each query searches one library of about 480 videos: the held-out 150 and dev 150 val clips that are indexed, the QVHighlights train clips, and the 9 human-set videos.
+  - Every video in that library has `dense_frames` rows (backfilled 2026-12-08).
+- **Arm A (Phase 0 configuration):** `heldout_prereg2_a.yaml`.
+  - segment localiser;
+  - cross-encoder rerank on;
+  - no dense lane.
+- **Arm B (Phase 1 configuration):** `heldout_prereg2_b.yaml`.
+  - dense localiser in the top 10 videos (peak-span δ = 0.5, visual evidence only);
+  - dense lane 0.8;
+  - rerank off;
+  - interleaved per-video ordering.
+- **Analysis:** `scripts/heldout_prereg2.py`, paired by query id.
+  - Primary: Δ R1@0.5 (B − A), end-to-end top-1 moment correctness.
+  - Secondary: Δ mAP and Δ MRR.
+  - Paired bootstrap, 10k resamples, with Holm over the three.
+- **Success criterion:** Δ R1@0.5 > 0 with Holm-adjusted p < 0.05.
+  - If it holds, the Phase 1 configuration is confirmed as the default.
+  - If it fails, the defaults revert to the dense localiser alone (what pre-registration 1 established), and the dense lane, rerank removal and interleaving are reported as dev-only.
+  - A Holm-significant MRR decrease is reported as a cost, whatever the primary result.
+- **Expectations from dev** (stated so the result can be read against them):
+  - dev corpus R1@0.5 0.099 → 0.356, mAP 0.024 → 0.198, MRR 0.553 → 0.550;
+  - train corpus replication R1@0.5 0.065 → 0.333.
+- **Descriptive only:**
+  - R1@0.7, hit@1, hit@10;
+  - latency p50/p95, measured with the indexing workers stopped;
+  - the video@k decomposition (`scripts/phase1_bottlenecks.py`).
+- **One run per arm.** The results are committed whatever they are.
+- **Deviations (logged as they happen):** none yet.
+
 ## Held-out unsealing log
 
 | date | spec(s) | pre-registered comparison | result file |
