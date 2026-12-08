@@ -60,6 +60,7 @@ def _fake_search(video_ids_by_key):
             lanes_run=["text", "visual"],
             plan=SimpleNamespace(cues=[], source="heuristic"),
             config=opts.config,
+            timings_ms={"plan": 0.1, "candidates": 1.0},
         )
 
     return search

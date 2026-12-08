@@ -244,6 +244,7 @@ async def _evaluate(
             row = {
                 **query_fields(q),
                 "latency_ms": round(ms, 1),
+                "timings_ms": {k: round(v, 1) for k, v in res.timings_ms.items()},
                 "lanes_run": res.lanes_run,
                 # candidates each lane returned (B1: vector lanes used to cap at ef_search=40)
                 "lane_sizes": {

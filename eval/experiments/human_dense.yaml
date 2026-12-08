@@ -1,0 +1,9 @@
+name: human_dense
+dataset: scenepeek_human
+split: test
+scope: dataset
+limit: 10
+tolerance_s: 3
+search:
+  localizer: dense
+role: dev

@@ -1,0 +1,15 @@
+# End-to-end retrieval: dev queries against a ~390-video library (dev clips + QVH train clips +
+# the hand-written set's 7 h of lectures/films). Sealed held-out clips are never in a dev corpus.
+name: qvh_val_corpus_xl
+dataset: qvhighlights
+split: val
+scope: corpus
+limit: 10
+tolerance_s: 3.0
+subset:
+  videos_file: eval/subsets/qvh_val_150.txt
+corpus:
+  - {dataset: qvhighlights, split: val, videos_file: eval/subsets/qvh_val_150.txt}
+  - {dataset: qvhighlights, split: train}
+  - {dataset: scenepeek_human}
+role: dev

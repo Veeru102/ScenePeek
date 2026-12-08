@@ -1,0 +1,12 @@
+# Phase 1: the default ranking, then dense peak-span re-localisation inside the retrieved video.
+name: qvh_val_dense
+dataset: qvhighlights
+split: val
+scope: video
+limit: 10
+tolerance_s: 3.0
+search:
+  localizer: dense
+subset:
+  videos_file: eval/subsets/qvh_val_150.txt
+role: dev
