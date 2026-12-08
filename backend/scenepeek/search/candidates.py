@@ -25,6 +25,22 @@ def _filter(video_ids: list[uuid.UUID] | None, alias: str) -> str:
     return f" AND {alias}.video_id = ANY(:vids)" if video_ids else ""
 
 
+EF_SEARCH_MAX = 1000  # pgvector's upper bound for hnsw.ef_search
+
+
+async def _ann_budget(s: AsyncSession, rows: int) -> None:
+    """Let an HNSW scan actually return `rows` rows.
+
+    pgvector's HNSW index yields at most `hnsw.ef_search` tuples per scan (default 40) whatever the
+    LIMIT says, and a WHERE filter (`video_id = ANY(...)`) is applied after the scan, so without this
+    a lane asked for 200 candidates returned <= 40 (fewer when filtered). Iterative scans (pgvector
+    >= 0.8) keep walking the graph until the LIMIT is met; strict_order keeps exact distance order.
+    SET LOCAL scopes both to this lane's transaction (each lane runs in its own session)."""
+    ef = min(EF_SEARCH_MAX, max(40, int(rows)))
+    await s.execute(text(f"SET LOCAL hnsw.ef_search = {ef}"))
+    await s.execute(text("SET LOCAL hnsw.iterative_scan = strict_order"))
+
+
 async def by_text_vector(s: AsyncSession, q: np.ndarray, k: int, video_ids=None) -> list[Cand]:
     sql = text(
         f"""
@@ -35,6 +51,7 @@ async def by_text_vector(s: AsyncSession, q: np.ndarray, k: int, video_ids=None)
         LIMIT :k
         """
     )
+    await _ann_budget(s, k)
     rows = await s.execute(sql, {"q": _vec(q), "k": k, "vids": video_ids})
     return [Cand(r[0], float(r[1])) for r in rows]
 
@@ -50,6 +67,7 @@ async def by_caption(s: AsyncSession, q: np.ndarray, k: int, video_ids=None) -> 
         LIMIT :k
         """
     )
+    await _ann_budget(s, k)
     rows = await s.execute(sql, {"q": _vec(q), "k": k, "vids": video_ids})
     return [Cand(r[0], float(r[1])) for r in rows]
 
@@ -70,6 +88,7 @@ async def by_visual_vector(s: AsyncSession, q: np.ndarray, k: int, video_ids=Non
         LIMIT :k
         """
     )
+    await _ann_budget(s, k * 3)
     rows = await s.execute(sql, {"q": _vec(q), "k": k, "kf": k * 3, "vids": video_ids})
     return [Cand(r[0], float(r[1])) for r in rows]
 
@@ -156,5 +175,6 @@ async def by_temporal(s: AsyncSession, q: np.ndarray, k: int, model_key: str, vi
         LIMIT :k
         """
     )
+    await _ann_budget(s, k * 3)
     rows = await s.execute(sql, {"q": _vec(q), "k": k, "kw": k * 3, "model": model_key, "vids": video_ids})
     return [Cand(r[0], float(r[1]), (float(r[2]), float(r[3]))) for r in rows]
