@@ -22,6 +22,18 @@ def parse_vid(vid: str) -> tuple[str, float, float]:
     return yt, float(start), float(end)
 
 
+def _ytdlp() -> str | None:
+    """yt-dlp from PATH, else the one installed next to this interpreter (a venv that is not
+    activated: workers started as .venv/bin/python never see .venv/bin on PATH)."""
+    import sys
+
+    found = shutil.which("yt-dlp")
+    if found:
+        return found
+    local = Path(sys.executable).parent / "yt-dlp"
+    return str(local) if local.exists() else None
+
+
 class QVHighlights:
     name = "qvhighlights"
     version = "release-2021"
@@ -65,11 +77,12 @@ class QVHighlights:
             )
 
     def fetch(self, video: VideoSpec, dest: Path) -> None:
-        if shutil.which("yt-dlp") is None:
+        ytdlp = _ytdlp()
+        if ytdlp is None:
             raise RuntimeError("yt-dlp is not installed (uv sync --extra bench)")
         start, end = video.meta["clip_start_s"], video.meta["clip_end_s"]
         cmd = [
-            "yt-dlp",
+            ytdlp,
             "--quiet",
             "--no-warnings",
             "--no-playlist",

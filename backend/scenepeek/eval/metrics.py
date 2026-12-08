@@ -92,19 +92,37 @@ def recall_at_iou(hits: list[Range], relevant: list[Range], k: int, thr: float) 
 
 
 def average_precision_at_iou(hits: list[Range], relevant: list[Range], thr: float) -> float:
-    """AP over a ranked list with multiple ground-truth windows: a prediction is a true positive if it
-    matches a not-yet-matched GT window at IoU >= thr (greedy, highest-IoU window first)."""
-    if not relevant:
+    """AP of one ranked list against several ground-truth windows, as the official QVHighlights
+    evaluation computes it (moment_detr standalone_eval, ActivityNet-style detection AP):
+
+    - predictions are taken in rank order; each is a true positive if its highest-IoU *unmatched*
+      GT window has IoU >= thr (that window is then locked), otherwise a false positive;
+    - precision is VOC-2011 interpolated (monotone envelope over recall), not the raw precision at
+      each true positive. The non-interpolated form this used to compute is biased low.
+    Pinned to the official implementation by tests/fixtures/qvh_official_cases.json."""
+    if not relevant or not hits:
         return 0.0
     remaining = list(relevant)
-    tp, precisions = 0, []
-    for i, h in enumerate(hits, start=1):
+    tp = []
+    for h in hits:
         best = max(remaining, key=lambda r: iou(h, r), default=None)
         if best is not None and iou(h, best) >= thr:
             remaining.remove(best)
-            tp += 1
-            precisions.append(tp / i)
-    return sum(precisions) / len(relevant)
+            tp.append(1)
+        else:
+            tp.append(0)
+    n_gt = len(relevant)
+    precision, recall, cum = [], [], 0
+    for i, t in enumerate(tp, start=1):
+        cum += t
+        precision.append(cum / i)
+        recall.append(cum / n_gt)
+    # VOC 2011: pad, take the precision envelope, integrate over recall steps
+    mp = [0.0, *precision, 0.0]
+    mr = [0.0, *recall, 1.0]
+    for i in range(len(mp) - 2, -1, -1):
+        mp[i] = max(mp[i], mp[i + 1])
+    return sum((mr[i] - mr[i - 1]) * mp[i] for i in range(1, len(mr)) if mr[i] != mr[i - 1])
 
 
 def mean_ap(hits: list[Range], relevant: list[Range], thresholds: tuple[float, ...] | None = None) -> float:
