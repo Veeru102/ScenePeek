@@ -11,14 +11,15 @@ __pycache__/
 node_modules/
 frontend/dist/
 
-# Env / local
+# Env / local (.env.example is tracked: the quick start copies it)
 .env
 *.local
 .DS_Store
 
-# Data
-data/
-models/
+# Data and trained artifacts (top-level only: an unanchored `models/` once hid
+# backend/scenepeek/models/*.py from git)
+/data/
+/models/
 eval/videos/*.mp4
 eval/reports/*.json
 *.mp4
