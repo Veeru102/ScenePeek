@@ -9,3 +9,6 @@ search:
     temporal: 0.8
   models:
     temporal: siglip-meanpool
+subset:
+  videos_file: eval/subsets/qvh_val_150.txt
+role: dev

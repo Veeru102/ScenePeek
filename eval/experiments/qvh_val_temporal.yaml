@@ -7,3 +7,6 @@ tolerance_s: 3.0
 search:
   lanes:
     temporal: 0.8
+subset:
+  videos_file: eval/subsets/qvh_val_150.txt
+role: dev

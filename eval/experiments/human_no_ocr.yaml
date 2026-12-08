@@ -7,3 +7,4 @@ tolerance_s: 3
 search:
   lanes:
     ocr: 0.0
+role: dev

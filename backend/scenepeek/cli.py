@@ -150,6 +150,7 @@ app.add_typer(eval_app, name="eval")
 def eval_run(
     config: str = typer.Option("../eval/experiments/synthetic.yaml", "-c"),
     output: str = typer.Option(None, "-o"),
+    unseal_heldout: bool = typer.Option(False, help="Allow a role: heldout spec (final comparisons only)"),
 ):
     """Run an experiment YAML (eval/experiments/*.yaml). Legacy eval/configs files still work."""
     import yaml
@@ -161,7 +162,25 @@ def eval_run(
     if str(data.get("dataset", "")).endswith(".yaml") or "overrides" in data:
         run_eval(config, output)
     else:
-        run(ExperimentSpec.from_yaml(config), output)
+        run(ExperimentSpec.from_yaml(config), output, unseal=unseal_heldout)
+
+
+@eval_app.command("baselines")
+def eval_baselines(
+    config: str = typer.Option(..., "-c", help="Experiment YAML whose dataset/split/scope to use"),
+    only: str = typer.Option(None, help="Comma-separated subset of random,whole_clip,oracle_segment,bm25"),
+    unseal_heldout: bool = typer.Option(False, help="Allow a role: heldout spec (final comparisons only)"),
+):
+    """Model-free reference points (random, whole clip, segment oracle, BM25) on the same queries
+    and indexed segments as the spec; one report per baseline, comparable with `eval compare`."""
+    from scenepeek.eval import baselines
+    from scenepeek.eval.experiment import ExperimentSpec
+
+    names = tuple(only.split(",")) if only else baselines.BASELINES
+    for r in baselines.run(ExperimentSpec.from_yaml(config), names, unseal=unseal_heldout):
+        o = r["overall"]
+        head = "  ".join(f"{k}={o[k]:.3f}" for k in ("mrr", "hit@1", "r1@0.5", "r1@0.7", "map") if k in o)
+        typer.echo(f"{r['name']:<40} n={o['n']:<4} {head}")
 
 
 @eval_app.command("list")

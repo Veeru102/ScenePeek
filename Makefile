@@ -1,4 +1,4 @@
-.PHONY: up down logs migrate api-dev worker web-dev install test lint eval eval-real seed
+.PHONY: up down logs migrate api-dev worker web-dev install test lint eval eval-real seed eval-suite bench qvh-import observability
 
 N ?= 1
 
@@ -36,10 +36,14 @@ lint:
 eval:
 	cd backend && uv run scenepeek eval run -c ../eval/experiments/synthetic.yaml
 
-# Ablation suite for one dataset (SET = human | auto | qvh_val): every lane on/off + rerank + fusion
-# method, then a paired-bootstrap comparison. Specs live in eval/experiments/<SET>_<variant>.yaml.
+# Ablation suite for one dataset (SET = human | auto | qvh_val): lane on/off + rerank + fusion method,
+# then a paired-bootstrap comparison. Specs live in eval/experiments/<SET>_<variant>.yaml; the variant
+# list is per set because not every set has every variant (captions/temporal need opt-in indexing).
 SET ?= human
-VARIANTS ?= text_only no_visual no_ocr no_lexical no_rerank rrf with_caption ocr_damped visual_damped
+VARIANTS_human = text_only siglip_only no_visual no_ocr no_lexical no_rerank rrf ocr_damped visual_damped
+VARIANTS_auto = text_only no_visual no_ocr no_lexical no_rerank rrf ocr_damped visual_damped
+VARIANTS_qvh_val = text_only siglip_only no_visual no_rerank rrf router_fixed
+VARIANTS ?= $(VARIANTS_$(SET))
 eval-suite:
 	cd backend && uv run scenepeek eval run -c ../eval/experiments/$(SET).yaml
 	cd backend && for v in $(VARIANTS); do uv run scenepeek eval run -c ../eval/experiments/$(SET)_$$v.yaml; done
@@ -52,6 +56,11 @@ qvh-import:
 	cd backend && uv run scenepeek dataset import qvhighlights --dir ../data/qvhighlights --split train --ids-file ../eval/subsets/qvh_train_250.txt
 	cd backend && uv run scenepeek dataset fetch qvhighlights --split val
 	cd backend && uv run scenepeek dataset fetch qvhighlights --split train
+
+# The reproducible suite: fixed specs + model-free baselines at one clean commit, into
+# eval/results/<sha>/<SET>/ (committed). See eval/PROTOCOL.md.
+bench:
+	./scripts/bench.sh $(SET)
 
 observability:
 	docker compose --profile observability up -d prometheus grafana

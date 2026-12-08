@@ -136,3 +136,22 @@ def test_run_refuses_unrequested_llm_rewriting(engine, tmp_path, monkeypatch):
         ex.run(ex.ExperimentSpec(name="llm", dataset="unit_yaml", scope="dataset"), reports_dir=tmp_path)
     with Session(engine) as s:
         assert s.scalar(select(Experiment).where(Experiment.name == "llm")).status == "failed"
+
+
+def test_heldout_spec_is_sealed_and_video_subsets_filter(engine, tmp_path, monkeypatch):
+    _setup_unit_dataset(engine, tmp_path, monkeypatch)
+    with pytest.raises(ex.SealedSplit):
+        ex.run(ex.ExperimentSpec(name="h", dataset="unit_yaml", role="heldout"), reports_dir=tmp_path)
+    with pytest.raises(ValueError):
+        ex.check_role(ex.ExperimentSpec(name="x", dataset="unit_yaml", role="test"), unseal=False)
+    keep = tmp_path / "keep.txt"
+    keep.write_text("v1\n")
+    monkeypatch.setattr(ex.provenance, "REPO", tmp_path)
+    spec = ex.ExperimentSpec(name="sub", dataset="unit_yaml", subset={"videos_file": "keep.txt"})
+    with ex._sync_session() as s:
+        qs, _, _ = ex.load_queries(s, spec)
+    assert {q.video_key for q in qs} == {"v1"}
+    report = ex.run(
+        ex.ExperimentSpec(name="h2", dataset="unit_yaml", role="heldout"), reports_dir=tmp_path, unseal=True
+    )
+    assert report["role"] == "heldout"

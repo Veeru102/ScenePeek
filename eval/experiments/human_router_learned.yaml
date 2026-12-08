@@ -6,3 +6,4 @@ limit: 10
 tolerance_s: 3
 search:
   router: learned:v1
+role: dev

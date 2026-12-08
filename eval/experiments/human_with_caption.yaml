@@ -8,3 +8,4 @@ search:
   caption_in_rerank_passage: true
   lanes:
     caption: 0.7
+role: dev

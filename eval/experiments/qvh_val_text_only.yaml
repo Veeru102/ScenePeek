@@ -10,3 +10,6 @@ search:
     visual: 0.0
     ocr: 0.0
     lexical: 0.0
+subset:
+  videos_file: eval/subsets/qvh_val_150.txt
+role: dev

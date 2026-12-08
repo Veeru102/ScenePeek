@@ -10,3 +10,4 @@ search:
     visual: 0.0
     ocr: 0.0
     lexical: 0.0
+role: dev

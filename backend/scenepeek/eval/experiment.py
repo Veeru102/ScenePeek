@@ -58,6 +58,9 @@ class ExperimentSpec:
     search: dict = field(default_factory=dict)  # SearchConfig overrides
     settings: dict = field(default_factory=dict)  # process settings overrides (e.g. ollama_enabled)
     group_by: str = "modality"
+    # dev: examined/tuned on (every number so far) | heldout: sealed, run only for pre-registered
+    # final comparisons (eval/PROTOCOL.md) | train: may be fit to
+    role: str = "dev"
 
     @classmethod
     def from_yaml(cls, path: str | Path) -> "ExperimentSpec":
@@ -105,6 +108,9 @@ def load_queries(s: Session, spec: ExperimentSpec) -> tuple[list[_Q], list[uuid.
         .order_by(DatasetVideo.external_id, DatasetQuery.external_id)
     ).all()
     videos = sorted({dv.external_id for _, dv, _ in rows})
+    if "videos_file" in spec.subset:  # persisted clip list (eval/subsets/*.txt), repo-relative
+        keep_f = set((provenance.REPO / spec.subset["videos_file"]).read_text().split())
+        rows = [r for r in rows if r[1].external_id in keep_f]
     if "ids" in spec.subset:
         keep_q = set(map(str, spec.subset["ids"]))
         rows = [r for r in rows if r[0].external_id in keep_q]
@@ -130,6 +136,34 @@ def load_queries(s: Session, spec: ExperimentSpec) -> tuple[list[_Q], list[uuid.
     ]
     vids = sorted({q.video_id for q in qs})
     return qs, vids, ds.id
+
+
+def query_fields(q: _Q) -> dict:
+    return {
+        "id": q.key,
+        "query_id": str(q.id),
+        "text": q.text,
+        "modality": q.modality,
+        "author": q.meta.get("author"),
+        "notes": q.meta.get("notes"),
+        "n_relevant": len(q.relevant),
+    }
+
+
+def score_ranking(hits: list[Range], relevant: list[Range], tolerance_s: float) -> dict:
+    """Every per-query metric of one ranked list. System runs and baselines both go through this, so
+    their numbers are computed identically."""
+    rels = relevance(hits, relevant, tolerance_s)
+    n = len(relevant)
+    return {
+        "mrr": mrr(rels),
+        "first_hit_rank": (rels.index(1) + 1) if 1 in rels else None,
+        **{f"recall@{k}": recall_at(rels, n, k) for k in KS},
+        **{f"hit@{k}": hit_at(rels, k) for k in KS},
+        "ndcg@10": ndcg_at(rels, n, 10),
+        **temporal_metrics(hits, relevant),
+        "top": [{"video": h.video, "start_s": h.start_s, "end_s": h.end_s} for h in hits[:3]],
+    }
 
 
 def _key_of(vids: list[uuid.UUID]) -> dict[str, str]:
@@ -159,21 +193,13 @@ async def _evaluate(
             res = await search(s, q.text, opts)
             ms = (time.perf_counter() - t0) * 1000
             hits = [Range(key_of.get(str(h.video.id), str(h.video.id)), h.start_s, h.end_s) for h in res.hits]
-            rels = relevance(hits, q.relevant, spec.tolerance_s)
-            n = len(q.relevant)
             lane_ranges = {
                 lane: [Range(key_of.get(str(h.video_id), str(h.video_id)), h.start_s, h.end_s) for h in hs]
                 for lane, hs in (res.lanes or {}).items()
             }
             attribution = lane_attribution(lane_ranges, q.relevant, spec.tolerance_s, k=10)
             row = {
-                "id": q.key,
-                "query_id": str(q.id),
-                "text": q.text,
-                "modality": q.modality,
-                "author": q.meta.get("author"),
-                "notes": q.meta.get("notes"),
-                "n_relevant": n,
+                **query_fields(q),
                 "latency_ms": round(ms, 1),
                 "lanes_run": res.lanes_run,
                 # candidates each lane returned (B1: vector lanes used to cap at ef_search=40)
@@ -185,13 +211,7 @@ async def _evaluate(
                 "lanes": attribution["lanes"],
                 "lane_ceiling": attribution["ceiling"],
                 "unique_lane": attribution["unique"],
-                "mrr": mrr(rels),
-                "first_hit_rank": (rels.index(1) + 1) if 1 in rels else None,
-                **{f"recall@{k}": recall_at(rels, n, k) for k in KS},
-                **{f"hit@{k}": hit_at(rels, k) for k in KS},
-                "ndcg@10": ndcg_at(rels, n, 10),
-                **temporal_metrics(hits, q.relevant),
-                "top": [{"video": h.video, "start_s": h.start_s, "end_s": h.end_s} for h in hits[:3]],
+                **score_ranking(hits, q.relevant, spec.tolerance_s),
                 "hits": [
                     {
                         "segment_id": str(h.segment.id),
@@ -243,7 +263,24 @@ def _model_versions(s: Session, cfg: SearchConfig) -> dict:
     return {"active": cfg.models, "registry": registry}
 
 
-def run(spec: ExperimentSpec, output: str | None = None, reports_dir: Path | None = None) -> dict:
+class SealedSplit(Exception):
+    pass
+
+
+def check_role(spec: ExperimentSpec, unseal: bool) -> None:
+    if spec.role not in ("dev", "heldout", "train"):
+        raise ValueError(f"unknown role {spec.role!r}")
+    if spec.role == "heldout" and not unseal:
+        raise SealedSplit(
+            f"{spec.name} evaluates the sealed held-out split; run it only for a pre-registered final "
+            "comparison (eval/PROTOCOL.md) and pass --unseal-heldout"
+        )
+
+
+def run(
+    spec: ExperimentSpec, output: str | None = None, reports_dir: Path | None = None, unseal: bool = False
+) -> dict:
+    check_role(spec, unseal)
     cfg = SearchConfig.from_settings().with_overrides(spec.search)
     with _sync_session() as s:
         qs, vids, dataset_id = load_queries(s, spec)
@@ -325,6 +362,7 @@ def run(spec: ExperimentSpec, output: str | None = None, reports_dir: Path | Non
         "config": {**asdict(spec), "search_config": cfg.to_dict()},
         "dataset": f"{spec.dataset}/{spec.split}",
         "scope": spec.scope,
+        "role": spec.role,
         "code_sha": _code_sha(),
         "ran_at": datetime.now(UTC).isoformat(),
         "provenance": prov,

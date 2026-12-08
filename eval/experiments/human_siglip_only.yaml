@@ -1,0 +1,14 @@
+name: human_siglip_only
+dataset: scenepeek_human
+split: test
+scope: dataset
+limit: 10
+tolerance_s: 3
+search:
+  rerank: false
+  lanes:
+    text: 0.0
+    lexical: 0.0
+    ocr: 0.0
+    visual: 1.0
+role: dev
