@@ -1,4 +1,6 @@
-"""S3 object storage helpers (SeaweedFS locally, any S3 in production). Object keys are deterministic per video so reprocessing overwrites."""
+"""S3 object storage helpers (SeaweedFS locally, any S3 in production).
+
+Object keys are deterministic per video so reprocessing overwrites."""
 
 from functools import lru_cache
 from pathlib import Path

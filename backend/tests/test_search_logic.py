@@ -104,9 +104,9 @@ def test_final_scores_visual_term_respects_weight():
     from scenepeek.search.config import SearchConfig
 
     cfg = SearchConfig(rerank=False, rerank_top_k=10)
-    zero = _final_scores([a, b, c], {}, _plan_with(0.0), cfg)
+    zero = _final_scores([a, b, c], _plan_with(0.0), cfg, {})
     assert zero[a.segment_id] > zero[b.segment_id]
 
     # default weights: the visual term is allowed to lift b over a
-    full = _final_scores([a, b, c], {}, _plan_with(1.0), cfg)
+    full = _final_scores([a, b, c], _plan_with(1.0), cfg, {})
     assert full[b.segment_id] > full[a.segment_id]

@@ -1,10 +1,12 @@
 """Multi-stage search: plan -> encode -> candidates (parallel) -> fuse -> rerank -> dedup."""
 
 import asyncio
+import functools
 import html
 import re
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -68,6 +70,17 @@ class SearchResult:
     lanes_run: list[str] = field(default_factory=list)
 
 
+# Model inference (query encoders, cross-encoder) runs on one dedicated thread: never on the event
+# loop (a 1 s CPU rerank would stall every other request, /health included), and never on several
+# threads at once (torch already parallelises internally; concurrent MPS calls are not safe).
+# Requests queue here instead, which is the backpressure point under load.
+_INFER = ThreadPoolExecutor(max_workers=1, thread_name_prefix="inference")
+
+
+async def _infer(fn, *args):
+    return await asyncio.get_running_loop().run_in_executor(_INFER, functools.partial(fn, *args))
+
+
 async def _own(fn, *args):
     async with get_sessionmaker()() as cs:
         return await fn(cs, *args)
@@ -105,14 +118,14 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
     t_all = time.perf_counter()
 
     t0 = time.perf_counter()
-    p = plan(query, opts.weights, cfg)
+    p = await asyncio.to_thread(plan, query, opts.weights, cfg)  # may call a local LLM over HTTP
     timings["plan"] = (time.perf_counter() - t0) * 1000
 
     # a lane with weight 0 is skipped entirely: no encode, no query, no signal leaking into rerank
     on = {m: p.weights.get(m, 0.0) > 0 for m in ("text", "visual", "lexical", "ocr", "caption", "temporal")}
 
     t0 = time.perf_counter()
-    qv = await asyncio.to_thread(_encode, p, on, cfg.models.get("temporal"))
+    qv = await _infer(_encode, p, on, cfg.models.get("temporal"))
     timings["encode"] = (time.perf_counter() - t0) * 1000
 
     k = cfg.candidates
@@ -164,12 +177,18 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
         )
     }
 
-    use_rerank = cfg.rerank
-    scored = _final_scores(head, seg_rows, p, cfg)
-    if use_rerank:
-        timings["rerank"] = scored.pop("_ms")
-    else:
-        scored.pop("_ms", None)
+    rr: dict[uuid.UUID, float] = {}
+    if cfg.rerank:
+        from scenepeek.ml.reranker import rerank_scores
+
+        t0 = time.perf_counter()
+        cands = [f for f in head[: cfg.rerank_top_k] if f.segment_id in seg_rows]
+        passages = [_passage(seg_rows[f.segment_id], cfg.caption_in_rerank_passage) for f in cands]
+        for f, r in zip(cands, await _infer(rerank_scores, p.speech_q, passages, cfg.reranker), strict=True):
+            rr[f.segment_id] = float(r)
+            f.signals["_rerank"] = float(r)
+        timings["rerank"] = (time.perf_counter() - t0) * 1000
+    scored = _final_scores(head, p, cfg, rr)
 
     t0 = time.perf_counter()
     hits = []
@@ -216,15 +235,15 @@ async def _lane_lists(s: AsyncSession, fused: list, lane_names) -> dict[str, lis
     return lanes
 
 
-def _final_scores(head: list[Fused], segs: dict, p: QueryPlan, cfg: SearchConfig) -> dict:
-    """final = mix.rerank*rerank + mix.fused*fused_norm + mix.visual*w_visual*visual_norm
-    (rerank only for the top_k).
+def _final_scores(head: list[Fused], p: QueryPlan, cfg: SearchConfig, rr: dict[uuid.UUID, float]) -> dict:
+    """final = mix.rerank*rerank + mix.fused*fused_norm + mix.visual*w_visual*visual_norm, with
+    `rr` the cross-encoder scores of the reranked head (empty when rerank is off).
 
     The visual term is scaled by the plan's visual weight so a weight of 0 (e.g. a
     text-only ablation) contributes nothing; otherwise a "text only" run would still
     be quietly ranked by SigLIP.
     """
-    use_rerank, top_k, mix = cfg.rerank, cfg.rerank_top_k, cfg.final_mix
+    mix = cfg.final_mix
     max_f = max(f.fused for f in head) or 1.0
     w_vis = max(p.weights.get("visual", 0.0), p.weights.get("temporal", 0.0))
     vis_coef = mix["visual"] * min(1.0, max(0.0, w_vis))
@@ -247,25 +266,12 @@ def _final_scores(head: list[Fused], segs: dict, p: QueryPlan, cfg: SearchConfig
         return best
 
     scores: dict = {}
-    ms = 0.0
-    rr: dict[uuid.UUID, float] = {}
-    if use_rerank:
-        from scenepeek.ml.reranker import rerank_scores
-
-        t0 = time.perf_counter()
-        cands = [f for f in head[:top_k] if f.segment_id in segs]
-        passages = [_passage(segs[f.segment_id], cfg.caption_in_rerank_passage) for f in cands]
-        for f, r in zip(cands, rerank_scores(p.speech_q, passages, cfg.reranker), strict=True):
-            rr[f.segment_id] = float(r)
-            f.signals["_rerank"] = float(r)
-        ms = (time.perf_counter() - t0) * 1000
     for f in head:
         base = mix["fused"] * (f.fused / max_f) + vis_coef * vnorm(f)
         if f.segment_id in rr:
             scores[f.segment_id] = mix["rerank"] * rr[f.segment_id] + base
         else:
-            scores[f.segment_id] = base * (1.0 if not use_rerank else 0.9)
-    scores["_ms"] = ms
+            scores[f.segment_id] = base * (1.0 if not cfg.rerank else 0.9)
     return scores
 
 

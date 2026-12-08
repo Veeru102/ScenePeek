@@ -17,6 +17,17 @@ def _fresh(monkeypatch):
     llm.reset_cache()
 
 
+def test_llm_is_off_by_default_even_with_a_live_server(monkeypatch):
+    from scenepeek.core.config import Settings
+
+    fresh = Settings(_env_file=None)
+    assert fresh.ollama_enabled is False and fresh.ollama_auto is False
+    monkeypatch.setattr(get_settings(), "ollama_auto", fresh.ollama_auto)
+    monkeypatch.setattr(llm, "is_available", lambda: True)
+    assert llm.enabled() is False
+    assert plan("a dog on a beach").source != "llm"
+
+
 def _mock_transport(handler):
     return httpx.MockTransport(handler)
 

@@ -62,8 +62,10 @@ class Settings(BaseSettings):
     caption_in_rerank_passage: bool = False
     ollama_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:3b"
-    ollama_enabled: bool = False  # force LLM query decomposition / topic titles on
-    ollama_auto: bool = True  # ...or use them automatically when a local Ollama server is running
+    ollama_enabled: bool = False  # LLM query decomposition / topic titles (opt-in)
+    # Opt-in only: auto-detection made ranking depend on whether an Ollama server happened to be
+    # running, silently changing results (evaluation runs included) and adding an 8 s timeout path.
+    ollama_auto: bool = False
 
     # Search
     router: str = "heuristic"  # fixed | heuristic | learned:<version> — how lane weights are chosen per query

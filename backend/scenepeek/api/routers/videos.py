@@ -1,3 +1,4 @@
+import asyncio
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
@@ -98,7 +99,10 @@ async def complete_upload(video_id: uuid.UUID, s: AsyncSession = Depends(get_ses
     video = await s.get(Video, video_id)
     if video is None:
         raise HTTPException(404, "video not found")
-    exists, size = storage.object_exists(video.original_key)
+    if video.status != VideoStatus.UPLOADING:
+        # idempotent: a repeated /complete must not drag a processing/ready video back to "uploaded"
+        return _video_out(video, {})
+    exists, size = await asyncio.to_thread(storage.object_exists, video.original_key)
     if not exists:
         raise HTTPException(400, "upload not found in storage")
     video.size_bytes = size
@@ -223,4 +227,4 @@ async def delete_video(video_id: uuid.UUID, s: AsyncSession = Depends(get_sessio
         raise HTTPException(404, "video not found")
     await s.delete(video)
     await s.commit()
-    storage.delete_prefix(f"videos/{video_id}/")
+    await asyncio.to_thread(storage.delete_prefix, f"videos/{video_id}/")
