@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     worker_min_priority: int = -(2**31)
     offline_max_running: int = 0  # 0 = unlimited
     media_cache_dir: Path = Path("~/.cache/scenepeek")
+    keep_media_cache: bool = False  # keep per-video worker scratch after the video is indexed
     models_dir: Path = Path("../models")  # trained routers / fine-tuned rerankers (gitignored)
 
     # Chunking / segmentation

@@ -273,8 +273,7 @@ def _index(ctx, video_id: str, idx: int, chunk_id, start: float, end: float, set
             enqueue_for_chunk(s.connection(), video_id, idx, video.priority_band)
         s.commit()
         # separate transaction: it must see chunks other workers committed concurrently
-        finalize_if_complete(s, video)
-        s.commit()
+        finalize_and_release(s, video)
     ctx.log.info("chunk indexed", segments=len(drafts), frames=len(flat))
 
 
@@ -298,7 +297,17 @@ def _merge_ocr(texts: list[str]) -> str:
     return "\n".join(out)
 
 
-def finalize_if_complete(s: Session, video: Video) -> None:
+def finalize_and_release(s: Session, video: Video) -> None:
+    """Finalize, and once the video is terminal drop this host's scratch for it (decoded audio,
+    transcode, chunk work dirs: ~25 MB per 150 s clip, GBs per hour of video). Everything later
+    stages need is in object storage and is re-downloaded on demand."""
+    done = finalize_if_complete(s, video)
+    s.commit()
+    if done and not get_settings().keep_media_cache and not get_settings().temporal_enabled:
+        media.drop_cache(str(video.id))
+
+
+def finalize_if_complete(s: Session, video: Video) -> bool:
     """Once every chunk is terminal, flip the video to ready/failed and queue the timeline.
 
     Two workers finishing the last two chunks both get here; the video row lock serialises them and
@@ -316,7 +325,7 @@ def finalize_if_complete(s: Session, video: Video) -> None:
     total = sum(counts.values())
     terminal = counts.get(ChunkStatus.DONE, 0) + counts.get(ChunkStatus.FAILED, 0)
     if total == 0 or terminal < total or video.status in (VideoStatus.READY, VideoStatus.FAILED):
-        return
+        return False
     now = datetime.now(UTC)
     video.completed_at = now
     if counts.get(ChunkStatus.FAILED, 0):
@@ -340,6 +349,7 @@ def finalize_if_complete(s: Session, video: Video) -> None:
             priority=video.priority_band + 5,
             video_id=video.id,
         )
+    return True
 
 
 def fail_chunk(s: Session, chunk: VideoChunk, error: str) -> None:
@@ -348,8 +358,7 @@ def fail_chunk(s: Session, chunk: VideoChunk, error: str) -> None:
     chunk.status = ChunkStatus.FAILED
     video = s.get(Video, chunk.video_id)
     s.commit()
-    finalize_if_complete(s, video)
-    s.commit()
+    finalize_and_release(s, video)
 
 
 def record_chunk_error(ctx: JobContext, chunk_id, e: Exception) -> None:
