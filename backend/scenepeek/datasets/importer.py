@@ -40,12 +40,16 @@ def import_split(
     limit: int | None = None,
     seed: int = 0,
     ids: list[str] | None = None,
+    exclude: set[str] | None = None,
 ) -> ImportSummary:
     """Idempotent: re-importing adds nothing. The subset is either an explicit, persisted list of
     video ids (`ids`, the reproducible path: eval/subsets/*.txt) or a seeded random sample of
-    `limit` videos; either way every query of a selected video comes along."""
+    `limit` videos; either way every query of a selected video comes along. `exclude` (sealed
+    held-out clips) is removed from random samples; an explicit `ids` list is taken as given."""
     ds = get_or_create_dataset(s, adapter)
     videos = list(adapter.iter_videos(root, split))
+    if ids is None and exclude:
+        videos = [v for v in videos if v.external_id not in exclude]
     if ids is not None:
         want = set(ids)
         videos = [v for v in videos if v.external_id in want]

@@ -97,7 +97,7 @@ With real videos in `eval/videos/real/` (see `eval/real/sources.yaml`): `uv run 
 QVHighlights: put the `highlight_{train,val}_release.jsonl` annotation files (moment_detr release) in `data/qvhighlights/`, then
 
 ```sh
-make qvh-import QVH_LIMIT=300        # register a seeded 300-clip val subset and enqueue yt-dlp fetches
+make qvh-import                      # register the dev val subset + train subset (eval/subsets/) and enqueue yt-dlp fetches
 make worker N=2                      # clips are fetched, probed, extracted and indexed like uploads
 cd backend && uv run scenepeek dataset status qvhighlights
 uv run scenepeek eval run -c ../eval/experiments/qvh_val.yaml
@@ -109,86 +109,52 @@ Optional dashboards: `make observability` → Grafana at http://localhost:3001.
 
 ## Evaluation
 
-Every dataset goes through one abstraction (`scenepeek/datasets/`: videos, queries, ground-truth windows, splits) and every run is an **experiment** (`eval/experiments/*.yaml` → `scenepeek eval run`): the full `SearchConfig` (lanes, router, fusion, reranker, NMS, model versions), the code SHA and every per-query result are stored in Postgres (`experiments`, `experiment_results`) and mirrored to `eval/reports/<name>.json`. `eval compare` reports paired-bootstrap 95 % confidence intervals on per-query deltas (1000 resamples); **\*** marks a CI that excludes zero.
+Every dataset goes through one abstraction (`scenepeek/datasets/`: videos, queries, ground-truth windows, splits) and every run is an **experiment** (`eval/experiments/*.yaml` → `scenepeek eval run`): the full `SearchConfig` (lanes, router, fusion, reranker, NMS, model versions), the code SHA and every per-query result are stored in Postgres (`experiments`, `experiment_results`) and mirrored to `eval/reports/<name>.json`. `eval compare` reports paired-bootstrap 95 % CIs and p-values on per-query deltas (10 000 resamples), Holm-corrected across every delta in the comparison, and refuses to compare runs whose dataset, index or metric version differ.
 
 | set | videos | queries | how the queries were made | metrics | what it measures |
 |---|---|---|---|---|---|
 | synthetic (`eval/dataset.yaml`) | 3 generated lectures | 31 | scripted alongside the videos | overlap ±3 s → MRR / R@k | a regression harness — deliberately easy, MRR ≈ 1.0 |
 | auto-generated real (`eval/real/dataset.yaml`) | 11 real videos (Blender films, MIT OCW lectures, robotics) | 119 | keyphrases / OCR strings pulled from the indexed content by `scenepeek eval real-scan` + heuristic review | overlap | near-verbatim recall; **circular** by construction and 89 % speech-derived |
 | **hand-written** (`eval/real/human.yaml`) | 9 of those videos | **41** (18 visual, 10 speech, 6 OCR, 7 multi) | a person watched the videos and typed what they would search for (`scenepeek eval real-label`) | overlap | real intent, paraphrase, silent scenes, **OCR and speech** — content the public benchmarks don't have |
-| **QVHighlights** (Lei et al., 2021) | 150 s YouTube clips, seeded 300-clip val subset (10 k clips available) | ≈ 1 query / clip, 2 s-granular moment windows | the published benchmark, fetched with yt-dlp and indexed through the real pipeline | **R1@0.5, R1@0.7, mAP** (the literature's) + MRR | large-scale, third-party ground truth; single-video grounding (`scope: video`, comparable to published numbers) and corpus-level retrieval (`scope: dataset`) |
+| **QVHighlights** (Lei et al., 2021) | 150 s YouTube clips: a 150-clip dev subset of val and a sealed 150-clip held-out subset | ≈ 1 query / clip, 2 s-granular moment windows | the published benchmark, fetched with yt-dlp and indexed through the real pipeline | **R1@0.5, R1@0.7, mAP** (the literature's) + MRR | large-scale, third-party ground truth; single-video grounding (`scope: video`, comparable to published numbers) and corpus-level retrieval (`scope: dataset`) |
 
-`make eval-suite SET=human` (or `auto`, `qvh_val`) reproduces the tables below. Segment-level predictions are ~10 s long while QVHighlights windows are 2 s-granular, so IoU metrics are capped by segmentation unless the temporal lane's window spans are used (`span_mode: window`) — that is an honest limitation of a segment-indexed system, and it is measured, not hidden.
+Rules (dev vs sealed held-out partitions, metric definitions, comparability guard, statistics): [`eval/PROTOCOL.md`](eval/PROTOCOL.md). `make bench SET=qvh_val|human` reproduces the tables below at one clean commit into `eval/results/<sha>/`. Both sets are **dev** sets: every default was chosen on them.
 
 <!-- eval-tables:begin -->
-**Hand-written queries (41, the headline number)**
+**QVHighlights val, dev subset** (130 of 150 clips still online, 132 queries, single-video grounding; commit `491b5aa`; official metric code)
 
-| configuration | MRR | R@1 | R@5 | R@10 | Δmrr vs default [95% CI] |
-|---|---|---|---|---|---|
-| **default** (heuristic routing, weighted fusion of text + keyword + visual + OCR, reranked) | **0.506** | 0.415 | 0.634 | 0.658 | — |
-| dense text only (no fusion, no rerank) | 0.305 | 0.268 | 0.342 | 0.342 | -0.201 [-0.317, -0.090] **\*** |
-| − cross-encoder rerank | 0.492 | 0.390 | 0.634 | 0.658 | -0.013 [-0.067, +0.039] |
-| − keyword (FTS) lane | 0.495 | 0.415 | 0.610 | 0.634 | -0.010 [-0.061, +0.038] |
-| − visual (SigLIP) lane | 0.323 | 0.268 | 0.390 | 0.390 | -0.182 [-0.304, -0.072] **\*** |
-| − OCR lane | 0.527 | 0.439 | 0.658 | 0.683 | +0.022 [-0.017, +0.064] |
-| RRF fusion instead of weighted | 0.485 | 0.415 | 0.585 | 0.585 | -0.021 [-0.065, +0.022] |
-| + BLIP caption lane (w=0.7) | 0.478 | 0.390 | 0.585 | 0.610 | -0.028 [-0.136, +0.074] |
-| + temporal lane (X-CLIP, w=0.8) | 0.486 | 0.415 | 0.585 | 0.585 | -0.020 [-0.116, +0.074] |
-| temporal lane instead of SigLIP frames | 0.464 | 0.415 | 0.537 | 0.537 | -0.041 [-0.159, +0.071] |
-| + temporal lane, window spans | 0.506 | 0.415 | 0.634 | 0.634 | +0.001 [-0.081, +0.091] |
-| fixed weights (no cue heuristics) | 0.503 | 0.415 | 0.634 | 0.634 | -0.003 [-0.008, +0.000] |
-| learned router | 0.514 | 0.439 | 0.634 | 0.634 | +0.008 [-0.015, +0.039] |
-
-| modality | n | MRR | R@5 | strongest single lane (hit@10 alone) |
+| system / baseline | R1@0.5 | R1@0.7 | mAP | MRR (±3 s overlap) |
 |---|---|---|---|---|
-| multi | 7 | 0.691 | 0.857 | lexical (0.71) |
-| ocr | 6 | 0.833 | 0.833 | lexical (0.83) |
-| speech | 10 | 0.500 | 0.600 | lexical (0.70) |
-| visual | 18 | 0.328 | 0.500 | visual (0.78) |
+| ScenePeek default (fusion + rerank) | 0.189 | 0.068 | 0.054 | 0.842 |
+| SigLIP frames only | 0.159 | 0.053 | 0.045 | 0.887 |
+| dense text only | 0.083 | 0.023 | 0.027 | 0.667 |
+| *random segment ranking* | 0.037 | 0.011 | 0.023 | 0.580 |
+| *BM25 (transcript + OCR)* | 0.053 | 0.008 | 0.022 | 0.551 |
+| *whole clip* | 0.083 | 0.076 | 0.067 | 1.000 |
+| *oracle ranking of the indexed segments* (ceiling) | 0.462 | 0.144 | 0.113 | 1.000 |
 
-| lane | had the answer in its own top-10 | only lane that found it |
-|---|---|---|
-| visual | 0.66 | 14 |
-| lexical | 0.41 | 1 |
-| text | 0.41 | 0 |
-| ocr | 0.29 | 0 |
-| caption | 0.00 | 0 |
-| temporal | 0.00 | 0 |
-| **any lane (ceiling)** | **0.80** | fused system: 0.66 |
+Beats random, BM25 and text-only significantly (paired bootstrap, Holm-corrected); **does not beat predicting the whole clip on mAP or R1@0.7**, and sits far below what its own segmentation allows. Overlap-MRR is near-saturated in this setting (random: 0.58, whole clip: 1.0) and should not be read as quality. Different regime from published numbers (subset, zero-shot, segment index): not comparable.
 
-**Auto-generated queries (119)**
+**Hand-written queries** (41 over 9 videos, corpus-level retrieval)
 
-| configuration | MRR | R@1 | R@5 | R@10 | Δmrr vs default [95% CI] |
-|---|---|---|---|---|---|
-| **default** (heuristic routing, weighted fusion of text + keyword + visual + OCR, reranked) | **0.626** | 0.538 | 0.723 | 0.756 | — |
-| dense text only (no fusion, no rerank) | 0.596 | 0.496 | 0.740 | 0.748 | -0.030 [-0.109, +0.050] |
-| − cross-encoder rerank | 0.417 | 0.261 | 0.622 | 0.689 | -0.209 [-0.274, -0.149] **\*** |
-| − keyword (FTS) lane | 0.514 | 0.403 | 0.647 | 0.706 | -0.112 [-0.157, -0.068] **\*** |
-| − visual (SigLIP) lane | 0.723 | 0.630 | 0.840 | 0.857 | +0.097 [+0.041, +0.153] **\*** |
-| − OCR lane | 0.612 | 0.521 | 0.723 | 0.748 | -0.014 [-0.044, +0.010] |
-| RRF fusion instead of weighted | 0.614 | 0.504 | 0.748 | 0.773 | -0.012 [-0.048, +0.022] |
-| + BLIP caption lane (w=0.7) | 0.644 | 0.563 | 0.740 | 0.773 | +0.018 [-0.019, +0.055] |
+| system / baseline | MRR | hit@1 | hit@10 |
+|---|---|---|---|
+| ScenePeek default | 0.506 | 0.415 | 0.658 |
+| no rerank | 0.492 | 0.390 | 0.658 |
+| SigLIP frames only | 0.429 | 0.366 | 0.561 |
+| without the visual lane | 0.323 | 0.268 | 0.390 |
+| dense text only | 0.305 | 0.268 | 0.342 |
+| *BM25* | 0.369 | 0.342 | 0.463 |
+| *random* | 0.006 | 0.002 | 0.022 |
 
-| modality | n | MRR | R@5 | strongest single lane (hit@10 alone) |
-|---|---|---|---|---|
-| multi | 44 | 0.645 | 0.773 | text (0.91) |
-| ocr | 9 | 0.500 | 0.556 | ocr (0.78) |
-| semantic | 16 | 0.734 | 0.750 | lexical (0.94) |
-| speech | 46 | 0.606 | 0.717 | text (0.85) |
-| visual | 4 | 0.500 | 0.500 | visual (0.75) |
+Removing the visual lane (−0.18) or using dense text alone (−0.20) is significantly worse; the lead over BM25 (+0.14) is **not** significant after Holm correction at n = 41.
 
-| lane | had the answer in its own top-10 | only lane that found it |
-|---|---|---|
-| text | 0.82 | 8 |
-| lexical | 0.76 | 5 |
-| ocr | 0.44 | 3 |
-| visual | 0.26 | 3 |
-| caption | 0.00 | 0 |
-| temporal | 0.00 | 0 |
-| **any lane (ceiling)** | **0.94** | fused system: 0.76 |
+Full tables, per-modality breakdowns and CIs: `eval/results/491b5aa/*/compare.md`. Reports before 2026-12 are archived in `eval/results/historical/` and are not comparable with these (no provenance, pre-fix index).
 <!-- eval-tables:end -->
 
 ### What the numbers say
+
+*Findings from the 2026-09 ablations on the dev sets (pre-v2 protocol, uncorrected for multiple comparisons): hypotheses to re-test, not established results.*
 
 - **Hand-written queries are much harder than generated ones** (MRR 0.51 vs 0.63). The gap is the cost of circular evaluation — a dataset generated from the index flatters the index.
 - **Fusion earns its keep on real queries.** Dense text alone scores MRR 0.31 on hand-written queries (−0.20, significant). On the generated set the cross-encoder (−0.21) and the keyword lane (−0.11) are the two largest contributors.

@@ -307,8 +307,10 @@ def dataset_import(
 
     adapter = get_adapter(name)
     ids = [ln.strip() for ln in Path(ids_file).read_text().splitlines() if ln.strip()] if ids_file else None
+    sealed = Path(__file__).resolve().parents[2] / "eval/subsets/qvh_val_heldout_150.txt"
+    exclude = set(sealed.read_text().split()) if (name == "qvhighlights" and sealed.exists()) else None
     with _sync_session() as s:
-        r = import_split(s, adapter, Path(dir), split, limit=limit, seed=seed, ids=ids)
+        r = import_split(s, adapter, Path(dir), split, limit=limit, seed=seed, ids=ids, exclude=exclude)
     typer.echo(f"{name}/{split}: {r.videos} videos, {r.queries} queries, {r.linked} already in the library")
 
 

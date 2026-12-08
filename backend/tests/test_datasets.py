@@ -142,3 +142,15 @@ def test_reserved_worker_and_offline_budget(engine):
         assert q.lease(conn, "w2", ["cpu"], offline_budget=1)["payload"]["k"] == "user"
         q.complete(conn, first)
         assert q.lease(conn, "w2", ["cpu"], offline_budget=1)["payload"]["k"] == "bench_b"
+
+
+def test_random_import_never_samples_sealed_clips(engine, tmp_path):
+    root = _root(tmp_path)
+    sealed = {"abc_DEF-1_210.0_360.0", "zzz9_0.0_150.0"}
+    with Session(engine) as s:
+        r = import_split(s, QVHighlights(), root, "val", limit=3, exclude=sealed)
+        assert r.videos == 1
+        assert {v.external_id for v in s.scalars(select(DatasetVideo))} == {"qqq_60.0_210.0"}
+        # an explicit id list is a deliberate choice (e.g. a pre-registered unsealing)
+        import_split(s, QVHighlights(), root, "val", ids=["zzz9_0.0_150.0"], exclude=sealed)
+        assert "zzz9_0.0_150.0" in {v.external_id for v in s.scalars(select(DatasetVideo))}
