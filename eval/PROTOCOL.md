@@ -89,6 +89,9 @@ Written before any held-out clip was fetched. Results of the method are known on
   - the system baselines (random, whole clip, segment oracle, BM25);
   - the dev → held-out change for B (generalisation gap).
 - **One run.** The results are committed whatever they are.
+- **Deviations (logged as they happen):**
+  - 2026-12-08: Docker Desktop crashed mid-indexing. Held-out indexing resumed on workers at a9a6592 instead of 9906751. The changes between the two that affect indexing are none: scratch cleanup after finalize, and `dense_frames` (off by default). Arm B computes its own embeddings either way.
+  - The integration criterion was checked on dev before unsealing: integrated mAP 0.355 vs script 0.352 (±0.01 required).
 
 ## Held-out unsealing log
 
