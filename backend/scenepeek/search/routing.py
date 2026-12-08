@@ -35,7 +35,7 @@ class HeuristicRouter:
     def route(self, p: QueryPlan, base: dict[str, float]) -> dict[str, float]:
         w = dict(base)
         cues = set(p.cues)
-        visual_like = [lane for lane in ("visual", "caption", "temporal") if lane in w]
+        visual_like = [lane for lane in ("visual", "caption", "temporal", "dense") if lane in w]
         if "split" in cues:
             for lane in visual_like:
                 w[lane] *= 1.4

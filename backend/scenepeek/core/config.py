@@ -90,6 +90,7 @@ class Settings(BaseSettings):
     # temporal (multi-frame) lane: 0 in ranking (measured null as configured); opt-in indexing
     temporal_enabled: bool = False
     weight_temporal: float = 0.0
+    weight_dense: float = 0.0  # ANN over every second (dense_frames); needs an index at scale
     temporal_model: str = "microsoft/xclip-base-patch32"
     temporal_window_s: float = 8.0
     temporal_stride_s: float = 4.0

@@ -93,6 +93,30 @@ async def by_visual_vector(s: AsyncSession, q: np.ndarray, k: int, video_ids=Non
     return [Cand(r[0], float(r[1])) for r in rows]
 
 
+async def by_dense(s: AsyncSession, q: np.ndarray, k: int, video_ids=None) -> list[Cand]:
+    """Exhaustive retrieval: nearest seconds over every per-second embedding, max-pooled to the
+    segment containing them. Without an ANN index this is an exact scan of dense_frames."""
+    sql = text(
+        f"""
+        WITH top AS (
+            SELECT video_id, t_s, 1 - (embedding <=> CAST(:q AS halfvec)) AS score FROM dense_frames
+            WHERE TRUE {_filter(video_ids, "dense_frames")}
+            ORDER BY embedding <=> CAST(:q AS halfvec)
+            LIMIT :kf
+        )
+        SELECT s.id, MAX(top.score) AS score
+        FROM top JOIN segments s
+          ON s.video_id = top.video_id AND top.t_s >= s.start_s AND top.t_s < s.end_s
+        GROUP BY s.id
+        ORDER BY score DESC
+        LIMIT :k
+        """
+    )
+    await _ann_budget(s, k * 3)
+    rows = await s.execute(sql, {"q": _vec(q), "k": k, "kf": k * 3, "vids": video_ids})
+    return [Cand(r[0], float(r[1])) for r in rows]
+
+
 def _websearch(terms: list[str], phrases: list[str]) -> str:
     parts = [f'"{p}"' for p in phrases] + terms
     return " OR ".join(parts)

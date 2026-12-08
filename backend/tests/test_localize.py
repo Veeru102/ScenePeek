@@ -149,3 +149,23 @@ def test_dense_write_replaces_a_chunks_rows(engine):
         s.commit()
         rows = s.query(DenseFrame).filter_by(chunk_id=c.id).order_by(DenseFrame.t_s).all()
         assert [r.t_s for r in rows] == [0.0, 1.0] and abs(float(list(rows[1].embedding)[1]) - 1) < 1e-3
+
+
+def test_dense_lane_maps_nearest_seconds_to_their_segments(engine, test_db_url, monkeypatch):
+    a, _ = _seed(engine)
+    monkeypatch.setattr(service, "_encode", lambda p, on, tm=None: {"visual": _unit(1.0, 0)})
+    cfg = SearchConfig(
+        lanes={"dense": 1.0}, router="fixed", rerank=False, max_hits_per_video=3, dedup_window_s=0
+    )
+
+    async def go():
+        aeng = create_async_engine(test_db_url.replace("+psycopg", "+asyncpg"))
+        monkeypatch.setattr(service, "get_sessionmaker", lambda: async_sessionmaker(aeng))
+        async with AsyncSession(aeng) as s:
+            res = await service.search(s, "anything", service.SearchOptions(limit=3, config=cfg))
+        await aeng.dispose()
+        return res
+
+    res = asyncio.run(go())
+    assert res.lanes_run == ["dense"]
+    assert {(h.video.id, h.start_s) for h in res.hits[:2]} == {(a, 100.0), (a, 110.0)}

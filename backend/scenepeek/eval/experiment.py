@@ -35,7 +35,15 @@ from scenepeek.eval.metrics import (
     temporal_metrics,
 )
 from scenepeek.eval.runner import apply_overrides
-from scenepeek.models import DatasetQuery, DatasetVideo, Experiment, ExperimentResult, IndexVersion, Video
+from scenepeek.models import (
+    Dataset,
+    DatasetQuery,
+    DatasetVideo,
+    Experiment,
+    ExperimentResult,
+    IndexVersion,
+    Video,
+)
 from scenepeek.models.experiment import ExperimentStatus
 from scenepeek.search.config import SearchConfig
 from scenepeek.search.service import SearchOptions, search
@@ -61,6 +69,9 @@ class ExperimentSpec:
     # dev: examined/tuned on (every number so far) | heldout: sealed, run only for pre-registered
     # final comparisons (eval/PROTOCOL.md) | train: may be fit to
     role: str = "dev"
+    # scope: corpus searches the union of these instead of the whole library, e.g.
+    # [{dataset: qvhighlights, split: train}, {dataset: qvhighlights, split: val, videos_file: ...}]
+    corpus: list = field(default_factory=list)
 
     @classmethod
     def from_yaml(cls, path: str | Path) -> "ExperimentSpec":
@@ -166,6 +177,38 @@ def score_ranking(hits: list[Range], relevant: list[Range], tolerance_s: float) 
     }
 
 
+HELDOUT_FILE = "eval/subsets/qvh_val_heldout_150.txt"
+
+
+def resolve_corpus(s, spec: ExperimentSpec, query_vids: list[uuid.UUID]) -> list[uuid.UUID]:
+    """The videos a corpus-scope run searches. A dev run may never search sealed held-out clips,
+    even as distractors (their content would then shape dev-tuned choices)."""
+    out: set[uuid.UUID] = set()
+    for c in spec.corpus:
+        q = (
+            select(DatasetVideo.video_id, DatasetVideo.external_id)
+            .join(Dataset, Dataset.id == DatasetVideo.dataset_id)
+            .join(Video, Video.id == DatasetVideo.video_id)
+            .where(Dataset.name == c["dataset"], Video.status == "ready")
+        )
+        if c.get("split"):
+            q = q.where(DatasetVideo.split == c["split"])
+        rows = s.execute(q).all()
+        if c.get("videos_file"):
+            keep = set((provenance.REPO / c["videos_file"]).read_text().split())
+            rows = [r for r in rows if r[1] in keep]
+        if spec.role != "heldout":
+            sealed_f = provenance.REPO / HELDOUT_FILE
+            sealed = set(sealed_f.read_text().split()) if sealed_f.exists() else set()
+            if any(r[1] in sealed for r in rows):
+                raise SealedSplit(f"{spec.name}: corpus entry {c} contains sealed held-out clips")
+        out.update(r[0] for r in rows)
+    missing = set(query_vids) - out
+    if missing:
+        raise ValueError(f"{len(missing)} query videos are not in the corpus")
+    return sorted(out)
+
+
 def _key_of(vids: list[uuid.UUID]) -> dict[str, str]:
     with _sync_session() as s:
         return {
@@ -184,7 +227,7 @@ async def _evaluate(
         for q in qs:
             if spec.scope == "video":
                 restrict = [q.video_id]
-            elif spec.scope == "dataset":
+            elif spec.scope == "dataset" or spec.corpus:
                 restrict = vids
             else:
                 restrict = None
@@ -284,6 +327,8 @@ def run(
     cfg = SearchConfig.from_settings().with_overrides(spec.search)
     with _sync_session() as s:
         qs, vids, dataset_id = load_queries(s, spec)
+        if spec.scope == "corpus" and spec.corpus:
+            vids = resolve_corpus(s, spec, vids)
         if not qs:
             raise RuntimeError(
                 f"no evaluable queries for {spec.dataset}/{spec.split}: run `scenepeek dataset import` "

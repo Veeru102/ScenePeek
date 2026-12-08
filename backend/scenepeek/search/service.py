@@ -122,10 +122,14 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
     timings["plan"] = (time.perf_counter() - t0) * 1000
 
     # a lane with weight 0 is skipped entirely: no encode, no query, no signal leaking into rerank
-    on = {m: p.weights.get(m, 0.0) > 0 for m in ("text", "visual", "lexical", "ocr", "caption", "temporal")}
+    on = {
+        m: p.weights.get(m, 0.0) > 0
+        for m in ("text", "visual", "lexical", "ocr", "caption", "temporal", "dense")
+    }
 
     t0 = time.perf_counter()
     enc = dict(on)
+    enc["visual"] = enc["visual"] or on["dense"]
     if cfg.localizer == "dense":
         enc["visual"] = True
         enc["text"] = enc["text"] or cfg.localize_evidence.get("text", 0.0) > 0
@@ -139,7 +143,7 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
     from scenepeek.ml.versions import short
 
     temporal_key = short(cfg.models.get("temporal", ""))
-    text_c, vis_c, lex_c, ocr_c, cap_c, tmp_c = await asyncio.gather(
+    text_c, vis_c, lex_c, ocr_c, cap_c, tmp_c, dense_c = await asyncio.gather(
         _own(cand.by_text_vector, qv["text"], k, vids) if on["text"] else _empty(),
         _own(cand.by_visual_vector, qv["visual"], k, vids) if on["visual"] else _empty(),
         _own(cand.by_lexical, p.lexical_terms, p.exact_phrases, k, vids) if on["lexical"] else _empty(),
@@ -148,6 +152,7 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
         else _empty(),
         _own(cand.by_caption, qv["caption"], k, vids) if on["caption"] else _empty(),
         _own(cand.by_temporal, qv["temporal"], k, temporal_key, vids) if on["temporal"] else _empty(),
+        _own(cand.by_dense, qv["visual"], k, vids) if on["dense"] else _empty(),
     )
     timings["candidates"] = (time.perf_counter() - t0) * 1000
     lists = {
@@ -157,6 +162,7 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
         "ocr": ocr_c,
         "caption": cap_c,
         "temporal": tmp_c,
+        "dense": dense_c,
     }
     lanes_run = [m for m, flag in on.items() if flag]
 

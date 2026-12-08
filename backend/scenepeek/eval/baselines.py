@@ -139,6 +139,8 @@ def run(
     stop = _stopwords()
     with ex._sync_session() as s:
         qs, vids, _ = load_queries(s, spec)
+        if spec.scope == "corpus" and spec.corpus:
+            vids = ex.resolve_corpus(s, spec, vids)
         key_of = ex._key_of(vids)
         segs = _segments(s, vids, key_of)
         durations = _durations(s, vids, key_of)

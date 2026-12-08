@@ -155,3 +155,28 @@ def test_heldout_spec_is_sealed_and_video_subsets_filter(engine, tmp_path, monke
         ex.ExperimentSpec(name="h2", dataset="unit_yaml", role="heldout"), reports_dir=tmp_path, unseal=True
     )
     assert report["role"] == "heldout"
+
+
+def test_corpus_scope_searches_the_declared_corpus_and_refuses_sealed_clips(engine, tmp_path, monkeypatch):
+    ids = _setup_unit_dataset(engine, tmp_path, monkeypatch)
+    monkeypatch.setattr(ex.provenance, "REPO", tmp_path)
+    (tmp_path / "only_v1.txt").write_text("v1\n")
+    spec = ex.ExperimentSpec(
+        name="c",
+        dataset="unit_yaml",
+        scope="corpus",
+        subset={"videos_file": "only_v1.txt"},
+        corpus=[{"dataset": "unit_yaml"}],
+    )
+    with ex._sync_session() as s:
+        qs, vids, _ = ex.load_queries(s, spec)
+        assert {q.video_key for q in qs} == {"v1"}
+        assert set(ex.resolve_corpus(s, spec, vids)) == {ids["v1"], ids["v2"]}  # v2 is a distractor
+        (tmp_path / "eval/subsets").mkdir(parents=True)
+        (tmp_path / ex.HELDOUT_FILE).write_text("v2\n")
+        with pytest.raises(ex.SealedSplit):
+            ex.resolve_corpus(s, spec, vids)
+        narrow = ex.ExperimentSpec(
+            name="n", dataset="unit_yaml", corpus=[{"dataset": "unit_yaml", "videos_file": "only_v1.txt"}]
+        )
+        assert ex.resolve_corpus(s, narrow, vids) == [ids["v1"]]

@@ -8,7 +8,7 @@ from typing import Any
 
 from scenepeek.core.config import get_settings
 
-LANES = ("text", "lexical", "visual", "ocr", "caption", "temporal")
+LANES = ("text", "lexical", "visual", "ocr", "caption", "temporal", "dense")
 
 
 @dataclass(frozen=True)
@@ -50,6 +50,7 @@ class SearchConfig:
                 "ocr": s.weight_ocr,
                 "caption": s.weight_caption,
                 "temporal": s.weight_temporal,
+                "dense": s.weight_dense,
             },
             router=s.router,
             fusion=s.fusion_method,
