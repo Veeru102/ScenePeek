@@ -1,0 +1,15 @@
+dataset: qvhighlights
+split: train
+scope: video
+limit: 10
+tolerance_s: 3.0
+subset:
+  videos_file: eval/subsets/qvh_train_250.txt
+role: train
+name: train_ev_gate
+search:
+  localizer: dense
+  localize_evidence:
+    visual: 1.0
+    text: 1.0
+  localize_gate: sharpest

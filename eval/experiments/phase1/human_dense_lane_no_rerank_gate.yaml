@@ -1,0 +1,15 @@
+dataset: scenepeek_human
+split: test
+scope: dataset
+limit: 10
+tolerance_s: 3
+role: dev
+name: human_dense_lane_no_rerank_gate
+search:
+  lanes:
+    dense: 0.8
+  rerank: false
+  localize_evidence:
+    visual: 1.0
+    text: 1.0
+  localize_gate: sharpest
