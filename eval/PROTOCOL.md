@@ -97,4 +97,4 @@ Written before any held-out clip was fetched. Results of the method are known on
 
 | date | spec(s) | pre-registered comparison | result file |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-12-08 | `qvh_val_heldout` (system default) vs `phase1_dense_siglip.py --subset heldout` | Pre-registration 1. **Success.** n=134 paired (130 of 150 clips available). Δ mAP +0.241 [+0.187, +0.295] (0.047 → 0.288); Δ R1@0.5 +0.321 (0.187 → 0.507); Δ R1@0.7 +0.284 (0.045 → 0.328); all Holm p < 0.0001. Dev → held-out for B: mAP 0.352 → 0.288. | `eval/results/heldout/prereg1_result.json` |

@@ -1,0 +1,29 @@
+134 heldout queries with an indexed clip
+2026-12-08 09:54:02 [info     ] loading model                  device=mps model=siglip
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 9258.20it/s]
+2026-12-08 09:54:07 [info     ] model ready                    model=siglip seconds=5.4
+
+method                       R1@0.5  R1@0.7  mAP    mean span (s)
+fixed10/mean                 0.216   0.060   0.060  10.0
+fixed10/max                  0.194   0.030   0.050  10.0
+fixed10/contrast             0.216   0.060   0.060  10.0
+fixed10@50/mean              0.231   0.067   0.072  10.0
+fixed10@50/max               0.209   0.045   0.063  10.0
+fixed10@50/contrast          0.231   0.067   0.072  10.0
+fixed20@75/mean              0.485   0.313   0.249  20.0
+fixed20@75/max               0.366   0.149   0.194  20.0
+fixed20@75/contrast          0.485   0.313   0.249  20.0
+ms10-20-40@50/mean           0.231   0.067   0.137  10.0
+ms10-20-40@50/max            0.261   0.060   0.157  18.3
+ms10-20-40@50/contrast       0.410   0.179   0.214  16.4
+ms6-12-24-48@50/mean         0.082   0.015   0.070  6.0
+ms6-12-24-48@50/max          0.157   0.037   0.127  13.1
+ms6-12-24-48@50/contrast     0.216   0.097   0.161  11.6
+peak-span/d=0.25             0.343   0.179   0.192  10.7
+peak-span/d=0.5              0.507   0.328   0.288  18.5
+peak-span/d=0.75             0.545   0.351   0.319  22.9
+
+frames/clip dense 149 vs indexed 43.2
