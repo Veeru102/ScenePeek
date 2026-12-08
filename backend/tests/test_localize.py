@@ -133,6 +133,35 @@ def test_search_relocalises_inside_the_top_videos(engine, test_db_url, monkeypat
     assert [h.video.id for h in res.hits].index(b) > 0
 
 
+def test_interleave_puts_each_videos_best_span_first(engine, test_db_url, monkeypatch):
+    a, b = _seed(engine)
+    q_text = np.zeros(384, dtype=np.float32)
+    q_text[0] = 1.0
+    monkeypatch.setattr(service, "_encode", lambda p, on, tm=None: {"text": q_text, "visual": _unit(1.0, 0)})
+
+    async def go(order):
+        cfg = SearchConfig(
+            lanes={"text": 1.0},
+            router="fixed",
+            rerank=False,
+            localizer="dense",
+            max_hits_per_video=3,
+            localize_order=order,
+        )
+        aeng = create_async_engine(test_db_url.replace("+psycopg", "+asyncpg"))
+        monkeypatch.setattr(service, "get_sessionmaker", lambda: async_sessionmaker(aeng))
+        async with AsyncSession(aeng) as s:
+            res = await service.search(s, "anything", service.SearchOptions(limit=6, config=cfg))
+        await aeng.dispose()
+        return [h.video.id for h in res.hits]
+
+    grouped, mixed = asyncio.run(go("video")), asyncio.run(go("interleave"))
+    assert grouped[0] == mixed[0] == a  # the top hit never changes
+    assert sorted(map(str, grouped)) == sorted(map(str, mixed))  # same hits, reordered
+    assert grouped[1] == a and mixed[1] == b
+    assert sum(v == b for v in grouped) <= 3  # the fallback video obeys max_hits_per_video too
+
+
 def test_dense_write_replaces_a_chunks_rows(engine):
     from scenepeek.pipeline import dense
 

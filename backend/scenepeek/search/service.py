@@ -290,10 +290,9 @@ async def _localized(s, hits, seg_rows, videos, qv, cfg: SearchConfig, opts: Sea
     cands = []  # (rank key, video id, start, end, span score)
     for vid in order:
         vnorm = 1.0 if vmax - vmin < 1e-9 else (vscore[vid] - vmin) / (vmax - vmin)
-        if vid not in curves:  # not densely indexed: keep its segment hits
-            for h in hits:
-                if h.video_id == vid:
-                    cands.append(((vnorm, h.score), vid, h.start_s, h.end_s, h.score, h.segment_id))
+        if vid not in curves:  # not densely indexed: keep its best segment hits
+            for h in [h for h in hits if h.video_id == vid][:per_video]:
+                cands.append(((vnorm, h.score), vid, h.start_s, h.end_s, h.score, h.segment_id))
             continue
         ts = np.asarray(curves[vid][0], dtype=np.float64)
         ev = {"visual": np.asarray(curves[vid][1], dtype=np.float32)}
@@ -309,6 +308,10 @@ async def _localized(s, hits, seg_rows, videos, qv, cfg: SearchConfig, opts: Sea
                 ((vnorm + cfg.localize_mix * sp.score, sp.score), vid, sp.start_s, sp.end_s, sp.score, None)
             )
     cands.sort(key=lambda c: c[0], reverse=True)
+    if cfg.localize_order == "interleave":  # each video's best span first, then the second-best, ...
+        seen: dict = {}
+        nth = [seen.__setitem__(c[1], seen.get(c[1], -1) + 1) or seen[c[1]] for c in cands]
+        cands = [c for _, c in sorted(zip(nth, cands, strict=True), key=lambda x: x[0])]
 
     out = []
     for key, vid, a, b, sc, seg_id in cands[: opts.limit]:
