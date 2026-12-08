@@ -1,0 +1,11 @@
+dataset: scenepeek_human
+split: test
+scope: dataset
+limit: 10
+tolerance_s: 3
+role: dev
+name: human_plus_dense_lane_no_rerank
+search:
+  lanes:
+    dense: 0.8
+  rerank: false

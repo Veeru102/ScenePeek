@@ -1,0 +1,15 @@
+dataset: scenepeek_human
+split: test
+scope: dataset
+limit: 10
+tolerance_s: 3
+role: dev
+name: human_exhaustive_dense_only
+search:
+  rerank: false
+  lanes:
+    text: 0.0
+    lexical: 0.0
+    ocr: 0.0
+    visual: 0.0
+    dense: 1.0
