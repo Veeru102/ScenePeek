@@ -27,8 +27,11 @@ def migrate():
 
     from alembic import command
 
+    from scenepeek.core.storage import ensure_bucket
+
     cfg = Config(str(Path(__file__).resolve().parent.parent / "alembic.ini"))
     command.upgrade(cfg, "head")
+    ensure_bucket()
 
 
 @app.command()

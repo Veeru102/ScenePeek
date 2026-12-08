@@ -1,4 +1,4 @@
-"""S3/MinIO object storage helpers. Object keys are deterministic per video so reprocessing overwrites."""
+"""S3 object storage helpers (SeaweedFS locally, any S3 in production). Object keys are deterministic per video so reprocessing overwrites."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -38,11 +38,30 @@ def bucket() -> str:
 
 
 def ensure_bucket() -> None:
+    """Create the (private) bucket and allow the web app's origins to PUT presigned uploads.
+
+    Nothing is readable anonymously: every browser read and write goes through a presigned URL."""
     c = internal_client()
     try:
         c.head_bucket(Bucket=bucket())
     except ClientError:
         c.create_bucket(Bucket=bucket())
+    origins = get_settings().cors_origin_list
+    if origins:
+        c.put_bucket_cors(
+            Bucket=bucket(),
+            CORSConfiguration={
+                "CORSRules": [
+                    {
+                        "AllowedOrigins": origins,
+                        "AllowedMethods": ["GET", "PUT", "HEAD"],
+                        "AllowedHeaders": ["*"],
+                        "ExposeHeaders": ["ETag"],
+                        "MaxAgeSeconds": 3600,
+                    }
+                ]
+            },
+        )
 
 
 # ---- key layout -------------------------------------------------------------

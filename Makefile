@@ -7,7 +7,7 @@ install:
 	cd frontend && npm install
 
 up:
-	docker compose up -d postgres minio minio-init api web
+	docker compose up -d postgres s3 api web
 
 down:
 	docker compose down
