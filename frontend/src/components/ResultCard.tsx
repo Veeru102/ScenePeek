@@ -50,8 +50,11 @@ export function ResultCard({
         <span className="absolute bottom-1.5 left-1.5 rounded bg-black/75 px-1.5 py-0.5 font-mono text-[11px] text-white">
           {fmtTime(hit.start_s)}
         </span>
-        <span className="absolute right-1.5 top-1.5 rounded bg-accent/90 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
-          {(hit.score * 100).toFixed(0)}
+        <span
+          title="Fused relevance score: comparable within one result list, not a probability"
+          className="absolute right-1.5 top-1.5 rounded bg-accent/90 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white"
+        >
+          {hit.score.toFixed(2)}
         </span>
       </button>
       <div className="min-w-0 flex-1 space-y-1.5">
