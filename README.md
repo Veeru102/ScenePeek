@@ -24,7 +24,7 @@ with ranked, timestamp-level results you can play instantly.
 | **Learned retrieval decisions** | A learned router trained from measured lane outcomes (not hand labels); **hard-negative mining** from recorded failures → reranker fine-tuning script; both compared against their baselines through the same experiment harness |
 | **Versioned representations** | Every embedding / transcript / OCR row is tagged with the model that produced it; new encoder versions are backfilled *next to* the old ones (partial HNSW index per version) and A/B'd before anything is retired |
 | **Async pipeline** | Postgres-backed job queue (`FOR UPDATE SKIP LOCKED`), heartbeats + reaper, DB-clock scheduling, exponential backoff, transcript checkpoints so retries skip ASR, **priority bands + an offline concurrency budget** so bulk benchmark imports never starve interactive uploads. A worker dying mid-job is covered by an automated chaos test. |
-| **Incremental indexing** | 60-second chunks become searchable the moment they commit — long videos are searchable within ~20 s of upload |
+| **Incremental indexing** | 60-second chunks become searchable the moment they commit, so search starts before the whole video is indexed (time-to-first-segment for long videos is not yet measured: probe transcodes the whole file first) |
 | **Semantic timeline** | Topic segmentation from embedding drift + slide-heading changes; labels from slide titles or KeyBERT-style keyphrases |
 | **Observability & CI** | Prometheus metrics, Grafana dashboard, in-app System page; GitHub Actions runs ruff + pytest (real Postgres) + vitest + build |
 
@@ -201,7 +201,7 @@ With ~1 s offline jobs, strict priority ordering alone already keeps the interac
 
 | metric | value |
 |---|---|
-| Time to first searchable segment | ~20 s after upload |
+| Time to first searchable segment | ~20 s after upload for short clips (2026-09); not measured for long videos |
 | Search latency (host, MPS) | p50 ≈ 300 ms with rerank across 14 videos / 3 000 segments, ≈ 30 ms without |
 | Search latency (Docker, CPU) | ≈ 1.2 s with rerank (top-15), ≈ 110 ms without |
 | Crash recovery | worker dies mid-chunk → reaper requeues after lease expiry → retry reuses the checkpointed transcript, no duplicate rows (`tests/test_recovery.py`) |
