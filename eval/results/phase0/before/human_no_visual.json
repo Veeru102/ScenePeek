@@ -1,0 +1,7259 @@
+{
+  "name": "human_no_visual",
+  "experiment_id": "526c0285-c019-46ab-b900-e784e8c11e16",
+  "config": {
+    "name": "human_no_visual",
+    "dataset": "scenepeek_human",
+    "split": "test",
+    "subset": {},
+    "scope": "dataset",
+    "limit": 10,
+    "tolerance_s": 3,
+    "search": {
+      "lanes": {
+        "visual": 0.0
+      }
+    },
+    "settings": {},
+    "group_by": "modality",
+    "search_config": {
+      "lanes": {
+        "text": 1.0,
+        "lexical": 0.8,
+        "visual": 0.0,
+        "ocr": 0.6,
+        "caption": 0.0,
+        "temporal": 0.0
+      },
+      "router": "heuristic",
+      "fusion": "weighted",
+      "rrf_k": 60,
+      "candidates": 200,
+      "rerank": true,
+      "reranker": "BAAI/bge-reranker-base",
+      "rerank_top_k": 30,
+      "final_mix": {
+        "rerank": 0.5,
+        "fused": 0.3,
+        "visual": 0.2
+      },
+      "caption_in_rerank_passage": false,
+      "ocr_no_cue_factor": 1.0,
+      "ocr_trgm_threshold": 0.45,
+      "dedup_window_s": 12.0,
+      "max_hits_per_video": 3,
+      "span_mode": "segment",
+      "models": {
+        "asr": "whisper-small.en",
+        "text": "bge-small-en-v1.5",
+        "frame": "siglip-base-patch16-224",
+        "ocr": "rapidocr-1.4.4",
+        "caption": "blip-image-captioning-base",
+        "reranker": "bge-reranker-base",
+        "temporal": "microsoft/xclip-base-patch32"
+      }
+    }
+  },
+  "dataset": "scenepeek_human/test",
+  "scope": "dataset",
+  "code_sha": "ef6e9df",
+  "ran_at": "2026-12-08T03:19:50.092241+00:00",
+  "overall": {
+    "mrr": 0.3232,
+    "ndcg@10": 0.3404,
+    "recall@1": 0.2683,
+    "recall@5": 0.3902,
+    "recall@10": 0.3902,
+    "hit@1": 0.2683,
+    "hit@5": 0.3902,
+    "hit@10": 0.3902,
+    "r1@0.5": 0.0,
+    "r1@0.7": 0.0,
+    "r5@0.5": 0.0244,
+    "r5@0.7": 0.0244,
+    "map@0.5": 0.0061,
+    "map@0.75": 0.0061,
+    "map": 0.0049,
+    "latency_p50_ms": 296.0,
+    "latency_p95_ms": 410.5,
+    "lanes_per_query": 3,
+    "n": 41,
+    "lanes": {
+      "caption": {
+        "hit@10": 0.0,
+        "unique": 0
+      },
+      "lexical": {
+        "hit@10": 0.3902,
+        "unique": 0
+      },
+      "ocr": {
+        "hit@10": 0.2683,
+        "unique": 1
+      },
+      "temporal": {
+        "hit@10": 0.0,
+        "unique": 0
+      },
+      "text": {
+        "hit@10": 0.4146,
+        "unique": 0
+      },
+      "visual": {
+        "hit@10": 0.0,
+        "unique": 0
+      }
+    },
+    "lane_ceiling": 0.439
+  },
+  "by_modality": {
+    "multi": {
+      "mrr": 0.5357,
+      "ndcg@10": 0.5802,
+      "recall@1": 0.4286,
+      "recall@5": 0.7143,
+      "recall@10": 0.7143,
+      "hit@1": 0.4286,
+      "hit@5": 0.7143,
+      "hit@10": 0.7143,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.1429,
+      "r5@0.7": 0.1429,
+      "map@0.5": 0.0357,
+      "map@0.75": 0.0357,
+      "map": 0.0286,
+      "latency_p50_ms": 301.5,
+      "latency_p95_ms": 410.5,
+      "lanes_per_query": 3,
+      "n": 7,
+      "lanes": {
+        "caption": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "lexical": {
+          "hit@10": 0.5714,
+          "unique": 0
+        },
+        "ocr": {
+          "hit@10": 0.7143,
+          "unique": 1
+        },
+        "temporal": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "text": {
+          "hit@10": 0.7143,
+          "unique": 0
+        },
+        "visual": {
+          "hit@10": 0.0,
+          "unique": 0
+        }
+      },
+      "lane_ceiling": 0.8571
+    },
+    "ocr": {
+      "mrr": 0.75,
+      "ndcg@10": 0.7718,
+      "recall@1": 0.6667,
+      "recall@5": 0.8333,
+      "recall@10": 0.8333,
+      "hit@1": 0.6667,
+      "hit@5": 0.8333,
+      "hit@10": 0.8333,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "latency_p50_ms": 279.5,
+      "latency_p95_ms": 340.2,
+      "lanes_per_query": 3,
+      "n": 6,
+      "lanes": {
+        "caption": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "lexical": {
+          "hit@10": 0.8333,
+          "unique": 0
+        },
+        "ocr": {
+          "hit@10": 0.5,
+          "unique": 0
+        },
+        "temporal": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "text": {
+          "hit@10": 0.8333,
+          "unique": 0
+        },
+        "visual": {
+          "hit@10": 0.0,
+          "unique": 0
+        }
+      },
+      "lane_ceiling": 0.8333
+    },
+    "speech": {
+      "mrr": 0.5,
+      "ndcg@10": 0.5262,
+      "recall@1": 0.4,
+      "recall@5": 0.6,
+      "recall@10": 0.6,
+      "hit@1": 0.4,
+      "hit@5": 0.6,
+      "hit@10": 0.6,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "latency_p50_ms": 321.0,
+      "latency_p95_ms": 667.1,
+      "lanes_per_query": 3,
+      "n": 10,
+      "lanes": {
+        "caption": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "lexical": {
+          "hit@10": 0.7,
+          "unique": 0
+        },
+        "ocr": {
+          "hit@10": 0.3,
+          "unique": 0
+        },
+        "temporal": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "text": {
+          "hit@10": 0.7,
+          "unique": 0
+        },
+        "visual": {
+          "hit@10": 0.0,
+          "unique": 0
+        }
+      },
+      "lane_ceiling": 0.7
+    },
+    "visual": {
+      "mrr": 0.0,
+      "ndcg@10": 0.0,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "latency_p50_ms": 288.9,
+      "latency_p95_ms": 689.1,
+      "lanes_per_query": 3,
+      "n": 18,
+      "lanes": {
+        "caption": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "lexical": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "ocr": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "temporal": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "text": {
+          "hit@10": 0.0,
+          "unique": 0
+        },
+        "visual": {
+          "hit@10": 0.0,
+          "unique": 0
+        }
+      },
+      "lane_ceiling": 0.0
+    }
+  },
+  "queries": [
+    {
+      "id": "human.bigbuckbunny.1",
+      "query_id": "4bc670ff-1a30-42ef-9fcc-aff750c9e81c",
+      "text": "River",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 689.1,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1060.17,
+          "end_s": 1070.2
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 92.34,
+          "end_s": 101.02
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 3621.06,
+          "end_s": 3630.18
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "39398d55-3ada-4ddd-a854-709ad1329fbb",
+          "video": "underactuated_robotics",
+          "start_s": 1060.17,
+          "end_s": 1070.2,
+          "score": 0.3135,
+          "signals": {
+            "text": 0.6424,
+            "lexical": 0.0909,
+            "rerank": 0.027,
+            "fused": 1.7035
+          }
+        },
+        {
+          "segment_id": "51dc7247-75f1-49df-97b2-3f6f15278f78",
+          "video": "mit_streams",
+          "start_s": 92.34,
+          "end_s": 101.02,
+          "score": 0.1861,
+          "signals": {
+            "text": 0.5647,
+            "rerank": 0.2291,
+            "fused": 0.4064
+          }
+        },
+        {
+          "segment_id": "7c4b899e-8940-41c1-ab9a-17078f9d780e",
+          "video": "mit_streams",
+          "start_s": 3621.06,
+          "end_s": 3630.18,
+          "score": 0.1537,
+          "signals": {
+            "text": 0.5969,
+            "rerank": 0.0917,
+            "fused": 0.6126
+          }
+        },
+        {
+          "segment_id": "1b513a66-58ea-42e7-88dc-b8790b77c795",
+          "video": "underactuated_robotics",
+          "start_s": 1020.0,
+          "end_s": 1029.93,
+          "score": 0.1263,
+          "signals": {
+            "text": 0.6125,
+            "rerank": 0.0017,
+            "fused": 0.7123
+          }
+        },
+        {
+          "segment_id": "d75d6fe9-c9ef-4bc2-acdd-949a642c1042",
+          "video": "mit_streams",
+          "start_s": 850.0,
+          "end_s": 860.0,
+          "score": 0.1235,
+          "signals": {
+            "text": 0.6107,
+            "rerank": 0.0001,
+            "fused": 0.7008
+          }
+        },
+        {
+          "segment_id": "1d3c0879-405f-4fb4-826b-3adbe0bf3fb7",
+          "video": "underactuated_robotics",
+          "start_s": 1110.24,
+          "end_s": 1119.93,
+          "score": 0.111,
+          "signals": {
+            "text": 0.5985,
+            "rerank": 0.0028,
+            "fused": 0.6224
+          }
+        },
+        {
+          "segment_id": "96dc77c7-5a1b-46c3-a446-98a3a3a5aa43",
+          "video": "bigbuckbunny",
+          "start_s": 550.0,
+          "end_s": 560.0,
+          "score": 0.1061,
+          "signals": {
+            "ocr": 0.6667,
+            "rerank": 0.0009,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "8077cdb0-762e-4957-b5dc-922c3253f579",
+          "video": "mit_redblack",
+          "start_s": 2491.22,
+          "end_s": 2499.06,
+          "score": 0.0876,
+          "signals": {
+            "text": 0.5789,
+            "rerank": 0.0,
+            "fused": 0.4975
+          }
+        },
+        {
+          "segment_id": "87196bfe-ddb1-4ea7-a19b-a1a06caa5aa2",
+          "video": "mit_redblack",
+          "start_s": 3831.39,
+          "end_s": 3840.0,
+          "score": 0.0612,
+          "signals": {
+            "text": 0.5554,
+            "rerank": 0.0001,
+            "fused": 0.3471
+          }
+        },
+        {
+          "segment_id": "94eedcf8-ea93-44fb-8d83-f532dac2d290",
+          "video": "mit_redblack",
+          "start_s": 4448.48,
+          "end_s": 4459.06,
+          "score": 0.0601,
+          "signals": {
+            "text": 0.5544,
+            "rerank": 0.0001,
+            "fused": 0.3409
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.10",
+      "query_id": "6d353825-92ce-4dc8-8ca1-996cd5a6c98f",
+      "text": "Bird gets hit in head by acord",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 322.2,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 720.0,
+          "end_s": 731.32
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 780.0,
+          "end_s": 786.46
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "ad92b8a6-f888-42e3-a611-20fef32021bf",
+          "video": "underactuated_robotics",
+          "start_s": 720.0,
+          "end_s": 731.32,
+          "score": 0.3021,
+          "signals": {
+            "text": 0.5319,
+            "lexical": 0.3333,
+            "ocr": 0.2069,
+            "rerank": 0.0043,
+            "fused": 1.3932
+          }
+        },
+        {
+          "segment_id": "beec3157-329b-4bfe-ac8a-9f67a2ad6eb7",
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22,
+          "score": 0.265,
+          "signals": {
+            "text": 0.6403,
+            "lexical": 0.0909,
+            "ocr": 0.2069,
+            "rerank": 0.0012,
+            "fused": 1.228
+          }
+        },
+        {
+          "segment_id": "8fb18e49-0653-4e76-a71b-48d1e81e4dd7",
+          "video": "underactuated_robotics",
+          "start_s": 780.0,
+          "end_s": 786.46,
+          "score": 0.194,
+          "signals": {
+            "text": 0.5973,
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.9007
+          }
+        },
+        {
+          "segment_id": "f21f7881-4ee9-4e89-85d0-9f73eb7a0ceb",
+          "video": "mit_streams",
+          "start_s": 763.34,
+          "end_s": 780.0,
+          "score": 0.1481,
+          "signals": {
+            "text": 0.5247,
+            "lexical": 0.2308,
+            "rerank": 0.0003,
+            "fused": 0.6872
+          }
+        },
+        {
+          "segment_id": "ab2f62f3-385b-4ddb-8b7a-669b5c82c091",
+          "video": "mit_streams",
+          "start_s": 941.87,
+          "end_s": 952.08,
+          "score": 0.134,
+          "signals": {
+            "text": 0.4899,
+            "lexical": 0.0909,
+            "ocr": 0.2308,
+            "rerank": 0.0,
+            "fused": 0.6222
+          }
+        },
+        {
+          "segment_id": "b3e5dc38-2cf9-4d23-84c2-713ea9a0a0ce",
+          "video": "mit_streams",
+          "start_s": 646.34,
+          "end_s": 660.0,
+          "score": 0.1292,
+          "signals": {
+            "lexical": 0.0909,
+            "ocr": 0.2308,
+            "rerank": 0.0,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "18f488e0-bc38-4618-b980-450e1a2f0ccd",
+          "video": "bigbuckbunny",
+          "start_s": 540.0,
+          "end_s": 550.0,
+          "score": 0.0972,
+          "signals": {
+            "ocr": 0.2222,
+            "fused": 0.5018
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.2",
+      "query_id": "d2be1fa4-8ffd-42c9-b912-b7ef81805f72",
+      "text": "Bird Chirping",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 271.3,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 714.0,
+          "end_s": 720.0
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1140.0,
+          "end_s": 1148.84
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "43006614-2600-4748-98be-66b3f2399cbb",
+          "video": "underactuated_robotics",
+          "start_s": 714.0,
+          "end_s": 720.0,
+          "score": 0.3003,
+          "signals": {
+            "text": 0.6656,
+            "lexical": 0.1667,
+            "rerank": 0.0006,
+            "fused": 1.7421
+          }
+        },
+        {
+          "segment_id": "beec3157-329b-4bfe-ac8a-9f67a2ad6eb7",
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22,
+          "score": 0.2437,
+          "signals": {
+            "text": 0.6433,
+            "ocr": 0.4286,
+            "rerank": 0.0009,
+            "fused": 1.4128
+          }
+        },
+        {
+          "segment_id": "fe50bccf-80f1-489d-a127-008f351adb47",
+          "video": "underactuated_robotics",
+          "start_s": 1140.0,
+          "end_s": 1148.84,
+          "score": 0.2277,
+          "signals": {
+            "text": 0.5932,
+            "lexical": 0.1667,
+            "rerank": 0.0002,
+            "fused": 1.3215
+          }
+        },
+        {
+          "segment_id": "8b3cb87e-b879-449c-b5e0-b2b9d3e5750a",
+          "video": "mit_amortized",
+          "start_s": 4162.33,
+          "end_s": 4172.66,
+          "score": 0.0717,
+          "signals": {
+            "text": 0.5831,
+            "fused": 0.4629
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.3",
+      "query_id": "4044a5b2-327d-4bf6-b653-62167ed351fb",
+      "text": "Big Buck Bunny sleeping in home",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 310.6,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_amortized",
+          "start_s": 3420.0,
+          "end_s": 3433.59
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 346.88,
+          "end_s": 360.0
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "9d256819-e443-4f39-b3c7-a069a2df8d62",
+          "video": "mit_amortized",
+          "start_s": 3420.0,
+          "end_s": 3433.59,
+          "score": 0.3,
+          "signals": {
+            "text": 0.5137,
+            "rerank": 0.0,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "76efdf9e-77c4-4ea5-92c4-a970c7681fb2",
+          "video": "underactuated_robotics",
+          "start_s": 346.88,
+          "end_s": 360.0,
+          "score": 0.2846,
+          "signals": {
+            "text": 0.5094,
+            "rerank": 0.0,
+            "fused": 0.9487
+          }
+        },
+        {
+          "segment_id": "b8b9902a-66ad-479a-a69a-54de77785635",
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.3333,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "8b3cb87e-b879-449c-b5e0-b2b9d3e5750a",
+          "video": "mit_amortized",
+          "start_s": 4162.33,
+          "end_s": 4172.66,
+          "score": 0.2338,
+          "signals": {
+            "text": 0.495,
+            "rerank": 0.0,
+            "fused": 0.7794
+          }
+        },
+        {
+          "segment_id": "793c0e6b-f320-4667-ba11-9040dd81a8ce",
+          "video": "mit_amortized",
+          "start_s": 2744.86,
+          "end_s": 2753.73,
+          "score": 0.2299,
+          "signals": {
+            "text": 0.4939,
+            "rerank": 0.0,
+            "fused": 0.7664
+          }
+        },
+        {
+          "segment_id": "4e2b3762-01ad-4d35-b09a-fbff2c26d7e3",
+          "video": "underactuated_robotics",
+          "start_s": 3877.88,
+          "end_s": 3890.27,
+          "score": 0.2275,
+          "signals": {
+            "text": 0.4932,
+            "rerank": 0.0,
+            "fused": 0.7582
+          }
+        },
+        {
+          "segment_id": "72b15cc4-0949-4d21-9a9b-9cbf3564d4cb",
+          "video": "underactuated_robotics",
+          "start_s": 670.97,
+          "end_s": 682.76,
+          "score": 0.2208,
+          "signals": {
+            "text": 0.4913,
+            "rerank": 0.0001,
+            "fused": 0.7358
+          }
+        },
+        {
+          "segment_id": "eb5a3e6c-a053-491a-a571-6a29af25a01a",
+          "video": "mit_asymptotic",
+          "start_s": 3840.0,
+          "end_s": 3849.14,
+          "score": 0.1986,
+          "signals": {
+            "text": 0.4851,
+            "rerank": 0.0,
+            "fused": 0.6621
+          }
+        },
+        {
+          "segment_id": "daa7947f-8d34-4776-90ee-a4b9aa6a4fed",
+          "video": "bigbuckbunny",
+          "start_s": 570.0,
+          "end_s": 580.0,
+          "score": 0.1819,
+          "signals": {
+            "ocr": 0.4483,
+            "rerank": 0.0037,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "6b60cbdc-f4e9-4dac-a5cf-397324136833",
+          "video": "mit_asymptotic",
+          "start_s": 231.74,
+          "end_s": 240.0,
+          "score": 0.1614,
+          "signals": {
+            "text": 0.4746,
+            "lexical": 0.0909,
+            "rerank": 0.0,
+            "fused": 0.538
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.4",
+      "query_id": "458c4fb4-168c-431f-a717-ca5ee777ac81",
+      "text": "Big Buck Bunny wakes up",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 307.9,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 3420.0,
+          "end_s": 3433.59
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 4172.66,
+          "end_s": 4184.75
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "beec3157-329b-4bfe-ac8a-9f67a2ad6eb7",
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22,
+          "score": 0.3001,
+          "signals": {
+            "text": 0.5317,
+            "lexical": 0.0909,
+            "rerank": 0.0001,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "9d256819-e443-4f39-b3c7-a069a2df8d62",
+          "video": "mit_amortized",
+          "start_s": 3420.0,
+          "end_s": 3433.59,
+          "score": 0.2883,
+          "signals": {
+            "text": 0.5283,
+            "rerank": 0.0,
+            "fused": 0.9611
+          }
+        },
+        {
+          "segment_id": "15773a1b-5f39-45a9-84f4-9f9fa5be849d",
+          "video": "mit_amortized",
+          "start_s": 4172.66,
+          "end_s": 4184.75,
+          "score": 0.2744,
+          "signals": {
+            "text": 0.5243,
+            "rerank": 0.0,
+            "fused": 0.9146
+          }
+        },
+        {
+          "segment_id": "72b15cc4-0949-4d21-9a9b-9cbf3564d4cb",
+          "video": "underactuated_robotics",
+          "start_s": 670.97,
+          "end_s": 682.76,
+          "score": 0.2607,
+          "signals": {
+            "text": 0.5203,
+            "rerank": 0.0001,
+            "fused": 0.8689
+          }
+        },
+        {
+          "segment_id": "b8b9902a-66ad-479a-a69a-54de77785635",
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.3333,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "76efdf9e-77c4-4ea5-92c4-a970c7681fb2",
+          "video": "underactuated_robotics",
+          "start_s": 346.88,
+          "end_s": 360.0,
+          "score": 0.2352,
+          "signals": {
+            "text": 0.5129,
+            "rerank": 0.0,
+            "fused": 0.7839
+          }
+        },
+        {
+          "segment_id": "5f1be537-20d0-4f24-aec7-dc5349dd9ff0",
+          "video": "mit_redblack",
+          "start_s": 0.0,
+          "end_s": 13.48,
+          "score": 0.2052,
+          "signals": {
+            "text": 0.5042,
+            "rerank": 0.0,
+            "fused": 0.6839
+          }
+        },
+        {
+          "segment_id": "9e7145ae-e30b-49cf-a806-42b89a68d656",
+          "video": "mit_asymptotic",
+          "start_s": 3327.07,
+          "end_s": 3336.9,
+          "score": 0.204,
+          "signals": {
+            "text": 0.5039,
+            "rerank": 0.0,
+            "fused": 0.68
+          }
+        },
+        {
+          "segment_id": "daa7947f-8d34-4776-90ee-a4b9aa6a4fed",
+          "video": "bigbuckbunny",
+          "start_s": 570.0,
+          "end_s": 580.0,
+          "score": 0.1922,
+          "signals": {
+            "ocr": 0.5714,
+            "rerank": 0.0243,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "82f17402-1b11-4ecc-9c5c-965e49be1384",
+          "video": "mit_amortized",
+          "start_s": 0.0,
+          "end_s": 10.0,
+          "score": 0.1688,
+          "signals": {
+            "text": 0.4937,
+            "rerank": 0.0,
+            "fused": 0.5626
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.5",
+      "query_id": "5ff358a5-90d0-4f29-abd9-0a1c641227cf",
+      "text": "Big Buck Bunny smells flowers",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 284.6,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_asymptotic",
+          "start_s": 3840.0,
+          "end_s": 3849.14
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 4152.29,
+          "end_s": 4162.33
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 670.97,
+          "end_s": 682.76
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "eb5a3e6c-a053-491a-a571-6a29af25a01a",
+          "video": "mit_asymptotic",
+          "start_s": 3840.0,
+          "end_s": 3849.14,
+          "score": 0.3,
+          "signals": {
+            "text": 0.5117,
+            "rerank": 0.0,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "d611c102-7dea-4cdf-85b7-1f95e396aad5",
+          "video": "mit_amortized",
+          "start_s": 4152.29,
+          "end_s": 4162.33,
+          "score": 0.295,
+          "signals": {
+            "text": 0.5103,
+            "rerank": 0.0,
+            "fused": 0.9831
+          }
+        },
+        {
+          "segment_id": "72b15cc4-0949-4d21-9a9b-9cbf3564d4cb",
+          "video": "underactuated_robotics",
+          "start_s": 670.97,
+          "end_s": 682.76,
+          "score": 0.2542,
+          "signals": {
+            "text": 0.4988,
+            "rerank": 0.0003,
+            "fused": 0.8468
+          }
+        },
+        {
+          "segment_id": "c86533f3-1327-4703-ad9f-7faaecc2d1db",
+          "video": "mit_redblack",
+          "start_s": 1531.19,
+          "end_s": 1541.08,
+          "score": 0.245,
+          "signals": {
+            "text": 0.4962,
+            "rerank": 0.0,
+            "fused": 0.8165
+          }
+        },
+        {
+          "segment_id": "b8b9902a-66ad-479a-a69a-54de77785635",
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.3333,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "9e7145ae-e30b-49cf-a806-42b89a68d656",
+          "video": "mit_asymptotic",
+          "start_s": 3327.07,
+          "end_s": 3336.9,
+          "score": 0.2354,
+          "signals": {
+            "text": 0.4935,
+            "rerank": 0.0,
+            "fused": 0.7845
+          }
+        },
+        {
+          "segment_id": "da61380f-8aa8-4889-9ce4-501ddcfe3827",
+          "video": "mit_redblack",
+          "start_s": 1298.98,
+          "end_s": 1308.66,
+          "score": 0.2336,
+          "signals": {
+            "text": 0.493,
+            "rerank": 0.0,
+            "fused": 0.7787
+          }
+        },
+        {
+          "segment_id": "95897b75-1feb-4768-b31d-0a1298c8d5eb",
+          "video": "mit_redblack",
+          "start_s": 2741.93,
+          "end_s": 2753.28,
+          "score": 0.2242,
+          "signals": {
+            "text": 0.4904,
+            "rerank": 0.0,
+            "fused": 0.7471
+          }
+        },
+        {
+          "segment_id": "daa7947f-8d34-4776-90ee-a4b9aa6a4fed",
+          "video": "bigbuckbunny",
+          "start_s": 570.0,
+          "end_s": 580.0,
+          "score": 0.1832,
+          "signals": {
+            "ocr": 0.4444,
+            "rerank": 0.0065,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "3a8cb860-c453-46fd-b465-79a408a4d932",
+          "video": "underactuated_robotics",
+          "start_s": 318.12,
+          "end_s": 327.34,
+          "score": 0.1583,
+          "signals": {
+            "text": 0.4718,
+            "rerank": 0.0,
+            "fused": 0.5276
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.6",
+      "query_id": "b802b442-1f12-4f5a-8180-0dceb6f3ee4d",
+      "text": "Big Buck Bunny admires flying Butterfly",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 288.9,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 977.75,
+          "end_s": 986.9
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "b100733e-5cef-4612-8100-862bc2ed0795",
+          "video": "underactuated_robotics",
+          "start_s": 977.75,
+          "end_s": 986.9,
+          "score": 0.3001,
+          "signals": {
+            "text": 0.5891,
+            "lexical": 0.0909,
+            "rerank": 0.0002,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "b8b9902a-66ad-479a-a69a-54de77785635",
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.3333,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "beec3157-329b-4bfe-ac8a-9f67a2ad6eb7",
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22,
+          "score": 0.2191,
+          "signals": {
+            "text": 0.5066,
+            "lexical": 0.0909,
+            "ocr": 0.25,
+            "rerank": 0.0002,
+            "fused": 0.7301
+          }
+        },
+        {
+          "segment_id": "5debef6c-c6b9-4cb4-a3c5-539a30fcf2db",
+          "video": "underactuated_robotics",
+          "start_s": 891.74,
+          "end_s": 900.0,
+          "score": 0.2141,
+          "signals": {
+            "text": 0.5462,
+            "rerank": 0.0007,
+            "fused": 0.7123
+          }
+        },
+        {
+          "segment_id": "daa7947f-8d34-4776-90ee-a4b9aa6a4fed",
+          "video": "bigbuckbunny",
+          "start_s": 570.0,
+          "end_s": 580.0,
+          "score": 0.1807,
+          "signals": {
+            "ocr": 0.3529,
+            "rerank": 0.0014,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "8b3cb87e-b879-449c-b5e0-b2b9d3e5750a",
+          "video": "mit_amortized",
+          "start_s": 4162.33,
+          "end_s": 4172.66,
+          "score": 0.1139,
+          "signals": {
+            "text": 0.4965,
+            "rerank": 0.0,
+            "fused": 0.3795
+          }
+        },
+        {
+          "segment_id": "b0914824-da32-4370-b75f-35d5e34e2d65",
+          "video": "mit_asymptotic",
+          "start_s": 4062.41,
+          "end_s": 4072.27,
+          "score": 0.095,
+          "signals": {
+            "text": 0.4924,
+            "fused": 0.3517
+          }
+        },
+        {
+          "segment_id": "9e7145ae-e30b-49cf-a806-42b89a68d656",
+          "video": "mit_asymptotic",
+          "start_s": 3327.07,
+          "end_s": 3336.9,
+          "score": 0.0929,
+          "signals": {
+            "text": 0.4913,
+            "fused": 0.3442
+          }
+        },
+        {
+          "segment_id": "dded035b-7412-4bbc-b9d1-be83d34fd067",
+          "video": "mit_redblack",
+          "start_s": 248.55,
+          "end_s": 259.34,
+          "score": 0.0824,
+          "signals": {
+            "text": 0.4855,
+            "fused": 0.3053
+          }
+        },
+        {
+          "segment_id": "a4e44715-aa43-47fd-b8e5-8bbbdb5d6de3",
+          "video": "mit_redblack",
+          "start_s": 1320.0,
+          "end_s": 1328.65,
+          "score": 0.0803,
+          "signals": {
+            "text": 0.4843,
+            "fused": 0.2973
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.7",
+      "query_id": "4257219c-5f6a-4fda-aa1d-3b4723678db6",
+      "text": "Big Buck Bunny chases butterfly",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 327.1,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 977.75,
+          "end_s": 986.9
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 4162.33,
+          "end_s": 4172.66
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "b100733e-5cef-4612-8100-862bc2ed0795",
+          "video": "underactuated_robotics",
+          "start_s": 977.75,
+          "end_s": 986.9,
+          "score": 0.3006,
+          "signals": {
+            "text": 0.5794,
+            "rerank": 0.0011,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "b8b9902a-66ad-479a-a69a-54de77785635",
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.3333,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "8b3cb87e-b879-449c-b5e0-b2b9d3e5750a",
+          "video": "mit_amortized",
+          "start_s": 4162.33,
+          "end_s": 4172.66,
+          "score": 0.231,
+          "signals": {
+            "text": 0.5498,
+            "rerank": 0.0001,
+            "fused": 0.77
+          }
+        },
+        {
+          "segment_id": "daa7947f-8d34-4776-90ee-a4b9aa6a4fed",
+          "video": "bigbuckbunny",
+          "start_s": 570.0,
+          "end_s": 580.0,
+          "score": 0.1845,
+          "signals": {
+            "ocr": 0.4483,
+            "rerank": 0.009,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "beec3157-329b-4bfe-ac8a-9f67a2ad6eb7",
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22,
+          "score": 0.168,
+          "signals": {
+            "text": 0.5225,
+            "lexical": 0.0909,
+            "rerank": 0.001,
+            "fused": 0.5585
+          }
+        },
+        {
+          "segment_id": "a6f47937-3567-4a79-8db4-40f8a715f5a9",
+          "video": "underactuated_robotics",
+          "start_s": 1187.04,
+          "end_s": 1200.0,
+          "score": 0.1457,
+          "signals": {
+            "text": 0.5131,
+            "rerank": 0.0001,
+            "fused": 0.4854
+          }
+        },
+        {
+          "segment_id": "b0914824-da32-4370-b75f-35d5e34e2d65",
+          "video": "mit_asymptotic",
+          "start_s": 4062.41,
+          "end_s": 4072.27,
+          "score": 0.1423,
+          "signals": {
+            "text": 0.5116,
+            "rerank": 0.0,
+            "fused": 0.4743
+          }
+        },
+        {
+          "segment_id": "b281c950-6ce4-4a3e-835e-70b4c4181c74",
+          "video": "mit_redblack",
+          "start_s": 2479.12,
+          "end_s": 2491.22,
+          "score": 0.1353,
+          "signals": {
+            "text": 0.5086,
+            "rerank": 0.0,
+            "fused": 0.4509
+          }
+        },
+        {
+          "segment_id": "159aa9b2-aa54-4866-bc1a-14dc1087b0bb",
+          "video": "mit_redblack",
+          "start_s": 259.34,
+          "end_s": 270.72,
+          "score": 0.1234,
+          "signals": {
+            "text": 0.5035,
+            "rerank": 0.0001,
+            "fused": 0.4112
+          }
+        },
+        {
+          "segment_id": "eb5a3e6c-a053-491a-a571-6a29af25a01a",
+          "video": "mit_asymptotic",
+          "start_s": 3840.0,
+          "end_s": 3849.14,
+          "score": 0.1182,
+          "signals": {
+            "text": 0.5012,
+            "rerank": 0.0,
+            "fused": 0.3938
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.8",
+      "query_id": "157ad6dd-b92c-4b2c-a5f0-45b187b7935f",
+      "text": "Big Bucky Bunny gets hit with acorns",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 312.2,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 780.0,
+          "end_s": 786.46
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 1089.93,
+          "end_s": 1099.25
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "beec3157-329b-4bfe-ac8a-9f67a2ad6eb7",
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22,
+          "score": 0.3002,
+          "signals": {
+            "text": 0.5245,
+            "lexical": 0.1667,
+            "rerank": 0.0003,
+            "fused": 1.1942
+          }
+        },
+        {
+          "segment_id": "8fb18e49-0653-4e76-a71b-48d1e81e4dd7",
+          "video": "underactuated_robotics",
+          "start_s": 780.0,
+          "end_s": 786.46,
+          "score": 0.2733,
+          "signals": {
+            "text": 0.5057,
+            "lexical": 0.2308,
+            "rerank": 0.0001,
+            "fused": 1.0879
+          }
+        },
+        {
+          "segment_id": "8fe9273e-04cd-4a9e-93ff-ade2df1d3e4a",
+          "video": "mit_redblack",
+          "start_s": 1089.93,
+          "end_s": 1099.25,
+          "score": 0.2512,
+          "signals": {
+            "text": 0.5258,
+            "rerank": 0.0,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "8b3cb87e-b879-449c-b5e0-b2b9d3e5750a",
+          "video": "mit_amortized",
+          "start_s": 4162.33,
+          "end_s": 4172.66,
+          "score": 0.2504,
+          "signals": {
+            "text": 0.5255,
+            "lexical": 0.0909,
+            "rerank": 0.0,
+            "fused": 0.9968
+          }
+        },
+        {
+          "segment_id": "a4e44715-aa43-47fd-b8e5-8bbbdb5d6de3",
+          "video": "mit_redblack",
+          "start_s": 1320.0,
+          "end_s": 1328.65,
+          "score": 0.2471,
+          "signals": {
+            "text": 0.5247,
+            "rerank": 0.0,
+            "fused": 0.9835
+          }
+        },
+        {
+          "segment_id": "72b15cc4-0949-4d21-9a9b-9cbf3564d4cb",
+          "video": "underactuated_robotics",
+          "start_s": 670.97,
+          "end_s": 682.76,
+          "score": 0.2403,
+          "signals": {
+            "text": 0.5229,
+            "rerank": 0.0001,
+            "fused": 0.9564
+          }
+        },
+        {
+          "segment_id": "b0914824-da32-4370-b75f-35d5e34e2d65",
+          "video": "mit_asymptotic",
+          "start_s": 4062.41,
+          "end_s": 4072.27,
+          "score": 0.2255,
+          "signals": {
+            "text": 0.519,
+            "rerank": 0.0,
+            "fused": 0.8977
+          }
+        },
+        {
+          "segment_id": "dded035b-7412-4bbc-b9d1-be83d34fd067",
+          "video": "mit_redblack",
+          "start_s": 248.55,
+          "end_s": 259.34,
+          "score": 0.216,
+          "signals": {
+            "text": 0.5165,
+            "rerank": 0.0001,
+            "fused": 0.8596
+          }
+        },
+        {
+          "segment_id": "b8b9902a-66ad-479a-a69a-54de77785635",
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07,
+          "score": 0.201,
+          "signals": {
+            "lexical": 0.375,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "daa7947f-8d34-4776-90ee-a4b9aa6a4fed",
+          "video": "bigbuckbunny",
+          "start_s": 570.0,
+          "end_s": 580.0,
+          "score": 0.1518,
+          "signals": {
+            "ocr": 0.3429,
+            "rerank": 0.0021,
+            "fused": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.9",
+      "query_id": "00656e57-7cb5-4533-830c-131a2233245e",
+      "text": "Big Buck Bunny shoots bow and arrow",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 258.7,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 977.75,
+          "end_s": 986.9
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 780.0,
+          "end_s": 786.46
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "b100733e-5cef-4612-8100-862bc2ed0795",
+          "video": "underactuated_robotics",
+          "start_s": 977.75,
+          "end_s": 986.9,
+          "score": 0.3016,
+          "signals": {
+            "text": 0.5302,
+            "rerank": 0.0031,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "8fb18e49-0653-4e76-a71b-48d1e81e4dd7",
+          "video": "underactuated_robotics",
+          "start_s": 780.0,
+          "end_s": 786.46,
+          "score": 0.2403,
+          "signals": {
+            "text": 0.5126,
+            "lexical": 0.0909,
+            "rerank": 0.0002,
+            "fused": 0.8007
+          }
+        },
+        {
+          "segment_id": "b8b9902a-66ad-479a-a69a-54de77785635",
+          "video": "mit_asymptotic",
+          "start_s": 1279.57,
+          "end_s": 1290.07,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.3333,
+            "rerank": 0.0001,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "b0914824-da32-4370-b75f-35d5e34e2d65",
+          "video": "mit_asymptotic",
+          "start_s": 4062.41,
+          "end_s": 4072.27,
+          "score": 0.2005,
+          "signals": {
+            "text": 0.5008,
+            "rerank": 0.0002,
+            "fused": 0.6679
+          }
+        },
+        {
+          "segment_id": "9d256819-e443-4f39-b3c7-a069a2df8d62",
+          "video": "mit_amortized",
+          "start_s": 3420.0,
+          "end_s": 3433.59,
+          "score": 0.1921,
+          "signals": {
+            "text": 0.4984,
+            "rerank": 0.0001,
+            "fused": 0.6401
+          }
+        },
+        {
+          "segment_id": "beec3157-329b-4bfe-ac8a-9f67a2ad6eb7",
+          "video": "underactuated_robotics",
+          "start_s": 639.94,
+          "end_s": 650.22,
+          "score": 0.1899,
+          "signals": {
+            "text": 0.4975,
+            "lexical": 0.0909,
+            "rerank": 0.0017,
+            "fused": 0.63
+          }
+        },
+        {
+          "segment_id": "daa7947f-8d34-4776-90ee-a4b9aa6a4fed",
+          "video": "bigbuckbunny",
+          "start_s": 570.0,
+          "end_s": 580.0,
+          "score": 0.1874,
+          "signals": {
+            "ocr": 0.4,
+            "rerank": 0.0149,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "6b60cbdc-f4e9-4dac-a5cf-397324136833",
+          "video": "mit_asymptotic",
+          "start_s": 231.74,
+          "end_s": 240.0,
+          "score": 0.1623,
+          "signals": {
+            "text": 0.4896,
+            "lexical": 0.0909,
+            "rerank": 0.0,
+            "fused": 0.5411
+          }
+        },
+        {
+          "segment_id": "b281c950-6ce4-4a3e-835e-70b4c4181c74",
+          "video": "mit_redblack",
+          "start_s": 2479.12,
+          "end_s": 2491.22,
+          "score": 0.1616,
+          "signals": {
+            "text": 0.4894,
+            "rerank": 0.0001,
+            "fused": 0.5384
+          }
+        },
+        {
+          "segment_id": "a4e44715-aa43-47fd-b8e5-8bbbdb5d6de3",
+          "video": "mit_redblack",
+          "start_s": 1320.0,
+          "end_s": 1328.65,
+          "score": 0.1515,
+          "signals": {
+            "text": 0.4864,
+            "rerank": 0.0,
+            "fused": 0.5048
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_amortized.1",
+      "query_id": "4c24f43d-49fd-459a-b7d8-7c337ee2ed77",
+      "text": "Amortized Analysis Explained",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 407.6,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 6,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 8,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_amortized",
+          "start_s": 1150.0,
+          "end_s": 1160.98
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 1278.99,
+          "end_s": 1286.96
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 1361.84,
+          "end_s": 1372.96
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "68c65e1a-79a3-442f-9269-2f5ac93db7a7",
+          "video": "mit_amortized",
+          "start_s": 1150.0,
+          "end_s": 1160.98,
+          "score": 0.6528,
+          "signals": {
+            "text": 0.7206,
+            "lexical": 0.1667,
+            "ocr": 0.6667,
+            "rerank": 0.7661,
+            "fused": 1.618
+          }
+        },
+        {
+          "segment_id": "17d692b6-b77a-4d18-8208-13f566122ef0",
+          "video": "mit_amortized",
+          "start_s": 1278.99,
+          "end_s": 1286.96,
+          "score": 0.6224,
+          "signals": {
+            "text": 0.757,
+            "lexical": 0.0909,
+            "ocr": 0.6667,
+            "rerank": 0.79,
+            "fused": 1.364
+          }
+        },
+        {
+          "segment_id": "82314f06-301e-4c84-b11c-5c30d2317cb6",
+          "video": "mit_amortized",
+          "start_s": 1361.84,
+          "end_s": 1372.96,
+          "score": 0.5404,
+          "signals": {
+            "text": 0.7574,
+            "lexical": 0.1667,
+            "ocr": 0.6667,
+            "rerank": 0.4809,
+            "fused": 1.7992
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_amortized.2",
+      "query_id": "588270a2-8eb5-40e8-b18c-40e44f40692a",
+      "text": "3 types of Amortized arguments",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 410.5,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 8,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_amortized",
+          "start_s": 1278.99,
+          "end_s": 1286.96
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 1327.46,
+          "end_s": 1334.87
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 1361.84,
+          "end_s": 1372.96
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "17d692b6-b77a-4d18-8208-13f566122ef0",
+          "video": "mit_amortized",
+          "start_s": 1278.99,
+          "end_s": 1286.96,
+          "score": 0.6845,
+          "signals": {
+            "text": 0.8587,
+            "lexical": 0.1667,
+            "ocr": 0.3333,
+            "rerank": 0.769,
+            "fused": 1.9922
+          }
+        },
+        {
+          "segment_id": "70b79311-19fb-42ce-8757-b5aef10ba860",
+          "video": "mit_amortized",
+          "start_s": 1327.46,
+          "end_s": 1334.87,
+          "score": 0.6228,
+          "signals": {
+            "text": 0.6691,
+            "lexical": 0.0909,
+            "ocr": 0.5455,
+            "rerank": 0.9931,
+            "fused": 0.8384
+          }
+        },
+        {
+          "segment_id": "82314f06-301e-4c84-b11c-5c30d2317cb6",
+          "video": "mit_amortized",
+          "start_s": 1361.84,
+          "end_s": 1372.96,
+          "score": 0.5844,
+          "signals": {
+            "text": 0.6829,
+            "lexical": 0.0909,
+            "ocr": 0.5135,
+            "rerank": 0.918,
+            "fused": 0.8325
+          }
+        },
+        {
+          "segment_id": "d7a99e22-d726-44c8-917f-fef6c52983fd",
+          "video": "mit_streams",
+          "start_s": 3559.4,
+          "end_s": 3569.79,
+          "score": 0.1207,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0005,
+            "fused": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_amortized.3",
+      "query_id": "5c1b2c4f-cd3d-4d8a-9e83-e9849fdfd2cd",
+      "text": "Recap of Amortized Algorithms",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 331.2,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 2,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_amortized",
+          "start_s": 4390.0,
+          "end_s": 4400.0
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 4486.3,
+          "end_s": 4500.0
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 4320.0,
+          "end_s": 4330.22
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "f6ae05f9-36b6-47cb-8105-c50bd7b28615",
+          "video": "mit_amortized",
+          "start_s": 4390.0,
+          "end_s": 4400.0,
+          "score": 0.3868,
+          "signals": {
+            "text": 0.7634,
+            "lexical": 0.0909,
+            "rerank": 0.4248,
+            "fused": 0.8059
+          }
+        },
+        {
+          "segment_id": "bd961029-9d45-4333-93fc-fd48014b7e5f",
+          "video": "mit_amortized",
+          "start_s": 4486.3,
+          "end_s": 4500.0,
+          "score": 0.3017,
+          "signals": {
+            "text": 0.7299,
+            "lexical": 0.1667,
+            "rerank": 0.0034,
+            "fused": 1.3862
+          }
+        },
+        {
+          "segment_id": "6fb9deef-44cc-4a08-acc9-a3a43deeb374",
+          "video": "mit_amortized",
+          "start_s": 4320.0,
+          "end_s": 4330.22,
+          "score": 0.2802,
+          "signals": {
+            "text": 0.7051,
+            "lexical": 0.1667,
+            "rerank": 0.0309,
+            "fused": 1.2234
+          }
+        },
+        {
+          "segment_id": "1f6b8c7c-61de-44ac-a9f1-6bdfeed6bd11",
+          "video": "mit_streams",
+          "start_s": 497.42,
+          "end_s": 506.85,
+          "score": 0.2083,
+          "signals": {
+            "text": 0.6652,
+            "lexical": 0.1667,
+            "rerank": 0.0004,
+            "fused": 0.9617
+          }
+        },
+        {
+          "segment_id": "e8b8e559-21ff-4cf5-a2f0-27c03cc64808",
+          "video": "mit_asymptotic",
+          "start_s": 113.01,
+          "end_s": 120.0,
+          "score": 0.1747,
+          "signals": {
+            "text": 0.6405,
+            "lexical": 0.1667,
+            "rerank": 0.0032,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "5f1be537-20d0-4f24-aec7-dc5349dd9ff0",
+          "video": "mit_redblack",
+          "start_s": 0.0,
+          "end_s": 13.48,
+          "score": 0.1316,
+          "signals": {
+            "ocr": 0.3793,
+            "rerank": 0.0035,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "9c272a48-ced4-4cd5-8e1c-fdb5e5fa667e",
+          "video": "mit_asymptotic",
+          "start_s": 0.0,
+          "end_s": 12.77,
+          "score": 0.131,
+          "signals": {
+            "ocr": 0.3793,
+            "rerank": 0.0023,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "2346e724-f134-4f9d-a2e4-a651e63219e0",
+          "video": "mit_asymptotic",
+          "start_s": 2925.35,
+          "end_s": 2933.27,
+          "score": 0.0884,
+          "signals": {
+            "text": 0.7097,
+            "fused": 0.4537
+          }
+        },
+        {
+          "segment_id": "b1a36a7f-c5c1-4760-8292-d872e9f20ded",
+          "video": "mit_redblack",
+          "start_s": 686.17,
+          "end_s": 695.01,
+          "score": 0.0864,
+          "signals": {
+            "text": 0.7082,
+            "fused": 0.4437
+          }
+        },
+        {
+          "segment_id": "42ba98f6-936f-4e29-9f66-87f8711a6e33",
+          "video": "mit_streams",
+          "start_s": 808.89,
+          "end_s": 819.18,
+          "score": 0.076,
+          "signals": {
+            "text": 0.7,
+            "fused": 0.3902
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_asymptotic.1",
+      "query_id": "c7e3aca4-a22d-4260-be33-496e8d3bad9e",
+      "text": "Professor makes joke about his strength",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 667.1,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_asymptotic",
+          "start_s": 1453.14,
+          "end_s": 1466.3
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 2940.0,
+          "end_s": 2950.88
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 3120.0,
+          "end_s": 3131.22
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "3a9750fe-3914-4c8d-8a9a-47ecc87b1b3a",
+          "video": "mit_asymptotic",
+          "start_s": 1453.14,
+          "end_s": 1466.3,
+          "score": 0.3,
+          "signals": {
+            "text": 0.6535,
+            "rerank": 0.0,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "b06af9c5-a709-4254-bc20-73513d0cdf44",
+          "video": "mit_redblack",
+          "start_s": 2940.0,
+          "end_s": 2950.88,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0001,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "6ce92d7d-116d-415e-a7ab-6e8a65e2563c",
+          "video": "mit_redblack",
+          "start_s": 3120.0,
+          "end_s": 3131.22,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0001,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "ebfb82e2-16e5-4e02-92de-e7ea6a8259ac",
+          "video": "mit_redblack",
+          "start_s": 3987.62,
+          "end_s": 3999.64,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "e43a9fd2-701c-47cb-bd86-a7dff001bcb4",
+          "video": "underactuated_robotics",
+          "start_s": 3404.36,
+          "end_s": 3412.94,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "3d53a928-49ed-42e3-95ce-e24ffab02eef",
+          "video": "mit_streams",
+          "start_s": 3048.01,
+          "end_s": 3060.0,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "e1c99b84-b3d3-4240-9017-8784ac2c5c2f",
+          "video": "mit_amortized",
+          "start_s": 84.64,
+          "end_s": 95.26,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "8f6f3d13-7143-4fb8-a3d1-43226f1e75d3",
+          "video": "mit_amortized",
+          "start_s": 3928.54,
+          "end_s": 3939.3,
+          "score": 0.2276,
+          "signals": {
+            "text": 0.6226,
+            "rerank": 0.0003,
+            "fused": 0.7583
+          }
+        },
+        {
+          "segment_id": "c98500aa-99fb-45d3-85d7-073264d20043",
+          "video": "mit_asymptotic",
+          "start_s": 12.77,
+          "end_s": 23.47,
+          "score": 0.1823,
+          "signals": {
+            "text": 0.6033,
+            "rerank": 0.0002,
+            "fused": 0.6072
+          }
+        },
+        {
+          "segment_id": "96dc77c7-5a1b-46c3-a446-98a3a3a5aa43",
+          "video": "bigbuckbunny",
+          "start_s": 550.0,
+          "end_s": 560.0,
+          "score": 0.1804,
+          "signals": {
+            "ocr": 0.1875,
+            "rerank": 0.0007,
+            "fused": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_asymptotic.2",
+      "query_id": "429982a3-968d-4221-9ec0-27723e05fc42",
+      "text": "Professor answers questions about substitution method",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 280.0,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 2,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 3,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6309297535714575,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_asymptotic",
+          "start_s": 1071.91,
+          "end_s": 1080.0
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2194.35,
+          "end_s": 2203.74
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 1250.22,
+          "end_s": 1260.0
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "f349aa00-df5e-493a-9c3c-135fa9142e7e",
+          "video": "mit_asymptotic",
+          "start_s": 1071.91,
+          "end_s": 1080.0,
+          "score": 0.3433,
+          "signals": {
+            "text": 0.7289,
+            "lexical": 0.2857,
+            "rerank": 0.0865,
+            "fused": 1.5983
+          }
+        },
+        {
+          "segment_id": "dda73a19-0708-4f69-abd9-53af87425870",
+          "video": "mit_asymptotic",
+          "start_s": 2194.35,
+          "end_s": 2203.74,
+          "score": 0.3354,
+          "signals": {
+            "text": 0.7443,
+            "lexical": 0.2308,
+            "rerank": 0.1174,
+            "fused": 1.4744
+          }
+        },
+        {
+          "segment_id": "bf556642-a4e8-48b0-bb51-b215ef02dca8",
+          "video": "mit_asymptotic",
+          "start_s": 1250.22,
+          "end_s": 1260.0,
+          "score": 0.2557,
+          "signals": {
+            "text": 0.6722,
+            "lexical": 0.1667,
+            "rerank": 0.2355,
+            "fused": 0.7349
+          }
+        },
+        {
+          "segment_id": "e9e9d8a4-442f-4775-8ec1-0e03b9c552f7",
+          "video": "mit_amortized",
+          "start_s": 2377.42,
+          "end_s": 2386.96,
+          "score": 0.1737,
+          "signals": {
+            "text": 0.6605,
+            "lexical": 0.2308,
+            "rerank": 0.0017,
+            "fused": 0.9211
+          }
+        },
+        {
+          "segment_id": "84003cb1-bd98-48ad-a71a-2cf9e20df3ec",
+          "video": "mit_streams",
+          "start_s": 2204.38,
+          "end_s": 2213.99,
+          "score": 0.1491,
+          "signals": {
+            "text": 0.6791,
+            "lexical": 0.1667,
+            "rerank": 0.0052,
+            "fused": 0.7805
+          }
+        },
+        {
+          "segment_id": "d7ee6ec3-647f-44fd-9608-30f608c8fa1b",
+          "video": "mit_streams",
+          "start_s": 3321.68,
+          "end_s": 3333.65,
+          "score": 0.1324,
+          "signals": {
+            "text": 0.7049,
+            "lexical": 0.0909,
+            "rerank": 0.0248,
+            "fused": 0.6395
+          }
+        },
+        {
+          "segment_id": "e4acb299-e5dc-46d6-bce7-1ca77e5738db",
+          "video": "mit_streams",
+          "start_s": 2378.95,
+          "end_s": 2387.81,
+          "score": 0.1195,
+          "signals": {
+            "text": 0.7042,
+            "rerank": 0.0006,
+            "fused": 0.6352
+          }
+        },
+        {
+          "segment_id": "d05e72d3-09fe-4ea8-baee-f7bc46b182f9",
+          "video": "mit_amortized",
+          "start_s": 4546.49,
+          "end_s": 4560.0,
+          "score": 0.1139,
+          "signals": {
+            "text": 0.6495,
+            "lexical": 0.1667,
+            "rerank": 0.008,
+            "fused": 0.5854
+          }
+        },
+        {
+          "segment_id": "3edb3292-597e-4317-ad47-5c79f9953466",
+          "video": "mit_amortized",
+          "start_s": 3346.2,
+          "end_s": 3360.0,
+          "score": 0.0914,
+          "signals": {
+            "text": 0.6344,
+            "lexical": 0.1667,
+            "rerank": 0.0004,
+            "fused": 0.4855
+          }
+        },
+        {
+          "segment_id": "1c6473b3-8aed-4538-9b46-95840bc209b7",
+          "video": "underactuated_robotics",
+          "start_s": 2058.76,
+          "end_s": 2069.64,
+          "score": 0.062,
+          "signals": {
+            "text": 0.6635,
+            "fused": 0.3668
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_asymptotic.3",
+      "query_id": "1bc9a0b9-3471-46f9-ae7e-75492c08b32b",
+      "text": "Example of recursion-tree method",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 270.4,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": 2,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6309297535714575,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_asymptotic",
+          "start_s": 3444.61,
+          "end_s": 3454.38
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2340.0,
+          "end_s": 2350.56
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2371.88,
+          "end_s": 2383.19
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "bd27bd72-8955-47af-8921-b2a374fcf537",
+          "video": "mit_asymptotic",
+          "start_s": 3444.61,
+          "end_s": 3454.38,
+          "score": 0.7565,
+          "signals": {
+            "text": 0.752,
+            "lexical": 0.1667,
+            "rerank": 0.9682,
+            "fused": 1.4634
+          }
+        },
+        {
+          "segment_id": "ea0b66e5-16fe-4055-b687-ccc977a2ee9e",
+          "video": "mit_asymptotic",
+          "start_s": 2340.0,
+          "end_s": 2350.56,
+          "score": 0.7554,
+          "signals": {
+            "text": 0.7154,
+            "lexical": 0.1667,
+            "ocr": 0.4242,
+            "rerank": 0.9108,
+            "fused": 1.6114
+          }
+        },
+        {
+          "segment_id": "7fb622dc-b16f-444b-83c2-9a21b22aa91c",
+          "video": "mit_asymptotic",
+          "start_s": 2371.88,
+          "end_s": 2383.19,
+          "score": 0.5707,
+          "signals": {
+            "text": 0.7258,
+            "ocr": 0.5556,
+            "rerank": 0.7411,
+            "fused": 1.0747
+          }
+        },
+        {
+          "segment_id": "d05e72d3-09fe-4ea8-baee-f7bc46b182f9",
+          "video": "mit_amortized",
+          "start_s": 4546.49,
+          "end_s": 4560.0,
+          "score": 0.1644,
+          "signals": {
+            "text": 0.6401,
+            "lexical": 0.1667,
+            "rerank": 0.0007,
+            "fused": 0.8815
+          }
+        },
+        {
+          "segment_id": "89ec56c7-8300-44ce-903a-adbf5854ad5f",
+          "video": "mit_amortized",
+          "start_s": 1399.98,
+          "end_s": 1411.11,
+          "score": 0.1616,
+          "signals": {
+            "text": 0.6369,
+            "lexical": 0.1667,
+            "rerank": 0.0012,
+            "fused": 0.8647
+          }
+        },
+        {
+          "segment_id": "88a322e4-f2d1-4816-a40a-08f72ba93987",
+          "video": "mit_amortized",
+          "start_s": 4690.94,
+          "end_s": 4698.62,
+          "score": 0.1494,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.001,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "5e140f7a-0402-4ab3-a410-ad433676d6d2",
+          "video": "mit_streams",
+          "start_s": 871.38,
+          "end_s": 881.14,
+          "score": 0.0956,
+          "signals": {
+            "text": 0.7342,
+            "fused": 0.5707
+          }
+        },
+        {
+          "segment_id": "b1a36a7f-c5c1-4760-8292-d872e9f20ded",
+          "video": "mit_redblack",
+          "start_s": 686.17,
+          "end_s": 695.01,
+          "score": 0.0873,
+          "signals": {
+            "text": 0.7154,
+            "lexical": 0.0909,
+            "ocr": 0.2424,
+            "fused": 0.5211
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_asymptotic.4",
+      "query_id": "e0137cf3-05c4-4610-9a0a-9efdaf6c5c1b",
+      "text": "Case 3 of recursion tree method",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 265.8,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2371.88,
+          "end_s": 2383.19
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2319.86,
+          "end_s": 2329.0
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 4008.45,
+          "end_s": 4020.0
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "7fb622dc-b16f-444b-83c2-9a21b22aa91c",
+          "video": "mit_asymptotic",
+          "start_s": 2371.88,
+          "end_s": 2383.19,
+          "score": 0.3868,
+          "signals": {
+            "text": 0.732,
+            "ocr": 0.5143,
+            "rerank": 0.4344,
+            "fused": 1.1138
+          }
+        },
+        {
+          "segment_id": "df8edc64-dcd8-47b9-99bc-c4f9f4d27b94",
+          "video": "mit_asymptotic",
+          "start_s": 2319.86,
+          "end_s": 2329.0,
+          "score": 0.3169,
+          "signals": {
+            "text": 0.7695,
+            "lexical": 0.2308,
+            "ocr": 0.5143,
+            "rerank": 0.0339,
+            "fused": 1.9701
+          }
+        },
+        {
+          "segment_id": "deab71a0-2bf1-4883-aff3-0bce4a413c3a",
+          "video": "mit_asymptotic",
+          "start_s": 4008.45,
+          "end_s": 4020.0,
+          "score": 0.2597,
+          "signals": {
+            "text": 0.7548,
+            "lexical": 0.2857,
+            "rerank": 0.0298,
+            "fused": 1.6077
+          }
+        },
+        {
+          "segment_id": "abaa5084-91fd-41c8-ba23-1cc54a56e249",
+          "video": "mit_redblack",
+          "start_s": 4860.0,
+          "end_s": 4872.07,
+          "score": 0.1685,
+          "signals": {
+            "text": 0.7165,
+            "lexical": 0.2308,
+            "rerank": 0.004,
+            "fused": 1.0936
+          }
+        },
+        {
+          "segment_id": "148688ab-af95-41b9-b0b4-4472c39ab247",
+          "video": "mit_redblack",
+          "start_s": 4834.38,
+          "end_s": 4843.23,
+          "score": 0.1568,
+          "signals": {
+            "text": 0.6993,
+            "lexical": 0.2308,
+            "rerank": 0.0199,
+            "fused": 0.9641
+          }
+        },
+        {
+          "segment_id": "2fa20c59-3f87-4048-ad4f-6a54643708f9",
+          "video": "mit_redblack",
+          "start_s": 131.32,
+          "end_s": 139.46,
+          "score": 0.1362,
+          "signals": {
+            "text": 0.6892,
+            "lexical": 0.2308,
+            "ocr": 0.1562,
+            "rerank": 0.0021,
+            "fused": 0.8877
+          }
+        },
+        {
+          "segment_id": "789be0cb-3540-48e5-b3ae-e982e5b8cee1",
+          "video": "mit_amortized",
+          "start_s": 3829.84,
+          "end_s": 3840.0,
+          "score": 0.1096,
+          "signals": {
+            "lexical": 0.2857,
+            "fused": 0.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_imagenet_cnn.1",
+      "query_id": "f4cede84-1eb4-4e5d-b93e-1250350c9e0a",
+      "text": "progress of deep learning is based on neural network competitions",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 352.9,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": 8,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 74.84,
+          "end_s": 84.2
+        },
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 148.58,
+          "end_s": 157.69
+        },
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 191.84,
+          "end_s": 205.38
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "4ac1bbef-b919-4f2d-a844-a6408008b080",
+          "video": "mit_imagenet_cnn",
+          "start_s": 74.84,
+          "end_s": 84.2,
+          "score": 0.5903,
+          "signals": {
+            "text": 0.7238,
+            "lexical": 0.2857,
+            "ocr": 0.1791,
+            "rerank": 0.5806,
+            "fused": 1.6766
+          }
+        },
+        {
+          "segment_id": "8233e6ee-8941-4e81-9f7c-d119e07a3c51",
+          "video": "mit_imagenet_cnn",
+          "start_s": 148.58,
+          "end_s": 157.69,
+          "score": 0.2793,
+          "signals": {
+            "text": 0.7266,
+            "lexical": 0.2857,
+            "rerank": 0.0485,
+            "fused": 1.4254
+          }
+        },
+        {
+          "segment_id": "ca004204-9694-4e37-a98d-a61c77e8e7bc",
+          "video": "mit_imagenet_cnn",
+          "start_s": 191.84,
+          "end_s": 205.38,
+          "score": 0.2074,
+          "signals": {
+            "text": 0.667,
+            "lexical": 0.1667,
+            "ocr": 0.2368,
+            "rerank": 0.0024,
+            "fused": 1.1526
+          }
+        },
+        {
+          "segment_id": "d8300315-6cc0-4dc7-a357-3b5e7176496c",
+          "video": "underactuated_robotics",
+          "start_s": 4332.2,
+          "end_s": 4338.88,
+          "score": 0.1102,
+          "signals": {
+            "text": 0.6406,
+            "lexical": 0.1667,
+            "rerank": 0.0023,
+            "fused": 0.6095
+          }
+        },
+        {
+          "segment_id": "fac6ede1-bfbb-4e45-8d33-e04d19d2cc11",
+          "video": "underactuated_robotics",
+          "start_s": 4417.24,
+          "end_s": 4428.82,
+          "score": 0.1084,
+          "signals": {
+            "text": 0.6383,
+            "lexical": 0.1667,
+            "rerank": 0.0018,
+            "fused": 0.6008
+          }
+        },
+        {
+          "segment_id": "c36bddfa-5c6d-430f-8281-86307724f07a",
+          "video": "mit_asymptotic",
+          "start_s": 3468.65,
+          "end_s": 3480.0,
+          "score": 0.1028,
+          "signals": {
+            "lexical": 0.2308,
+            "rerank": 0.0001,
+            "fused": 0.5744
+          }
+        },
+        {
+          "segment_id": "a3146041-1da3-4aa8-a2a4-b3f4924417a2",
+          "video": "underactuated_robotics",
+          "start_s": 850.93,
+          "end_s": 860.11,
+          "score": 0.0733,
+          "signals": {
+            "text": 0.6698,
+            "lexical": 0.0909,
+            "rerank": 0.0002,
+            "fused": 0.4094
+          }
+        },
+        {
+          "segment_id": "de2fd29b-9d49-47ff-9350-009ec7370df8",
+          "video": "mit_asymptotic",
+          "start_s": 3857.96,
+          "end_s": 3868.88,
+          "score": 0.0501,
+          "signals": {
+            "lexical": 0.1667,
+            "fused": 0.3111
+          }
+        },
+        {
+          "segment_id": "0c842bf9-db88-4840-bc6e-7dd644004ae4",
+          "video": "mit_asymptotic",
+          "start_s": 3120.0,
+          "end_s": 3128.93,
+          "score": 0.0501,
+          "signals": {
+            "lexical": 0.1667,
+            "fused": 0.3111
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_imagenet_cnn.2",
+      "query_id": "b70b0e19-b02b-4bdb-99b6-398fa6e9f2b9",
+      "text": "Overfitting reduction",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 330.1,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 249.72,
+          "end_s": 259.82
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 3910.13,
+          "end_s": 3921.3
+        },
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 279.45,
+          "end_s": 291.41
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "55292092-7955-4a32-9ddd-a5a0e6f995e4",
+          "video": "mit_imagenet_cnn",
+          "start_s": 249.72,
+          "end_s": 259.82,
+          "score": 0.6203,
+          "signals": {
+            "text": 0.7385,
+            "lexical": 0.0909,
+            "rerank": 0.7317,
+            "fused": 1.5269
+          }
+        },
+        {
+          "segment_id": "4dfa3cb9-3d3d-462f-81a9-6de3b3553233",
+          "video": "mit_asymptotic",
+          "start_s": 3910.13,
+          "end_s": 3921.3,
+          "score": 0.0847,
+          "signals": {
+            "text": 0.6981,
+            "rerank": 0.001,
+            "fused": 0.5051
+          }
+        },
+        {
+          "segment_id": "e8005b4e-0973-485a-9ac0-af30f0661baa",
+          "video": "mit_imagenet_cnn",
+          "start_s": 279.45,
+          "end_s": 291.41,
+          "score": 0.0839,
+          "signals": {
+            "text": 0.6977,
+            "rerank": 0.0001,
+            "fused": 0.503
+          }
+        },
+        {
+          "segment_id": "09d3ef8f-fdcb-43b1-9617-403a95ecc361",
+          "video": "mit_imagenet_cnn",
+          "start_s": 1909.27,
+          "end_s": 1920.0,
+          "score": 0.074,
+          "signals": {
+            "text": 0.6869,
+            "rerank": 0.0,
+            "fused": 0.4439
+          }
+        },
+        {
+          "segment_id": "6192bdff-c719-4d13-aa96-50748871a881",
+          "video": "mit_asymptotic",
+          "start_s": 3766.05,
+          "end_s": 3780.0,
+          "score": 0.0589,
+          "signals": {
+            "text": 0.6701,
+            "rerank": 0.0005,
+            "fused": 0.3518
+          }
+        },
+        {
+          "segment_id": "340974b1-e8cd-4920-bdaa-2d3f03d08f12",
+          "video": "mit_asymptotic",
+          "start_s": 3951.04,
+          "end_s": 3960.0,
+          "score": 0.0552,
+          "signals": {
+            "text": 0.6662,
+            "rerank": 0.0002,
+            "fused": 0.3306
+          }
+        },
+        {
+          "segment_id": "90dbee59-dcfe-44d7-901a-dc333b840040",
+          "video": "underactuated_robotics",
+          "start_s": 1860.0,
+          "end_s": 1870.0,
+          "score": 0.0436,
+          "signals": {
+            "text": 0.6536,
+            "rerank": 0.0001,
+            "fused": 0.2615
+          }
+        },
+        {
+          "segment_id": "5294b13c-b585-496b-9968-190ae92128bd",
+          "video": "mit_amortized",
+          "start_s": 3336.78,
+          "end_s": 3346.2,
+          "score": 0.0349,
+          "signals": {
+            "text": 0.6441,
+            "rerank": 0.0,
+            "fused": 0.2094
+          }
+        },
+        {
+          "segment_id": "936e9e4f-3757-4b73-a83b-c11037095df6",
+          "video": "mit_redblack",
+          "start_s": 3218.6,
+          "end_s": 3228.02,
+          "score": 0.03,
+          "signals": {
+            "text": 0.6424,
+            "fused": 0.2001
+          }
+        },
+        {
+          "segment_id": "c508d613-b1cf-4f7e-825a-6d6b19c1aad6",
+          "video": "mit_amortized",
+          "start_s": 4101.11,
+          "end_s": 4109.89,
+          "score": 0.0286,
+          "signals": {
+            "text": 0.6407,
+            "fused": 0.1907
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_redblack.1",
+      "query_id": "0c5ec374-3f2d-4ad4-aa73-fbd2424c56b2",
+      "text": "Rotation example of red black tree",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 296.0,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [
+        "visual"
+      ],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_redblack",
+          "start_s": 2179.26,
+          "end_s": 2191.45
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 678.5,
+          "end_s": 686.17
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 360.0,
+          "end_s": 370.67
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "eeaceca0-9e5b-4eee-b1d1-7ec3f9ca1fcf",
+          "video": "mit_redblack",
+          "start_s": 2179.26,
+          "end_s": 2191.45,
+          "score": 0.7444,
+          "signals": {
+            "text": 0.7727,
+            "lexical": 0.3333,
+            "rerank": 0.9078,
+            "fused": 1.6827
+          }
+        },
+        {
+          "segment_id": "e98d70fd-9202-4df4-95e0-b29e943b0d85",
+          "video": "mit_redblack",
+          "start_s": 678.5,
+          "end_s": 686.17,
+          "score": 0.5691,
+          "signals": {
+            "text": 0.6606,
+            "lexical": 0.2857,
+            "rerank": 0.782,
+            "fused": 1.0314
+          }
+        },
+        {
+          "segment_id": "03a1adbe-6ff0-4a2a-a6d8-d5ad1e3c072d",
+          "video": "mit_redblack",
+          "start_s": 360.0,
+          "end_s": 370.67,
+          "score": 0.4075,
+          "signals": {
+            "text": 0.6925,
+            "lexical": 0.2857,
+            "ocr": 0.3333,
+            "rerank": 0.277,
+            "fused": 1.5582
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_redblack.2",
+      "query_id": "f15a6de6-cc90-4858-908a-82621fd08f0e",
+      "text": "RBT Insert algorithm",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 251.6,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": 6,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_redblack",
+          "start_s": 3289.72,
+          "end_s": 3300.0
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 2662.02,
+          "end_s": 2671.08
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 2479.12,
+          "end_s": 2491.22
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "f83849e1-df05-4316-b052-234373add866",
+          "video": "mit_redblack",
+          "start_s": 3289.72,
+          "end_s": 3300.0,
+          "score": 0.7972,
+          "signals": {
+            "text": 0.7713,
+            "lexical": 0.1667,
+            "ocr": 0.4091,
+            "rerank": 0.9944,
+            "fused": 1.9842
+          }
+        },
+        {
+          "segment_id": "b8564f9b-8d46-4469-8ecc-04172a51e63b",
+          "video": "mit_redblack",
+          "start_s": 2662.02,
+          "end_s": 2671.08,
+          "score": 0.315,
+          "signals": {
+            "text": 0.625,
+            "lexical": 0.0909,
+            "ocr": 0.3333,
+            "rerank": 0.4741,
+            "fused": 0.5157
+          }
+        },
+        {
+          "segment_id": "b281c950-6ce4-4a3e-835e-70b4c4181c74",
+          "video": "mit_redblack",
+          "start_s": 2479.12,
+          "end_s": 2491.22,
+          "score": 0.2455,
+          "signals": {
+            "text": 0.7707,
+            "lexical": 0.0909,
+            "ocr": 0.4091,
+            "rerank": 0.0231,
+            "fused": 1.5477
+          }
+        },
+        {
+          "segment_id": "d6e24e54-6350-4179-8fdd-02ba32161456",
+          "video": "mit_amortized",
+          "start_s": 450.65,
+          "end_s": 459.32,
+          "score": 0.1502,
+          "signals": {
+            "text": 0.7004,
+            "lexical": 0.0909,
+            "ocr": 0.3333,
+            "rerank": 0.013,
+            "fused": 0.9506
+          }
+        },
+        {
+          "segment_id": "4365046d-7951-4ee6-aa71-163252c63bfc",
+          "video": "mit_amortized",
+          "start_s": 780.0,
+          "end_s": 790.82,
+          "score": 0.1414,
+          "signals": {
+            "text": 0.6221,
+            "lexical": 0.1667,
+            "ocr": 0.3333,
+            "rerank": 0.0009,
+            "fused": 0.9322
+          }
+        },
+        {
+          "segment_id": "3b33171c-b44b-4c4b-9390-e33b4f4b9106",
+          "video": "mit_amortized",
+          "start_s": 871.47,
+          "end_s": 882.87,
+          "score": 0.1214,
+          "signals": {
+            "lexical": 0.2308,
+            "rerank": 0.001,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "e8b8e559-21ff-4cf5-a2f0-27c03cc64808",
+          "video": "mit_asymptotic",
+          "start_s": 113.01,
+          "end_s": 120.0,
+          "score": 0.059,
+          "signals": {
+            "lexical": 0.1667,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "a4d40935-527c-4cb0-a640-18c3531df9a9",
+          "video": "mit_asymptotic",
+          "start_s": 23.47,
+          "end_s": 36.05,
+          "score": 0.059,
+          "signals": {
+            "lexical": 0.1667,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "1f6b8c7c-61de-44ac-a9f1-6bdfeed6bd11",
+          "video": "mit_streams",
+          "start_s": 497.42,
+          "end_s": 506.85,
+          "score": 0.059,
+          "signals": {
+            "lexical": 0.1667,
+            "fused": 0.4333
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_redblack.3",
+      "query_id": "d034a39a-bf3b-4df0-8b49-f03e76140a25",
+      "text": "BST rotation procedure",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 237.2,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 4,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": 6,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6309297535714575,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_redblack",
+          "start_s": 2374.52,
+          "end_s": 2383.66
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 2179.26,
+          "end_s": 2191.45
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 2137.85,
+          "end_s": 2147.88
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "1184053c-1cd1-4125-b176-0bcb2ec4fb63",
+          "video": "mit_redblack",
+          "start_s": 2374.52,
+          "end_s": 2383.66,
+          "score": 0.5012,
+          "signals": {
+            "text": 0.6287,
+            "lexical": 0.1667,
+            "ocr": 0.4167,
+            "rerank": 0.4024,
+            "fused": 1.6811
+          }
+        },
+        {
+          "segment_id": "eeaceca0-9e5b-4eee-b1d1-7ec3f9ca1fcf",
+          "video": "mit_redblack",
+          "start_s": 2179.26,
+          "end_s": 2191.45,
+          "score": 0.4401,
+          "signals": {
+            "text": 0.5625,
+            "lexical": 0.1667,
+            "ocr": 0.28,
+            "rerank": 0.5601,
+            "fused": 0.8969
+          }
+        },
+        {
+          "segment_id": "3140d58d-9ad8-4269-b2aa-0b768ae2de04",
+          "video": "mit_redblack",
+          "start_s": 2137.85,
+          "end_s": 2147.88,
+          "score": 0.2479,
+          "signals": {
+            "text": 0.6409,
+            "ocr": 0.32,
+            "rerank": 0.0624,
+            "fused": 1.2141
+          }
+        },
+        {
+          "segment_id": "7fd37003-86f1-4d0c-bced-ad21706f08da",
+          "video": "mit_streams",
+          "start_s": 1549.82,
+          "end_s": 1560.0,
+          "score": 0.1428,
+          "signals": {
+            "lexical": 0.2308,
+            "rerank": 0.0001,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "f4add127-5958-4640-b35e-aba3599ef2c9",
+          "video": "underactuated_robotics",
+          "start_s": 4380.0,
+          "end_s": 4391.45,
+          "score": 0.095,
+          "signals": {
+            "text": 0.5947,
+            "fused": 0.5918
+          }
+        },
+        {
+          "segment_id": "70bede23-a972-4e71-bbbb-3fd08fd0f0e1",
+          "video": "mit_streams",
+          "start_s": 2126.22,
+          "end_s": 2136.77,
+          "score": 0.0769,
+          "signals": {
+            "text": 0.5328,
+            "lexical": 0.1667,
+            "fused": 0.479
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.1",
+      "query_id": "7f1fb19e-06c6-4107-8d78-0299769286da",
+      "text": "How to find nth element of a stream",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 340.2,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 4,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": 3,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 82.0,
+          "end_s": 92.34
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 128.39,
+          "end_s": 138.69
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 922.65,
+          "end_s": 931.78
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "31be4702-fb31-4b55-8e90-ffc9e84cddcd",
+          "video": "mit_streams",
+          "start_s": 82.0,
+          "end_s": 92.34,
+          "score": 0.793,
+          "signals": {
+            "text": 0.8094,
+            "lexical": 0.2308,
+            "ocr": 0.3333,
+            "rerank": 0.986,
+            "fused": 1.9249
+          }
+        },
+        {
+          "segment_id": "afae3521-677b-47ea-a1b7-e4fb128fedd5",
+          "video": "mit_streams",
+          "start_s": 128.39,
+          "end_s": 138.69,
+          "score": 0.2907,
+          "signals": {
+            "text": 0.6735,
+            "lexical": 0.375,
+            "rerank": 0.2231,
+            "fused": 1.1494
+          }
+        },
+        {
+          "segment_id": "c2bdd5c0-bc50-4fa9-9fb6-74d47470f048",
+          "video": "mit_streams",
+          "start_s": 922.65,
+          "end_s": 931.78,
+          "score": 0.1841,
+          "signals": {
+            "text": 0.7052,
+            "lexical": 0.2308,
+            "ocr": 0.225,
+            "rerank": 0.0528,
+            "fused": 1.0118
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.2",
+      "query_id": "31d10a77-7169-4dac-9fdd-088ccc72cfda",
+      "text": "procedure to print stream",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 291.0,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 2,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": 6,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 128.39,
+          "end_s": 138.69
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 101.02,
+          "end_s": 110.22
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 871.38,
+          "end_s": 881.14
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "afae3521-677b-47ea-a1b7-e4fb128fedd5",
+          "video": "mit_streams",
+          "start_s": 128.39,
+          "end_s": 138.69,
+          "score": 0.6923,
+          "signals": {
+            "text": 0.7568,
+            "lexical": 0.375,
+            "ocr": 0.4615,
+            "rerank": 0.7846,
+            "fused": 1.9623
+          }
+        },
+        {
+          "segment_id": "2143c74e-cf4b-4698-aa52-979b6a9fcb04",
+          "video": "mit_streams",
+          "start_s": 101.02,
+          "end_s": 110.22,
+          "score": 0.6291,
+          "signals": {
+            "text": 0.7286,
+            "lexical": 0.375,
+            "rerank": 0.8153,
+            "fused": 1.4487
+          }
+        },
+        {
+          "segment_id": "5e140f7a-0402-4ab3-a410-ad433676d6d2",
+          "video": "mit_streams",
+          "start_s": 871.38,
+          "end_s": 881.14,
+          "score": 0.3652,
+          "signals": {
+            "text": 0.7195,
+            "lexical": 0.1667,
+            "rerank": 0.4773,
+            "fused": 0.8277
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.3",
+      "query_id": "e452dd09-a44c-429b-bbe4-74372bf233d5",
+      "text": "Professor explains add streams",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 279.5,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [
+        "speech"
+      ],
+      "lanes": {
+        "text": {
+          "first_rank": 5,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 910.26,
+          "end_s": 922.65
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 1222.73,
+          "end_s": 1232.01
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 952.08,
+          "end_s": 960.0
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "972197f9-1f7c-431d-b334-2589eca39f5d",
+          "video": "mit_streams",
+          "start_s": 910.26,
+          "end_s": 922.65,
+          "score": 0.7992,
+          "signals": {
+            "text": 0.7093,
+            "lexical": 0.3333,
+            "rerank": 0.9984,
+            "fused": 1.6619
+          }
+        },
+        {
+          "segment_id": "7b210891-dcba-4758-8680-2e98d711e022",
+          "video": "mit_streams",
+          "start_s": 1222.73,
+          "end_s": 1232.01,
+          "score": 0.7301,
+          "signals": {
+            "text": 0.7607,
+            "lexical": 0.1667,
+            "rerank": 0.976,
+            "fused": 1.3407
+          }
+        },
+        {
+          "segment_id": "1449b66f-8e33-4089-9c1e-817e57284d3e",
+          "video": "mit_streams",
+          "start_s": 952.08,
+          "end_s": 960.0,
+          "score": 0.6714,
+          "signals": {
+            "text": 0.6778,
+            "lexical": 0.2308,
+            "ocr": 0.75,
+            "rerank": 0.8162,
+            "fused": 1.4587
+          }
+        },
+        {
+          "segment_id": "747ed736-f4f5-41ea-aa08-40b57fe0b446",
+          "video": "mit_amortized",
+          "start_s": 960.0,
+          "end_s": 972.53,
+          "score": 0.1107,
+          "signals": {
+            "text": 0.6413,
+            "lexical": 0.1667,
+            "fused": 0.6814
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.4",
+      "query_id": "26caacb2-4d0a-486e-87f1-dd427c34008f",
+      "text": "Iterative factorial method",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 270.5,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 2340.0,
+          "end_s": 2350.8
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2880.0,
+          "end_s": 2889.18
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2950.92,
+          "end_s": 2958.1
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "45097ab4-0e0e-4773-aadc-0c102c1775b7",
+          "video": "mit_streams",
+          "start_s": 2340.0,
+          "end_s": 2350.8,
+          "score": 0.7796,
+          "signals": {
+            "text": 0.7696,
+            "lexical": 0.2308,
+            "rerank": 0.9592,
+            "fused": 1.8
+          }
+        },
+        {
+          "segment_id": "66ffbf84-1997-4f55-97b1-456bbc09f13b",
+          "video": "mit_asymptotic",
+          "start_s": 2880.0,
+          "end_s": 2889.18,
+          "score": 0.1395,
+          "signals": {
+            "text": 0.7011,
+            "lexical": 0.0909,
+            "rerank": 0.0985,
+            "fused": 0.5413
+          }
+        },
+        {
+          "segment_id": "37d65bb4-1fe6-48ab-8c94-bdf7dc2ae7f0",
+          "video": "mit_asymptotic",
+          "start_s": 2950.92,
+          "end_s": 2958.1,
+          "score": 0.1147,
+          "signals": {
+            "text": 0.6581,
+            "lexical": 0.0909,
+            "ocr": 0.2857,
+            "rerank": 0.0022,
+            "fused": 0.6817
+          }
+        },
+        {
+          "segment_id": "151c4f45-ce86-4321-b33c-5a5ffc11d6ce",
+          "video": "mit_asymptotic",
+          "start_s": 3396.52,
+          "end_s": 3406.6,
+          "score": 0.1088,
+          "signals": {
+            "ocr": 0.2963,
+            "rerank": 0.0176,
+            "fused": 0.6
+          }
+        },
+        {
+          "segment_id": "d05e72d3-09fe-4ea8-baee-f7bc46b182f9",
+          "video": "mit_amortized",
+          "start_s": 4546.49,
+          "end_s": 4560.0,
+          "score": 0.0867,
+          "signals": {
+            "text": 0.6331,
+            "lexical": 0.1667,
+            "rerank": 0.0004,
+            "fused": 0.5188
+          }
+        },
+        {
+          "segment_id": "49399797-b2e6-4499-b852-bac573dad239",
+          "video": "mit_streams",
+          "start_s": 2387.81,
+          "end_s": 2400.0,
+          "score": 0.0848,
+          "signals": {
+            "text": 0.6956,
+            "lexical": 0.0909,
+            "rerank": 0.0016,
+            "fused": 0.5042
+          }
+        },
+        {
+          "segment_id": "2dbf22f8-eab9-4221-9a6f-297c5a3682ae",
+          "video": "mit_streams",
+          "start_s": 2420.57,
+          "end_s": 2430.71,
+          "score": 0.082,
+          "signals": {
+            "text": 0.686,
+            "lexical": 0.0909,
+            "rerank": 0.0173,
+            "fused": 0.4403
+          }
+        },
+        {
+          "segment_id": "3edb3292-597e-4317-ad47-5c79f9953466",
+          "video": "mit_amortized",
+          "start_s": 3346.2,
+          "end_s": 3360.0,
+          "score": 0.0738,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0031,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "88a322e4-f2d1-4816-a40a-08f72ba93987",
+          "video": "mit_amortized",
+          "start_s": 4690.94,
+          "end_s": 4698.62,
+          "score": 0.0729,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0014,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "62c2b944-c599-4594-baa4-0e00aacc08f7",
+          "video": "mit_imagenet_cnn",
+          "start_s": 2741.74,
+          "end_s": 2752.19,
+          "score": 0.065,
+          "signals": {
+            "text": 0.6765,
+            "rerank": 0.0046,
+            "fused": 0.3761
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.5",
+      "query_id": "dd627545-e387-4653-b130-9a2621e0b3d0",
+      "text": "Professor introduces functional programming",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 265.4,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [
+        "speech"
+      ],
+      "lanes": {
+        "text": {
+          "first_rank": 3,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 7,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6309297535714575,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 3098.76,
+          "end_s": 3109.96
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2691.72,
+          "end_s": 2700.0
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2780.84,
+          "end_s": 2789.73
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "e56cdbef-815b-4608-90b3-8d5cc9ad42a4",
+          "video": "mit_streams",
+          "start_s": 3098.76,
+          "end_s": 3109.96,
+          "score": 0.7719,
+          "signals": {
+            "text": 0.7808,
+            "lexical": 0.1667,
+            "rerank": 0.9849,
+            "fused": 1.541
+          }
+        },
+        {
+          "segment_id": "9d0ea5f6-2b8c-40e2-81b7-ed0bd1e4f6dd",
+          "video": "mit_streams",
+          "start_s": 2691.72,
+          "end_s": 2700.0,
+          "score": 0.7713,
+          "signals": {
+            "text": 0.7793,
+            "lexical": 0.0909,
+            "ocr": 0.8,
+            "rerank": 0.9425,
+            "fused": 1.6546
+          }
+        },
+        {
+          "segment_id": "bc267a11-5c5d-4234-b4d5-dea061384cec",
+          "video": "mit_streams",
+          "start_s": 2780.84,
+          "end_s": 2789.73,
+          "score": 0.7534,
+          "signals": {
+            "text": 0.7082,
+            "lexical": 0.2308,
+            "rerank": 0.9718,
+            "fused": 1.4752
+          }
+        },
+        {
+          "segment_id": "0adde5f6-5c59-4e7a-99b6-e638a13a010b",
+          "video": "mit_imagenet_cnn",
+          "start_s": 558.94,
+          "end_s": 570.32,
+          "score": 0.1615,
+          "signals": {
+            "text": 0.6176,
+            "lexical": 0.2308,
+            "rerank": 0.0005,
+            "fused": 0.8896
+          }
+        },
+        {
+          "segment_id": "db888449-1d25-42a1-9c2f-ccd402a52c45",
+          "video": "mit_imagenet_cnn",
+          "start_s": 2211.57,
+          "end_s": 2220.0,
+          "score": 0.0905,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0081,
+            "fused": 0.4767
+          }
+        },
+        {
+          "segment_id": "e5e27328-9cca-4d8d-ba7d-a40d33905cca",
+          "video": "mit_imagenet_cnn",
+          "start_s": 2249.68,
+          "end_s": 2260.79,
+          "score": 0.0904,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0079,
+            "fused": 0.4767
+          }
+        },
+        {
+          "segment_id": "2c83a4ce-4f8f-4756-bf5a-24ca899959c7",
+          "video": "mit_asymptotic",
+          "start_s": 407.11,
+          "end_s": 420.0,
+          "score": 0.0889,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.005,
+            "fused": 0.4767
+          }
+        },
+        {
+          "segment_id": "8b9fbdf3-dc06-4ffa-968b-97f3bef9cf7a",
+          "video": "mit_amortized",
+          "start_s": 3192.4,
+          "end_s": 3202.5,
+          "score": 0.0867,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0005,
+            "fused": 0.4767
+          }
+        },
+        {
+          "segment_id": "433d2d35-ca69-43cc-bd3f-84e1f0de3bee",
+          "video": "underactuated_robotics",
+          "start_s": 4276.61,
+          "end_s": 4286.61,
+          "score": 0.0827,
+          "signals": {
+            "text": 0.6813,
+            "lexical": 0.0909,
+            "rerank": 0.0127,
+            "fused": 0.4212
+          }
+        },
+        {
+          "segment_id": "5aaf306a-9dea-4cec-be53-e7d5ba5fe3f7",
+          "video": "mit_asymptotic",
+          "start_s": 2898.74,
+          "end_s": 2910.87,
+          "score": 0.0554,
+          "signals": {
+            "text": 0.6687,
+            "fused": 0.3396
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.6",
+      "query_id": "5def07bb-67b0-425c-941c-735c5144b874",
+      "text": "Professor explains functional programming with example of random streams",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 301.5,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [
+        "speech"
+      ],
+      "lanes": {
+        "text": {
+          "first_rank": 4,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 6,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 2857.2,
+          "end_s": 2867.44
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2681.72,
+          "end_s": 2691.72
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 860.0,
+          "end_s": 871.38
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "a7a21631-69a8-4200-b67c-c2c39bbeea56",
+          "video": "mit_streams",
+          "start_s": 2857.2,
+          "end_s": 2867.44,
+          "score": 0.4127,
+          "signals": {
+            "text": 0.7252,
+            "lexical": 0.1667,
+            "ocr": 0.3544,
+            "rerank": 0.3242,
+            "fused": 1.1985
+          }
+        },
+        {
+          "segment_id": "92d7785d-df14-4a85-9541-ffe187111b14",
+          "video": "mit_streams",
+          "start_s": 2681.72,
+          "end_s": 2691.72,
+          "score": 0.4028,
+          "signals": {
+            "text": 0.7079,
+            "lexical": 0.1667,
+            "rerank": 0.4838,
+            "fused": 0.7695
+          }
+        },
+        {
+          "segment_id": "4aaf540a-f68b-4b7c-90eb-373001d2ba6c",
+          "video": "mit_streams",
+          "start_s": 860.0,
+          "end_s": 871.38,
+          "score": 0.3419,
+          "signals": {
+            "text": 0.7777,
+            "lexical": 0.1667,
+            "ocr": 0.2432,
+            "rerank": 0.0904,
+            "fused": 1.419
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.spring.1",
+      "query_id": "cb38c240-7487-4d05-a0fc-b2f72bc1f01f",
+      "text": "Beautiful Mountains",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 259.7,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_redblack",
+          "start_s": 289.67,
+          "end_s": 300.0
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 2443.21,
+          "end_s": 2460.0
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 1732.63,
+          "end_s": 1740.0
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "af6ed4fd-cc9f-4cf8-96f7-7830b4245ea4",
+          "video": "mit_redblack",
+          "start_s": 289.67,
+          "end_s": 300.0,
+          "score": 0.3,
+          "signals": {
+            "text": 0.5835,
+            "rerank": 0.0,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "5f428f8d-0f07-45d7-8e46-1b8d81633d8d",
+          "video": "mit_amortized",
+          "start_s": 2443.21,
+          "end_s": 2460.0,
+          "score": 0.2956,
+          "signals": {
+            "text": 0.5,
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.9852
+          }
+        },
+        {
+          "segment_id": "6d0d3cd1-542c-476d-9598-5e46e47ba572",
+          "video": "mit_redblack",
+          "start_s": 1732.63,
+          "end_s": 1740.0,
+          "score": 0.1991,
+          "signals": {
+            "text": 0.549,
+            "rerank": 0.0001,
+            "fused": 0.6635
+          }
+        },
+        {
+          "segment_id": "169aa12e-c381-4aa0-a792-911c1343386b",
+          "video": "mit_redblack",
+          "start_s": 1487.42,
+          "end_s": 1500.0,
+          "score": 0.1932,
+          "signals": {
+            "text": 0.547,
+            "rerank": 0.0,
+            "fused": 0.6439
+          }
+        },
+        {
+          "segment_id": "c3ac2cce-a1d6-486c-b844-9549e46b6e02",
+          "video": "mit_streams",
+          "start_s": 2271.73,
+          "end_s": 2280.0,
+          "score": 0.1685,
+          "signals": {
+            "text": 0.5386,
+            "rerank": 0.0,
+            "fused": 0.5615
+          }
+        },
+        {
+          "segment_id": "58589c69-ccbd-4c7f-843d-9c9bcec2117d",
+          "video": "underactuated_robotics",
+          "start_s": 480.0,
+          "end_s": 489.06,
+          "score": 0.16,
+          "signals": {
+            "text": 0.5357,
+            "rerank": 0.0,
+            "fused": 0.5334
+          }
+        },
+        {
+          "segment_id": "6a12bc2f-61fa-496a-889b-cc4f8cb02e9c",
+          "video": "mit_asymptotic",
+          "start_s": 3780.0,
+          "end_s": 3790.34,
+          "score": 0.145,
+          "signals": {
+            "text": 0.5306,
+            "rerank": 0.0,
+            "fused": 0.4832
+          }
+        },
+        {
+          "segment_id": "b37177dc-f918-4a58-971f-a88a9b62bfce",
+          "video": "underactuated_robotics",
+          "start_s": 1070.2,
+          "end_s": 1080.0,
+          "score": 0.1073,
+          "signals": {
+            "text": 0.5218,
+            "fused": 0.3975
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.spring.2",
+      "query_id": "de317709-ba6b-4576-9ab5-669f1790e7a4",
+      "text": "Dog fetches tree branch",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 284.0,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [
+        "visual"
+      ],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_redblack",
+          "start_s": 4448.48,
+          "end_s": 4459.06
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 1740.0,
+          "end_s": 1750.36
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 1620.0,
+          "end_s": 1630.5
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "94eedcf8-ea93-44fb-8d83-f532dac2d290",
+          "video": "mit_redblack",
+          "start_s": 4448.48,
+          "end_s": 4459.06,
+          "score": 0.312,
+          "signals": {
+            "text": 0.626,
+            "lexical": 0.2308,
+            "rerank": 0.0489,
+            "fused": 1.5267
+          }
+        },
+        {
+          "segment_id": "97d9daf3-5b2d-4ce0-992e-2d3904fe3b2b",
+          "video": "mit_redblack",
+          "start_s": 1740.0,
+          "end_s": 1750.36,
+          "score": 0.3078,
+          "signals": {
+            "text": 0.6288,
+            "lexical": 0.1667,
+            "ocr": 0.25,
+            "rerank": 0.0186,
+            "fused": 1.5854
+          }
+        },
+        {
+          "segment_id": "14f9f111-f7c1-4e99-94fa-d2a2312e98eb",
+          "video": "mit_redblack",
+          "start_s": 1620.0,
+          "end_s": 1630.5,
+          "score": 0.3009,
+          "signals": {
+            "text": 0.6335,
+            "lexical": 0.2308,
+            "rerank": 0.0018,
+            "fused": 1.593
+          }
+        },
+        {
+          "segment_id": "6726e3a9-0db2-4f61-9ab8-598f761201e5",
+          "video": "mit_asymptotic",
+          "start_s": 2536.72,
+          "end_s": 2548.02,
+          "score": 0.1855,
+          "signals": {
+            "text": 0.6061,
+            "lexical": 0.1667,
+            "rerank": 0.0001,
+            "fused": 0.9849
+          }
+        },
+        {
+          "segment_id": "72b15cc4-0949-4d21-9a9b-9cbf3564d4cb",
+          "video": "underactuated_robotics",
+          "start_s": 670.97,
+          "end_s": 682.76,
+          "score": 0.1818,
+          "signals": {
+            "text": 0.6456,
+            "lexical": 0.0909,
+            "rerank": 0.0246,
+            "fused": 0.9002
+          }
+        },
+        {
+          "segment_id": "69e947c8-169f-4af4-bb69-31dba772c709",
+          "video": "mit_asymptotic",
+          "start_s": 2611.2,
+          "end_s": 2621.2,
+          "score": 0.1115,
+          "signals": {
+            "text": 0.5691,
+            "lexical": 0.1667,
+            "fused": 0.658
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.spring.3",
+      "query_id": "2d9ea3a8-7cbe-433f-87b0-750c81c6e056",
+      "text": "Dog gets rewarded with treat",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 281.1,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [
+        "visual"
+      ],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_redblack",
+          "start_s": 248.55,
+          "end_s": 259.34
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 693.72,
+          "end_s": 704.22
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2820.0,
+          "end_s": 2826.01
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "dded035b-7412-4bbc-b9d1-be83d34fd067",
+          "video": "mit_redblack",
+          "start_s": 248.55,
+          "end_s": 259.34,
+          "score": 0.3,
+          "signals": {
+            "text": 0.6362,
+            "rerank": 0.0,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "c19c8492-617b-4e7e-a7df-8cf0a755ea21",
+          "video": "underactuated_robotics",
+          "start_s": 693.72,
+          "end_s": 704.22,
+          "score": 0.24,
+          "signals": {
+            "lexical": 0.2308,
+            "rerank": 0.0,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "eed45b0e-497b-4985-9dcc-62dadeea2d03",
+          "video": "mit_streams",
+          "start_s": 2820.0,
+          "end_s": 2826.01,
+          "score": 0.1741,
+          "signals": {
+            "text": 0.575,
+            "rerank": 0.0,
+            "fused": 0.5803
+          }
+        },
+        {
+          "segment_id": "4e8c5ccf-ad1c-4ae9-ad10-114a8e239446",
+          "video": "mit_asymptotic",
+          "start_s": 3759.22,
+          "end_s": 3766.05,
+          "score": 0.13,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "1f2d5253-1aa8-4a64-930b-9c0e7b0f4b3d",
+          "video": "mit_amortized",
+          "start_s": 300.0,
+          "end_s": 312.54,
+          "score": 0.13,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "e566775e-68ba-4d7c-942e-ff3a252a3d88",
+          "video": "underactuated_robotics",
+          "start_s": 4080.0,
+          "end_s": 4090.09,
+          "score": 0.13,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "dd2e6ff2-7bcf-446a-913a-dbc2109a2f70",
+          "video": "mit_amortized",
+          "start_s": 4527.23,
+          "end_s": 4537.75,
+          "score": 0.13,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "8f303724-8dbc-47d6-aeff-5c97b8edc632",
+          "video": "mit_streams",
+          "start_s": 2598.98,
+          "end_s": 2611.11,
+          "score": 0.13,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "35ca9edb-5521-46be-966c-aeb764a70227",
+          "video": "underactuated_robotics",
+          "start_s": 4253.5,
+          "end_s": 4260.0,
+          "score": 0.13,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "0c884615-036f-48a2-a6f5-1a37e2c96e2b",
+          "video": "mit_asymptotic",
+          "start_s": 3336.9,
+          "end_s": 3347.04,
+          "score": 0.13,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0,
+            "fused": 0.4333
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.spring.4",
+      "query_id": "e2b81e6e-b4b5-4214-ae8b-fda33c57bf87",
+      "text": "Dog and girl walk down mountain",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 284.2,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [
+        "visual"
+      ],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 360.0,
+          "end_s": 369.85
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 387.95,
+          "end_s": 397.85
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 480.0,
+          "end_s": 489.06
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "6e2132f3-6503-4ebd-8072-066479070bf0",
+          "video": "underactuated_robotics",
+          "start_s": 360.0,
+          "end_s": 369.85,
+          "score": 0.3002,
+          "signals": {
+            "text": 0.5319,
+            "lexical": 0.2308,
+            "rerank": 0.0004,
+            "fused": 1.5314
+          }
+        },
+        {
+          "segment_id": "9e0335eb-087a-41d3-8d63-212f9295a188",
+          "video": "underactuated_robotics",
+          "start_s": 387.95,
+          "end_s": 397.85,
+          "score": 0.2587,
+          "signals": {
+            "text": 0.5483,
+            "lexical": 0.1667,
+            "rerank": 0.0004,
+            "fused": 1.3195
+          }
+        },
+        {
+          "segment_id": "58589c69-ccbd-4c7f-843d-9c9bcec2117d",
+          "video": "underactuated_robotics",
+          "start_s": 480.0,
+          "end_s": 489.06,
+          "score": 0.1642,
+          "signals": {
+            "text": 0.5431,
+            "lexical": 0.0909,
+            "rerank": 0.0001,
+            "fused": 0.8376
+          }
+        },
+        {
+          "segment_id": "bb2a07ae-d592-4672-91aa-d0440e178eb4",
+          "video": "mit_redblack",
+          "start_s": 1816.58,
+          "end_s": 1826.27,
+          "score": 0.1312,
+          "signals": {
+            "text": 0.5254,
+            "rerank": 0.0,
+            "fused": 0.6696
+          }
+        },
+        {
+          "segment_id": "4ba6f451-b781-4599-a56c-d9ed8305cd09",
+          "video": "mit_redblack",
+          "start_s": 4260.0,
+          "end_s": 4269.64,
+          "score": 0.1241,
+          "signals": {
+            "text": 0.5216,
+            "rerank": 0.0,
+            "fused": 0.6334
+          }
+        },
+        {
+          "segment_id": "240718f6-b0dd-4485-9f11-d0399ceab934",
+          "video": "mit_redblack",
+          "start_s": 1638.22,
+          "end_s": 1648.18,
+          "score": 0.1163,
+          "signals": {
+            "text": 0.5172,
+            "rerank": 0.0005,
+            "fused": 0.5925
+          }
+        },
+        {
+          "segment_id": "76afcafe-ec60-4e1c-a3de-2ccdf92d8d35",
+          "video": "mit_asymptotic",
+          "start_s": 3995.58,
+          "end_s": 4008.45,
+          "score": 0.0671,
+          "signals": {
+            "text": 0.4948,
+            "fused": 0.3803
+          }
+        },
+        {
+          "segment_id": "15773a1b-5f39-45a9-84f4-9f9fa5be849d",
+          "video": "mit_amortized",
+          "start_s": 4172.66,
+          "end_s": 4184.75,
+          "score": 0.0642,
+          "signals": {
+            "text": 0.4931,
+            "fused": 0.3643
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.spring.5",
+      "query_id": "7577faff-23f8-4d87-8092-dc46b5995f0b",
+      "text": "Dog and girl walk through spooky forest",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 281.7,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [
+        "visual"
+      ],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 360.0,
+          "end_s": 369.85
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 387.95,
+          "end_s": 397.85
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 4550.12,
+          "end_s": 4560.0
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "6e2132f3-6503-4ebd-8072-066479070bf0",
+          "video": "underactuated_robotics",
+          "start_s": 360.0,
+          "end_s": 369.85,
+          "score": 0.3,
+          "signals": {
+            "text": 0.5214,
+            "lexical": 0.2308,
+            "rerank": 0.0001,
+            "fused": 1.3099
+          }
+        },
+        {
+          "segment_id": "9e0335eb-087a-41d3-8d63-212f9295a188",
+          "video": "underactuated_robotics",
+          "start_s": 387.95,
+          "end_s": 397.85,
+          "score": 0.2916,
+          "signals": {
+            "text": 0.5488,
+            "lexical": 0.1667,
+            "rerank": 0.0001,
+            "fused": 1.2729
+          }
+        },
+        {
+          "segment_id": "fec6fac3-0c03-43e3-b405-f4617fac9c7d",
+          "video": "mit_redblack",
+          "start_s": 4550.12,
+          "end_s": 4560.0,
+          "score": 0.2291,
+          "signals": {
+            "text": 0.5622,
+            "rerank": 0.0002,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "52f904ef-1b8e-4836-a2af-864faf328d7e",
+          "video": "mit_redblack",
+          "start_s": 1860.0,
+          "end_s": 1871.9,
+          "score": 0.2129,
+          "signals": {
+            "text": 0.5563,
+            "rerank": 0.0,
+            "fused": 0.9294
+          }
+        },
+        {
+          "segment_id": "afa987ea-2414-4b3e-9897-7701b6669c1f",
+          "video": "mit_redblack",
+          "start_s": 437.33,
+          "end_s": 448.74,
+          "score": 0.2036,
+          "signals": {
+            "text": 0.5529,
+            "rerank": 0.0,
+            "fused": 0.889
+          }
+        },
+        {
+          "segment_id": "3a8cb860-c453-46fd-b465-79a408a4d932",
+          "video": "underactuated_robotics",
+          "start_s": 318.12,
+          "end_s": 327.34,
+          "score": 0.19,
+          "signals": {
+            "text": 0.548,
+            "lexical": 0.0909,
+            "rerank": 0.0,
+            "fused": 0.8294
+          }
+        },
+        {
+          "segment_id": "eb5a3e6c-a053-491a-a571-6a29af25a01a",
+          "video": "mit_asymptotic",
+          "start_s": 3840.0,
+          "end_s": 3849.14,
+          "score": 0.1415,
+          "signals": {
+            "text": 0.5304,
+            "rerank": 0.0,
+            "fused": 0.6177
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.spring.6",
+      "query_id": "29efab68-64ad-43af-be2b-c71a4c50f2b9",
+      "text": "girls hits mysterious magical object",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 275.4,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_redblack",
+          "start_s": 1269.5,
+          "end_s": 1279.3
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 768.94,
+          "end_s": 780.0
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 720.0,
+          "end_s": 731.32
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "e1024c29-6263-4d43-8c87-47e8e4b3e1e0",
+          "video": "mit_redblack",
+          "start_s": 1269.5,
+          "end_s": 1279.3,
+          "score": 0.3,
+          "signals": {
+            "text": 0.5734,
+            "rerank": 0.0,
+            "fused": 1.0
+          }
+        },
+        {
+          "segment_id": "1faf0e86-4887-46b9-a7dd-0915a84795c5",
+          "video": "mit_redblack",
+          "start_s": 768.94,
+          "end_s": 780.0,
+          "score": 0.2569,
+          "signals": {
+            "text": 0.5627,
+            "rerank": 0.0,
+            "fused": 0.8564
+          }
+        },
+        {
+          "segment_id": "ad92b8a6-f888-42e3-a611-20fef32021bf",
+          "video": "underactuated_robotics",
+          "start_s": 720.0,
+          "end_s": 731.32,
+          "score": 0.2442,
+          "signals": {
+            "lexical": 0.3333,
+            "rerank": 0.0083,
+            "fused": 0.8
+          }
+        },
+        {
+          "segment_id": "3e33a51d-9d50-40f6-945e-05d2076185e6",
+          "video": "underactuated_robotics",
+          "start_s": 4200.0,
+          "end_s": 4214.4,
+          "score": 0.2122,
+          "signals": {
+            "text": 0.5514,
+            "rerank": 0.0021,
+            "fused": 0.7038
+          }
+        },
+        {
+          "segment_id": "8a42ee0e-4088-420d-bec9-94ad3c3f5a9f",
+          "video": "underactuated_robotics",
+          "start_s": 769.06,
+          "end_s": 780.0,
+          "score": 0.2006,
+          "signals": {
+            "text": 0.5487,
+            "rerank": 0.0003,
+            "fused": 0.6682
+          }
+        },
+        {
+          "segment_id": "a2fb9e37-9246-47fb-b51b-b7bcb258517e",
+          "video": "mit_redblack",
+          "start_s": 1080.0,
+          "end_s": 1089.93,
+          "score": 0.1989,
+          "signals": {
+            "text": 0.5483,
+            "rerank": 0.0,
+            "fused": 0.6628
+          }
+        },
+        {
+          "segment_id": "d75d6fe9-c9ef-4bc2-acdd-949a642c1042",
+          "video": "mit_streams",
+          "start_s": 850.0,
+          "end_s": 860.0,
+          "score": 0.1573,
+          "signals": {
+            "text": 0.538,
+            "rerank": 0.0,
+            "fused": 0.5241
+          }
+        },
+        {
+          "segment_id": "c5762e57-9b62-4153-8dae-152086debadc",
+          "video": "mit_imagenet_cnn",
+          "start_s": 1777.24,
+          "end_s": 1784.87,
+          "score": 0.1462,
+          "signals": {
+            "text": 0.5353,
+            "rerank": 0.0001,
+            "fused": 0.4871
+          }
+        },
+        {
+          "segment_id": "758ff266-6634-4680-9971-038a3eaa1563",
+          "video": "mit_streams",
+          "start_s": 420.0,
+          "end_s": 429.42,
+          "score": 0.1434,
+          "signals": {
+            "text": 0.5346,
+            "rerank": 0.0,
+            "fused": 0.478
+          }
+        },
+        {
+          "segment_id": "9d4fee78-f8d2-462a-9293-374cfbbcd573",
+          "video": "mit_imagenet_cnn",
+          "start_s": 611.36,
+          "end_s": 619.99,
+          "score": 0.1346,
+          "signals": {
+            "text": 0.5324,
+            "rerank": 0.0001,
+            "fused": 0.4485
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.tool_grab_only.1",
+      "query_id": "49b16357-8150-431c-8635-e0d31bd539d0",
+      "text": "Robot unscrews",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 290.7,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 3788.83,
+          "end_s": 3799.67
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1665.6,
+          "end_s": 1680.0
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 4110.48,
+          "end_s": 4121.27
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "2dce6025-5403-4599-b7aa-5d7cb53418e5",
+          "video": "underactuated_robotics",
+          "start_s": 3788.83,
+          "end_s": 3799.67,
+          "score": 0.3003,
+          "signals": {
+            "text": 0.6986,
+            "lexical": 0.1667,
+            "rerank": 0.0005,
+            "fused": 1.729
+          }
+        },
+        {
+          "segment_id": "df39df9a-887e-492c-a809-046cb66d919b",
+          "video": "underactuated_robotics",
+          "start_s": 1665.6,
+          "end_s": 1680.0,
+          "score": 0.2774,
+          "signals": {
+            "text": 0.677,
+            "lexical": 0.1667,
+            "rerank": 0.0032,
+            "fused": 1.5897
+          }
+        },
+        {
+          "segment_id": "754ba32b-0280-41d6-9d28-33ad194b15b8",
+          "video": "underactuated_robotics",
+          "start_s": 4110.48,
+          "end_s": 4121.27,
+          "score": 0.2765,
+          "signals": {
+            "text": 0.6775,
+            "lexical": 0.1667,
+            "rerank": 0.0004,
+            "fused": 1.5925
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.tool_grab_only.2",
+      "query_id": "52e68ffa-2269-4a53-aede-d7b0b7d6c704",
+      "text": "Robot opens door",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 321.6,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 3788.83,
+          "end_s": 3799.67
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 249.17,
+          "end_s": 258.67
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1665.6,
+          "end_s": 1680.0
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "2dce6025-5403-4599-b7aa-5d7cb53418e5",
+          "video": "underactuated_robotics",
+          "start_s": 3788.83,
+          "end_s": 3799.67,
+          "score": 0.3006,
+          "signals": {
+            "text": 0.645,
+            "lexical": 0.1667,
+            "rerank": 0.0011,
+            "fused": 1.7938
+          }
+        },
+        {
+          "segment_id": "0869fff9-56b3-4569-b092-41b85c1d5be1",
+          "video": "underactuated_robotics",
+          "start_s": 249.17,
+          "end_s": 258.67,
+          "score": 0.2851,
+          "signals": {
+            "text": 0.6323,
+            "lexical": 0.1667,
+            "rerank": 0.0002,
+            "fused": 1.7042
+          }
+        },
+        {
+          "segment_id": "df39df9a-887e-492c-a809-046cb66d919b",
+          "video": "underactuated_robotics",
+          "start_s": 1665.6,
+          "end_s": 1680.0,
+          "score": 0.2812,
+          "signals": {
+            "text": 0.6277,
+            "lexical": 0.1667,
+            "rerank": 0.0034,
+            "fused": 1.6714
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.tool_grab_only.3",
+      "query_id": "4343be78-4e0e-426a-a0ce-4ba5a92530d8",
+      "text": "robot checks grasp",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 369.5,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": "ocr",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.43067655807339306,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 1.0,
+      "map@0.5": 0.25,
+      "map@0.75": 0.25,
+      "map": 0.2,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1665.6,
+          "end_s": 1680.0
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1352.24,
+          "end_s": 1365.31
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 3788.83,
+          "end_s": 3799.67
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "df39df9a-887e-492c-a809-046cb66d919b",
+          "video": "underactuated_robotics",
+          "start_s": 1665.6,
+          "end_s": 1680.0,
+          "score": 0.3042,
+          "signals": {
+            "text": 0.7093,
+            "lexical": 0.1667,
+            "rerank": 0.0083,
+            "fused": 1.8
+          }
+        },
+        {
+          "segment_id": "46139daf-e4de-490d-b8f2-5c980b952cc2",
+          "video": "underactuated_robotics",
+          "start_s": 1352.24,
+          "end_s": 1365.31,
+          "score": 0.2749,
+          "signals": {
+            "text": 0.6839,
+            "lexical": 0.1667,
+            "rerank": 0.0061,
+            "fused": 1.6311
+          }
+        },
+        {
+          "segment_id": "2dce6025-5403-4599-b7aa-5d7cb53418e5",
+          "video": "underactuated_robotics",
+          "start_s": 3788.83,
+          "end_s": 3799.67,
+          "score": 0.264,
+          "signals": {
+            "text": 0.6762,
+            "lexical": 0.1667,
+            "rerank": 0.0011,
+            "fused": 1.5805
+          }
+        },
+        {
+          "segment_id": "b0cdd5d0-42ab-4edc-968a-33f2703aeb1d",
+          "video": "tool_grab_only",
+          "start_s": 60.0,
+          "end_s": 70.0,
+          "score": 0.09,
+          "signals": {
+            "ocr": 0.7037,
+            "fused": 0.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.underactuated_robotics.1",
+      "query_id": "ece2a78e-cf56-4801-86be-faaa389523b1",
+      "text": "Fish swimming upstream example",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 312.9,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": 1,
+          "hit@10": 1.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1020.0,
+          "end_s": 1029.93
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1119.93,
+          "end_s": 1128.6
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1051.09,
+          "end_s": 1060.17
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "1b513a66-58ea-42e7-88dc-b8790b77c795",
+          "video": "underactuated_robotics",
+          "start_s": 1020.0,
+          "end_s": 1029.93,
+          "score": 0.7865,
+          "signals": {
+            "text": 0.7284,
+            "lexical": 0.2308,
+            "ocr": 0.675,
+            "rerank": 0.9984,
+            "fused": 2.2628
+          }
+        },
+        {
+          "segment_id": "fcaed8b6-8bd6-4502-ad64-b5bc4f8f27f5",
+          "video": "underactuated_robotics",
+          "start_s": 1119.93,
+          "end_s": 1128.6,
+          "score": 0.778,
+          "signals": {
+            "text": 0.7542,
+            "lexical": 0.2308,
+            "ocr": 0.675,
+            "rerank": 0.956,
+            "fused": 2.3626
+          }
+        },
+        {
+          "segment_id": "8dabe1e7-3498-444d-9eca-2dc1b4365493",
+          "video": "underactuated_robotics",
+          "start_s": 1051.09,
+          "end_s": 1060.17,
+          "score": 0.7567,
+          "signals": {
+            "text": 0.6887,
+            "lexical": 0.2308,
+            "ocr": 0.675,
+            "rerank": 0.9777,
+            "fused": 2.1093
+          }
+        },
+        {
+          "segment_id": "d75d6fe9-c9ef-4bc2-acdd-949a642c1042",
+          "video": "mit_streams",
+          "start_s": 850.0,
+          "end_s": 860.0,
+          "score": 0.0687,
+          "signals": {
+            "text": 0.6452,
+            "rerank": 0.0,
+            "fused": 0.5408
+          }
+        },
+        {
+          "segment_id": "ec27303f-b31b-4de5-9438-a7989e48312b",
+          "video": "mit_asymptotic",
+          "start_s": 1128.95,
+          "end_s": 1140.0,
+          "score": 0.0621,
+          "signals": {
+            "text": 0.518,
+            "lexical": 0.1667,
+            "rerank": 0.0016,
+            "fused": 0.4824
+          }
+        },
+        {
+          "segment_id": "bd27bd72-8955-47af-8921-b2a374fcf537",
+          "video": "mit_asymptotic",
+          "start_s": 3444.61,
+          "end_s": 3454.38,
+          "score": 0.0555,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.001,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "89ec56c7-8300-44ce-903a-adbf5854ad5f",
+          "video": "mit_amortized",
+          "start_s": 1399.98,
+          "end_s": 1411.11,
+          "score": 0.0552,
+          "signals": {
+            "lexical": 0.1667,
+            "rerank": 0.0004,
+            "fused": 0.4333
+          }
+        },
+        {
+          "segment_id": "39d1bcf2-e8db-4614-8e2c-574de877073a",
+          "video": "mit_streams",
+          "start_s": 754.14,
+          "end_s": 763.34,
+          "score": 0.0471,
+          "signals": {
+            "text": 0.6012,
+            "rerank": 0.0,
+            "fused": 0.3707
+          }
+        },
+        {
+          "segment_id": "ab2f62f3-385b-4ddb-8b7a-669b5c82c091",
+          "video": "mit_streams",
+          "start_s": 941.87,
+          "end_s": 952.08,
+          "score": 0.0466,
+          "signals": {
+            "text": 0.6002,
+            "rerank": 0.0001,
+            "fused": 0.3667
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.underactuated_robotics.2",
+      "query_id": "b27b70ba-19ae-4788-bd19-d0b0278527a6",
+      "text": "Underactuated Explanation",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 315.2,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 3929.22,
+          "end_s": 3939.39
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 2257.85,
+          "end_s": 2268.49
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 819.18,
+          "end_s": 829.06
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "beae95ed-b2cc-482c-977b-fbf2046bf029",
+          "video": "underactuated_robotics",
+          "start_s": 3929.22,
+          "end_s": 3939.39,
+          "score": 0.5146,
+          "signals": {
+            "text": 0.7678,
+            "lexical": 0.1667,
+            "rerank": 0.4291,
+            "fused": 1.5851
+          }
+        },
+        {
+          "segment_id": "e65a2636-45c6-4b0b-9d7a-9d94be883a7f",
+          "video": "underactuated_robotics",
+          "start_s": 2257.85,
+          "end_s": 2268.49,
+          "score": 0.3128,
+          "signals": {
+            "text": 0.7145,
+            "rerank": 0.4311,
+            "fused": 0.514
+          }
+        },
+        {
+          "segment_id": "aa85b2b6-d87d-4edd-9aeb-40ca59ab7f31",
+          "video": "underactuated_robotics",
+          "start_s": 819.18,
+          "end_s": 829.06,
+          "score": 0.278,
+          "signals": {
+            "text": 0.7355,
+            "rerank": 0.321,
+            "fused": 0.6206
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.underactuated_robotics.3",
+      "query_id": "25cab9c4-085e-4a6e-949c-46563f94ae8d",
+      "text": "unknown model explanation",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 303.5,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": false,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 4404.85,
+          "end_s": 4417.24
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 4188.67,
+          "end_s": 4200.0
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2360.58,
+          "end_s": 2371.25
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "0f3253d9-c743-436c-b9bd-aec5fbf49ac7",
+          "video": "underactuated_robotics",
+          "start_s": 4404.85,
+          "end_s": 4417.24,
+          "score": 0.3513,
+          "signals": {
+            "text": 0.6242,
+            "lexical": 0.1667,
+            "rerank": 0.2901,
+            "fused": 1.0449
+          }
+        },
+        {
+          "segment_id": "a964e099-3bd3-4ce2-aac2-61839d520a20",
+          "video": "underactuated_robotics",
+          "start_s": 4188.67,
+          "end_s": 4200.0,
+          "score": 0.331,
+          "signals": {
+            "text": 0.6653,
+            "lexical": 0.1667,
+            "rerank": 0.0621,
+            "fused": 1.5195
+          }
+        },
+        {
+          "segment_id": "be0cac07-9b51-4e57-ae92-726d35218421",
+          "video": "mit_streams",
+          "start_s": 2360.58,
+          "end_s": 2371.25,
+          "score": 0.1891,
+          "signals": {
+            "text": 0.6163,
+            "lexical": 0.1667,
+            "rerank": 0.0016,
+            "fused": 0.9536
+          }
+        },
+        {
+          "segment_id": "0bd31f19-773d-4726-a449-6a2000f819c9",
+          "video": "underactuated_robotics",
+          "start_s": 3060.0,
+          "end_s": 3069.77,
+          "score": 0.1774,
+          "signals": {
+            "text": 0.6807,
+            "rerank": 0.0006,
+            "fused": 0.8973
+          }
+        },
+        {
+          "segment_id": "b86fad9b-f71c-43bc-ba97-11b388168203",
+          "video": "mit_asymptotic",
+          "start_s": 3673.98,
+          "end_s": 3684.09,
+          "score": 0.135,
+          "signals": {
+            "text": 0.6622,
+            "rerank": 0.0001,
+            "fused": 0.6836
+          }
+        },
+        {
+          "segment_id": "c6136787-6248-4358-8cb2-b4be3a6832ad",
+          "video": "mit_imagenet_cnn",
+          "start_s": 47.38,
+          "end_s": 60.0,
+          "score": 0.1341,
+          "signals": {
+            "text": 0.6618,
+            "rerank": 0.0001,
+            "fused": 0.6791
+          }
+        },
+        {
+          "segment_id": "6168e471-a0e3-4ac2-9043-cf422ba743da",
+          "video": "mit_asymptotic",
+          "start_s": 3701.53,
+          "end_s": 3712.35,
+          "score": 0.117,
+          "signals": {
+            "text": 0.6543,
+            "rerank": 0.0002,
+            "fused": 0.5922
+          }
+        },
+        {
+          "segment_id": "ac4571d8-2d7a-4e7c-91af-d7fa239e006e",
+          "video": "mit_imagenet_cnn",
+          "start_s": 322.46,
+          "end_s": 334.44,
+          "score": 0.1166,
+          "signals": {
+            "text": 0.6541,
+            "rerank": 0.0004,
+            "fused": 0.5894
+          }
+        },
+        {
+          "segment_id": "d8cf768a-ee22-4492-ac9d-04db29cda5c2",
+          "video": "mit_asymptotic",
+          "start_s": 3098.69,
+          "end_s": 3106.57,
+          "score": 0.1144,
+          "signals": {
+            "text": 0.6532,
+            "rerank": 0.0001,
+            "fused": 0.5794
+          }
+        },
+        {
+          "segment_id": "e28b0be2-51e6-4ab9-ac11-57f90d52f5c9",
+          "video": "mit_imagenet_cnn",
+          "start_s": 138.72,
+          "end_s": 148.58,
+          "score": 0.1131,
+          "signals": {
+            "text": 0.6526,
+            "rerank": 0.0001,
+            "fused": 0.5726
+          }
+        }
+      ]
+    },
+    {
+      "id": "human.underactuated_robotics.4",
+      "query_id": "c2a60f15-2716-4b85-8ef1-be4abe985893",
+      "text": "under actuation is needed for robotics research",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 321.0,
+      "lanes_run": [
+        "text",
+        "lexical",
+        "ocr"
+      ],
+      "cues": [],
+      "lanes": {
+        "text": {
+          "first_rank": 6,
+          "hit@10": 1.0
+        },
+        "visual": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "lexical": {
+          "first_rank": 3,
+          "hit@10": 1.0
+        },
+        "ocr": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "caption": {
+          "first_rank": null,
+          "hit@10": 0.0
+        },
+        "temporal": {
+          "first_rank": null,
+          "hit@10": 0.0
+        }
+      },
+      "lane_ceiling": true,
+      "unique_lane": null,
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 819.18,
+          "end_s": 829.06
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 155.83,
+          "end_s": 163.01
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 19.94,
+          "end_s": 31.78
+        }
+      ],
+      "hits": [
+        {
+          "segment_id": "aa85b2b6-d87d-4edd-9aeb-40ca59ab7f31",
+          "video": "underactuated_robotics",
+          "start_s": 819.18,
+          "end_s": 829.06,
+          "score": 0.7533,
+          "signals": {
+            "text": 0.7619,
+            "lexical": 0.2308,
+            "rerank": 0.9448,
+            "fused": 1.4284
+          }
+        },
+        {
+          "segment_id": "7cc10499-8ce6-46f0-84a3-23ad1309a992",
+          "video": "underactuated_robotics",
+          "start_s": 155.83,
+          "end_s": 163.01,
+          "score": 0.6586,
+          "signals": {
+            "text": 0.7813,
+            "lexical": 0.2308,
+            "rerank": 0.7172,
+            "fused": 1.5253
+          }
+        },
+        {
+          "segment_id": "cbe8b995-5d4c-43fb-974c-c27915df7d40",
+          "video": "underactuated_robotics",
+          "start_s": 19.94,
+          "end_s": 31.78,
+          "score": 0.4214,
+          "signals": {
+            "text": 0.7301,
+            "lexical": 0.2308,
+            "rerank": 0.3435,
+            "fused": 1.2692
+          }
+        }
+      ]
+    }
+  ]
+}

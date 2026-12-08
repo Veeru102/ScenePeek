@@ -1,0 +1,96 @@
+[2m03:23:08[0m [[32m[1minfo     [0m] [1mloading model                 [0m [36mdevice[0m=[35mmps[0m [36mmodel[0m=[35mtext_embed[0m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9528.81it/s]
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mmodel ready                   [0m [36mmodel[0m=[35mtext_embed[0m [36mseconds[0m=[35m5.3[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m63.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.10[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m31.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.2[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m29.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.3[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m39.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m35.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.5[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m29.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.6[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m33.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.7[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m28.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.8[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m35.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.9[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m27.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_amortized.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m36.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_amortized.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m28.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:13[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_amortized.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m30.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m29.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.2[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m33.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m31.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m32.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_imagenet_cnn.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m39.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_imagenet_cnn.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m54.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_redblack.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m46.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_redblack.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m51.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_redblack.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m54.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m54.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m39.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.3[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m54.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.4[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m38.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.5[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m44.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.6[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m39.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m51.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.2[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m47.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.3[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m43.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m40.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.5[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m41.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.6[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m46.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:14[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.tool_grab_only.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m47.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:15[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.tool_grab_only.2[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m61.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:15[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.tool_grab_only.3[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m41.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:15[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m38.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:15[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.2[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m43.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:15[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.3[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m37.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:23:15[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m43.9[0m [36mr1_iou[0m=[35m0.0[0m
+
+## human_text_only  (41 queries)
+
+| scope | mrr | r1@0.5 | r1@0.7 | r5@0.5 | map@0.5 | map | recall@1 | recall@5 | recall@10 | ndcg@10 | latency_p50_ms | latency_p95_ms | n |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| overall | 0.305 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.268 | 0.342 | 0.342 | 0.315 | 39 | 54 | 41 |
+| multi | 0.571 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.429 | 0.714 | 0.714 | 0.609 | 41 | 51 | 7 |
+| ocr | 0.667 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.667 | 0.667 | 0.667 | 0.667 | 54 | 54 | 6 |
+| speech | 0.450 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.400 | 0.500 | 0.500 | 0.463 | 39 | 54 | 10 |
+| visual | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 41 | 63 | 18 |
+
+| lane | hit@10 (alone) | queries only this lane found |
+|---|---|---|
+| caption | 0.000 | 0 |
+| lexical | 0.000 | 0 |
+| ocr | 0.000 | 0 |
+| temporal | 0.000 | 0 |
+| text | 0.415 | 17 |
+| visual | 0.000 | 0 |
+| any lane (ceiling) | 0.415 | |
+
+Queries with no hit in top 5:
+  - [human.bigbuckbunny.1] River  (first hit: None)
+  - [human.bigbuckbunny.10] Bird gets hit in head by acord  (first hit: None)
+  - [human.bigbuckbunny.2] Bird Chirping  (first hit: None)
+  - [human.bigbuckbunny.3] Big Buck Bunny sleeping in home  (first hit: None)
+  - [human.bigbuckbunny.4] Big Buck Bunny wakes up  (first hit: None)
+  - [human.bigbuckbunny.5] Big Buck Bunny smells flowers  (first hit: None)
+  - [human.bigbuckbunny.6] Big Buck Bunny admires flying Butterfly  (first hit: None)
+  - [human.bigbuckbunny.7] Big Buck Bunny chases butterfly  (first hit: None)
+  - [human.bigbuckbunny.8] Big Bucky Bunny gets hit with acorns  (first hit: None)
+  - [human.bigbuckbunny.9] Big Buck Bunny shoots bow and arrow  (first hit: None)
+  - [human.mit_amortized.1] Amortized Analysis Explained  (first hit: None)  lanes that had it: text
+  - [human.mit_asymptotic.1] Professor makes joke about his strength  (first hit: None)
+  - [human.mit_asymptotic.4] Case 3 of recursion tree method  (first hit: None)
+  - [human.mit_redblack.1] Rotation example of red black tree  (first hit: None)
+  - [human.mit_streams.3] Professor explains add streams  (first hit: None)  lanes that had it: text
+  - [human.spring.1] Beautiful Mountains  (first hit: None)
+  - [human.spring.2] Dog fetches tree branch  (first hit: None)
+  - [human.spring.3] Dog gets rewarded with treat  (first hit: None)
+  - [human.spring.4] Dog and girl walk down mountain  (first hit: None)
+  - [human.spring.5] Dog and girl walk through spooky forest  (first hit: None)
+  - [human.spring.6] girls hits mysterious magical object  (first hit: None)
+  - [human.tool_grab_only.1] Robot unscrews  (first hit: None)
+  - [human.tool_grab_only.2] Robot opens door  (first hit: None)
+  - [human.tool_grab_only.3] robot checks grasp  (first hit: None)
+  - [human.underactuated_robotics.2] Underactuated Explanation  (first hit: None)
+  - [human.underactuated_robotics.3] unknown model explanation  (first hit: None)
+  - [human.underactuated_robotics.4] under actuation is needed for robotics research  (first hit: None)  lanes that had it: text
+[2m03:23:15[0m [[32m[1minfo     [0m] [1mreport written                [0m [36mexperiment[0m=[35m4569ac65-ff11-4e57-8e62-60d80af562d9[0m [36mpath[0m=[35m../eval/results/491b5aa/human/human_text_only.json[0m

@@ -1,0 +1,2013 @@
+{
+  "name": "human__oracle_segment",
+  "baseline": "oracle_segment",
+  "config": {
+    "name": "human",
+    "dataset": "scenepeek_human",
+    "split": "test",
+    "subset": {},
+    "scope": "dataset",
+    "limit": 10,
+    "tolerance_s": 3,
+    "search": {},
+    "settings": {},
+    "group_by": "modality",
+    "role": "dev",
+    "baseline": "oracle_segment"
+  },
+  "dataset": "scenepeek_human/test",
+  "scope": "dataset",
+  "role": "dev",
+  "ran_at": "2026-12-08T03:23:59.307866+00:00",
+  "provenance": {
+    "metric_version": 2,
+    "git": {
+      "sha": "491b5aa81bf15c1666bdec400b01aaa92326313c",
+      "short": "491b5aa",
+      "dirty": false,
+      "diff_sha256": null
+    },
+    "runtime": {
+      "python": "3.12.5",
+      "platform": "macOS-14.4-arm64-arm-64bit",
+      "device": "mps",
+      "packages": {
+        "torch": "2.14.0",
+        "transformers": "5.17.0",
+        "sentence-transformers": "6.0.1",
+        "numpy": "2.5.3",
+        "faster-whisper": "1.2.1",
+        "sqlalchemy": "2.0.52"
+      }
+    },
+    "database": {
+      "postgres": "16.12 (Debian 16.12-1.pgdg12+1)",
+      "pgvector": "0.8.1"
+    },
+    "dataset_fingerprint": "505de4fb5721c85e",
+    "index": {
+      "sha256": "f61008e6df83f058",
+      "videos": 9,
+      "segments": 2588,
+      "frames": 7224,
+      "segments_with_ocr": 2241
+    },
+    "effective": {
+      "baseline": "oracle_segment"
+    }
+  },
+  "overall": {
+    "mrr": 1.0,
+    "ndcg@10": 1.0,
+    "recall@1": 1.0,
+    "recall@5": 1.0,
+    "recall@10": 1.0,
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "r1@0.5": 0.1463,
+    "r1@0.7": 0.0244,
+    "r5@0.5": 0.1463,
+    "r5@0.7": 0.0244,
+    "map@0.5": 0.1463,
+    "map@0.75": 0.0244,
+    "map": 0.0439,
+    "latency_p50_ms": 0.0,
+    "latency_p95_ms": 0.0,
+    "lanes_per_query": 0,
+    "n": 41
+  },
+  "by_modality": {
+    "multi": {
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "r1@0.5": 0.1429,
+      "r1@0.7": 0.1429,
+      "r5@0.5": 0.1429,
+      "r5@0.7": 0.1429,
+      "map@0.5": 0.1429,
+      "map@0.75": 0.1429,
+      "map": 0.1143,
+      "latency_p50_ms": 0.0,
+      "latency_p95_ms": 0.0,
+      "lanes_per_query": 0,
+      "n": 7
+    },
+    "ocr": {
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "r1@0.5": 0.1667,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.1667,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.1667,
+      "map@0.75": 0.0,
+      "map": 0.0333,
+      "latency_p50_ms": 0.0,
+      "latency_p95_ms": 0.0,
+      "lanes_per_query": 0,
+      "n": 6
+    },
+    "speech": {
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "latency_p50_ms": 0.0,
+      "latency_p95_ms": 0.0,
+      "lanes_per_query": 0,
+      "n": 10
+    },
+    "visual": {
+      "mrr": 1.0,
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "r1@0.5": 0.2222,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.2222,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.2222,
+      "map@0.75": 0.0,
+      "map": 0.0444,
+      "latency_p50_ms": 0.0,
+      "latency_p95_ms": 0.0,
+      "lanes_per_query": 0,
+      "n": 18
+    }
+  },
+  "queries": [
+    {
+      "id": "human.bigbuckbunny.1",
+      "query_id": "4bc670ff-1a30-42ef-9fcc-aff750c9e81c",
+      "text": "River",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "bigbuckbunny",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.10",
+      "query_id": "6d353825-92ce-4dc8-8ca1-996cd5a6c98f",
+      "text": "Bird gets hit in head by acord",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "bigbuckbunny",
+          "start_s": 380.0,
+          "end_s": 390.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 390.0,
+          "end_s": 400.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.2",
+      "query_id": "d2be1fa4-8ffd-42c9-b912-b7ef81805f72",
+      "text": "Bird Chirping",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "bigbuckbunny",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 20.0,
+          "end_s": 30.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.3",
+      "query_id": "4044a5b2-327d-4bf6-b653-62167ed351fb",
+      "text": "Big Buck Bunny sleeping in home",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 1.0,
+      "map@0.75": 0.0,
+      "map": 0.2,
+      "top": [
+        {
+          "video": "bigbuckbunny",
+          "start_s": 30.0,
+          "end_s": 40.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 40.0,
+          "end_s": 50.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.4",
+      "query_id": "458c4fb4-168c-431f-a717-ca5ee777ac81",
+      "text": "Big Buck Bunny wakes up",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "bigbuckbunny",
+          "start_s": 50.0,
+          "end_s": 60.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 10.0,
+          "end_s": 20.0
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.5",
+      "query_id": "5ff358a5-90d0-4f29-abd9-0a1c641227cf",
+      "text": "Big Buck Bunny smells flowers",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 1.0,
+      "map@0.75": 0.0,
+      "map": 0.2,
+      "top": [
+        {
+          "video": "bigbuckbunny",
+          "start_s": 60.0,
+          "end_s": 70.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 70.0,
+          "end_s": 80.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.6",
+      "query_id": "b802b442-1f12-4f5a-8180-0dceb6f3ee4d",
+      "text": "Big Buck Bunny admires flying Butterfly",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "bigbuckbunny",
+          "start_s": 70.0,
+          "end_s": 80.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 80.0,
+          "end_s": 90.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.7",
+      "query_id": "4257219c-5f6a-4fda-aa1d-3b4723678db6",
+      "text": "Big Buck Bunny chases butterfly",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "bigbuckbunny",
+          "start_s": 110.0,
+          "end_s": 120.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 120.0,
+          "end_s": 130.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.8",
+      "query_id": "157ad6dd-b92c-4b2c-a5f0-45b187b7935f",
+      "text": "Big Bucky Bunny gets hit with acorns",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "bigbuckbunny",
+          "start_s": 160.0,
+          "end_s": 170.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 170.0,
+          "end_s": 180.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 150.0,
+          "end_s": 160.0
+        }
+      ]
+    },
+    {
+      "id": "human.bigbuckbunny.9",
+      "query_id": "00656e57-7cb5-4533-830c-131a2233245e",
+      "text": "Big Buck Bunny shoots bow and arrow",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "bigbuckbunny",
+          "start_s": 310.0,
+          "end_s": 320.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 320.0,
+          "end_s": 330.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.mit_amortized.1",
+      "query_id": "4c24f43d-49fd-459a-b7d8-7c337ee2ed77",
+      "text": "Amortized Analysis Explained",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_amortized",
+          "start_s": 1185.43,
+          "end_s": 1200.0
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 1208.22,
+          "end_s": 1221.37
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 1160.98,
+          "end_s": 1173.47
+        }
+      ]
+    },
+    {
+      "id": "human.mit_amortized.2",
+      "query_id": "588270a2-8eb5-40e8-b18c-40e44f40692a",
+      "text": "3 types of Amortized arguments",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_amortized",
+          "start_s": 1304.14,
+          "end_s": 1320.0
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 1351.54,
+          "end_s": 1361.84
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 1341.54,
+          "end_s": 1351.54
+        }
+      ]
+    },
+    {
+      "id": "human.mit_amortized.3",
+      "query_id": "5c1b2c4f-cd3d-4d8a-9e83-e9849fdfd2cd",
+      "text": "Recap of Amortized Algorithms",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_amortized",
+          "start_s": 4424.92,
+          "end_s": 4440.0
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 4570.0,
+          "end_s": 4584.45
+        },
+        {
+          "video": "mit_amortized",
+          "start_s": 4486.3,
+          "end_s": 4500.0
+        }
+      ]
+    },
+    {
+      "id": "human.mit_asymptotic.1",
+      "query_id": "c7e3aca4-a22d-4260-be33-496e8d3bad9e",
+      "text": "Professor makes joke about his strength",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_asymptotic",
+          "start_s": 1476.1,
+          "end_s": 1485.54
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 1466.3,
+          "end_s": 1476.1
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.mit_asymptotic.2",
+      "query_id": "429982a3-968d-4221-9ec0-27723e05fc42",
+      "text": "Professor answers questions about substitution method",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2232.3,
+          "end_s": 2244.86
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2220.0,
+          "end_s": 2232.3
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2203.74,
+          "end_s": 2212.64
+        }
+      ]
+    },
+    {
+      "id": "human.mit_asymptotic.3",
+      "query_id": "1bc9a0b9-3471-46f9-ae7e-75492c08b32b",
+      "text": "Example of recursion-tree method",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2383.19,
+          "end_s": 2400.0
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2371.88,
+          "end_s": 2383.19
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 2409.64,
+          "end_s": 2420.63
+        }
+      ]
+    },
+    {
+      "id": "human.mit_asymptotic.4",
+      "query_id": "e0137cf3-05c4-4610-9a0a-9efdaf6c5c1b",
+      "text": "Case 3 of recursion tree method",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_asymptotic",
+          "start_s": 3406.6,
+          "end_s": 3420.0
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 3347.04,
+          "end_s": 3360.0
+        },
+        {
+          "video": "mit_asymptotic",
+          "start_s": 3336.9,
+          "end_s": 3347.04
+        }
+      ]
+    },
+    {
+      "id": "human.mit_imagenet_cnn.1",
+      "query_id": "f4cede84-1eb4-4e5d-b93e-1250350c9e0a",
+      "text": "progress of deep learning is based on neural network competitions",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 101.28,
+          "end_s": 112.02
+        },
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 91.84,
+          "end_s": 101.28
+        },
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 112.02,
+          "end_s": 120.0
+        }
+      ]
+    },
+    {
+      "id": "human.mit_imagenet_cnn.2",
+      "query_id": "b70b0e19-b02b-4bdb-99b6-398fa6e9f2b9",
+      "text": "Overfitting reduction",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 279.45,
+          "end_s": 291.41
+        },
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 259.82,
+          "end_s": 270.18
+        },
+        {
+          "video": "mit_imagenet_cnn",
+          "start_s": 270.18,
+          "end_s": 279.45
+        }
+      ]
+    },
+    {
+      "id": "human.mit_redblack.1",
+      "query_id": "0c5ec374-3f2d-4ad4-aa73-fbd2424c56b2",
+      "text": "Rotation example of red black tree",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_redblack",
+          "start_s": 3028.98,
+          "end_s": 3040.68
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 3008.9,
+          "end_s": 3020.42
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 3040.68,
+          "end_s": 3050.94
+        }
+      ]
+    },
+    {
+      "id": "human.mit_redblack.2",
+      "query_id": "f15a6de6-cc90-4858-908a-82621fd08f0e",
+      "text": "RBT Insert algorithm",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_redblack",
+          "start_s": 3307.68,
+          "end_s": 3321.33
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 3289.72,
+          "end_s": 3300.0
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 3321.33,
+          "end_s": 3331.39
+        }
+      ]
+    },
+    {
+      "id": "human.mit_redblack.3",
+      "query_id": "d034a39a-bf3b-4df0-8b49-f03e76140a25",
+      "text": "BST rotation procedure",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_redblack",
+          "start_s": 2147.88,
+          "end_s": 2160.0
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 2179.26,
+          "end_s": 2191.45
+        },
+        {
+          "video": "mit_redblack",
+          "start_s": 2137.85,
+          "end_s": 2147.88
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.1",
+      "query_id": "7f1fb19e-06c6-4107-8d78-0299769286da",
+      "text": "How to find nth element of a stream",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 1.0,
+      "map@0.75": 0.0,
+      "map": 0.2,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 71.14,
+          "end_s": 82.0
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 82.0,
+          "end_s": 92.34
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.2",
+      "query_id": "31d10a77-7169-4dac-9fdd-088ccc72cfda",
+      "text": "procedure to print stream",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 120.0,
+          "end_s": 128.39
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 110.22,
+          "end_s": 120.0
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 128.39,
+          "end_s": 138.69
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.3",
+      "query_id": "e452dd09-a44c-429b-bbe4-74372bf233d5",
+      "text": "Professor explains add streams",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 941.87,
+          "end_s": 952.08
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 931.78,
+          "end_s": 941.87
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 922.65,
+          "end_s": 931.78
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.4",
+      "query_id": "26caacb2-4d0a-486e-87f1-dd427c34008f",
+      "text": "Iterative factorial method",
+      "modality": "ocr",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 2387.81,
+          "end_s": 2400.0
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2400.0,
+          "end_s": 2411.07
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2340.0,
+          "end_s": 2350.8
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.5",
+      "query_id": "dd627545-e387-4653-b130-9a2621e0b3d0",
+      "text": "Professor introduces functional programming",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 2700.0,
+          "end_s": 2711.06
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2691.72,
+          "end_s": 2700.0
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2681.72,
+          "end_s": 2691.72
+        }
+      ]
+    },
+    {
+      "id": "human.mit_streams.6",
+      "query_id": "5def07bb-67b0-425c-941c-735c5144b874",
+      "text": "Professor explains functional programming with example of random streams",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "mit_streams",
+          "start_s": 2834.85,
+          "end_s": 2847.21
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2810.84,
+          "end_s": 2820.0
+        },
+        {
+          "video": "mit_streams",
+          "start_s": 2826.01,
+          "end_s": 2834.85
+        }
+      ]
+    },
+    {
+      "id": "human.spring.1",
+      "query_id": "cb38c240-7487-4d05-a0fc-b2f72bc1f01f",
+      "text": "Beautiful Mountains",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "spring",
+          "start_s": 20.0,
+          "end_s": 30.0
+        },
+        {
+          "video": "spring",
+          "start_s": 30.0,
+          "end_s": 40.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.spring.2",
+      "query_id": "de317709-ba6b-4576-9ab5-669f1790e7a4",
+      "text": "Dog fetches tree branch",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "spring",
+          "start_s": 40.0,
+          "end_s": 50.0
+        },
+        {
+          "video": "spring",
+          "start_s": 50.0,
+          "end_s": 60.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.spring.3",
+      "query_id": "2d9ea3a8-7cbe-433f-87b0-750c81c6e056",
+      "text": "Dog gets rewarded with treat",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "spring",
+          "start_s": 50.0,
+          "end_s": 60.0
+        },
+        {
+          "video": "spring",
+          "start_s": 60.0,
+          "end_s": 70.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.spring.4",
+      "query_id": "e2b81e6e-b4b5-4214-ae8b-fda33c57bf87",
+      "text": "Dog and girl walk down mountain",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "spring",
+          "start_s": 70.0,
+          "end_s": 80.0
+        },
+        {
+          "video": "spring",
+          "start_s": 80.0,
+          "end_s": 90.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.spring.5",
+      "query_id": "7577faff-23f8-4d87-8092-dc46b5995f0b",
+      "text": "Dog and girl walk through spooky forest",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 1.0,
+      "map@0.75": 0.0,
+      "map": 0.3,
+      "top": [
+        {
+          "video": "spring",
+          "start_s": 100.0,
+          "end_s": 110.0
+        },
+        {
+          "video": "spring",
+          "start_s": 90.0,
+          "end_s": 100.0
+        },
+        {
+          "video": "spring",
+          "start_s": 110.0,
+          "end_s": 120.0
+        }
+      ]
+    },
+    {
+      "id": "human.spring.6",
+      "query_id": "29efab68-64ad-43af-be2b-c71a4c50f2b9",
+      "text": "girls hits mysterious magical object",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 1.0,
+      "map@0.75": 0.0,
+      "map": 0.1,
+      "top": [
+        {
+          "video": "spring",
+          "start_s": 140.0,
+          "end_s": 150.0
+        },
+        {
+          "video": "spring",
+          "start_s": 130.0,
+          "end_s": 140.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.tool_grab_only.1",
+      "query_id": "49b16357-8150-431c-8635-e0d31bd539d0",
+      "text": "Robot unscrews",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "tool_grab_only",
+          "start_s": 130.0,
+          "end_s": 140.0
+        },
+        {
+          "video": "tool_grab_only",
+          "start_s": 140.0,
+          "end_s": 150.0
+        },
+        {
+          "video": "tool_grab_only",
+          "start_s": 120.0,
+          "end_s": 130.0
+        }
+      ]
+    },
+    {
+      "id": "human.tool_grab_only.2",
+      "query_id": "52e68ffa-2269-4a53-aede-d7b0b7d6c704",
+      "text": "Robot opens door",
+      "modality": "visual",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "tool_grab_only",
+          "start_s": 160.0,
+          "end_s": 170.0
+        },
+        {
+          "video": "tool_grab_only",
+          "start_s": 170.0,
+          "end_s": 180.0
+        },
+        {
+          "video": "tool_grab_only",
+          "start_s": 180.0,
+          "end_s": 190.0
+        }
+      ]
+    },
+    {
+      "id": "human.tool_grab_only.3",
+      "query_id": "4343be78-4e0e-426a-a0ce-4ba5a92530d8",
+      "text": "robot checks grasp",
+      "modality": "multi",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 1.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 1.0,
+      "map@0.5": 1.0,
+      "map@0.75": 1.0,
+      "map": 0.8,
+      "top": [
+        {
+          "video": "tool_grab_only",
+          "start_s": 60.0,
+          "end_s": 70.0
+        },
+        {
+          "video": "tool_grab_only",
+          "start_s": 70.0,
+          "end_s": 80.0
+        },
+        {
+          "video": "bigbuckbunny",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "human.underactuated_robotics.1",
+      "query_id": "ece2a78e-cf56-4801-86be-faaa389523b1",
+      "text": "Fish swimming upstream example",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1128.6,
+          "end_s": 1140.0
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1029.93,
+          "end_s": 1041.09
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1080.0,
+          "end_s": 1090.88
+        }
+      ]
+    },
+    {
+      "id": "human.underactuated_robotics.2",
+      "query_id": "b27b70ba-19ae-4788-bd19-d0b0278527a6",
+      "text": "Underactuated Explanation",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1300.45,
+          "end_s": 1320.0
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1424.72,
+          "end_s": 1440.0
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 1352.24,
+          "end_s": 1365.31
+        }
+      ]
+    },
+    {
+      "id": "human.underactuated_robotics.3",
+      "query_id": "25cab9c4-085e-4a6e-949c-46563f94ae8d",
+      "text": "unknown model explanation",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 4200.0,
+          "end_s": 4214.4
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 4296.61,
+          "end_s": 4308.97
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 4367.74,
+          "end_s": 4380.0
+        }
+      ]
+    },
+    {
+      "id": "human.underactuated_robotics.4",
+      "query_id": "c2a60f15-2716-4b85-8ef1-be4abe985893",
+      "text": "under actuation is needed for robotics research",
+      "modality": "speech",
+      "author": "human",
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "underactuated_robotics",
+          "start_s": 2268.49,
+          "end_s": 2280.0
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 2257.85,
+          "end_s": 2268.49
+        },
+        {
+          "video": "underactuated_robotics",
+          "start_s": 2280.0,
+          "end_s": 2290.54
+        }
+      ]
+    }
+  ]
+}

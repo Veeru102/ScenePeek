@@ -1,0 +1,6047 @@
+{
+  "name": "qvh_val__bm25",
+  "baseline": "bm25",
+  "config": {
+    "name": "qvh_val",
+    "dataset": "qvhighlights",
+    "split": "val",
+    "subset": {
+      "videos_file": "eval/subsets/qvh_val_150.txt"
+    },
+    "scope": "video",
+    "limit": 10,
+    "tolerance_s": 3.0,
+    "search": {},
+    "settings": {},
+    "group_by": "modality",
+    "role": "dev",
+    "baseline": "bm25"
+  },
+  "dataset": "qvhighlights/val",
+  "scope": "video",
+  "role": "dev",
+  "ran_at": "2026-12-08T03:25:05.035014+00:00",
+  "provenance": {
+    "metric_version": 2,
+    "git": {
+      "sha": "491b5aa81bf15c1666bdec400b01aaa92326313c",
+      "short": "491b5aa",
+      "dirty": false,
+      "diff_sha256": null
+    },
+    "runtime": {
+      "python": "3.12.5",
+      "platform": "macOS-14.4-arm64-arm-64bit",
+      "device": "mps",
+      "packages": {
+        "torch": "2.14.0",
+        "transformers": "5.17.0",
+        "sentence-transformers": "6.0.1",
+        "numpy": "2.5.3",
+        "faster-whisper": "1.2.1",
+        "sqlalchemy": "2.0.52"
+      }
+    },
+    "database": {
+      "postgres": "16.12 (Debian 16.12-1.pgdg12+1)",
+      "pgvector": "0.8.1"
+    },
+    "dataset_fingerprint": "2cdcd2ecc6c0ba76",
+    "index": {
+      "sha256": "844201ddf5e23c88",
+      "videos": 130,
+      "segments": 1900,
+      "frames": 5567,
+      "segments_with_ocr": 992
+    },
+    "effective": {
+      "baseline": "bm25"
+    }
+  },
+  "overall": {
+    "mrr": 0.5513,
+    "ndcg@10": 0.5927,
+    "recall@1": 0.332,
+    "recall@5": 0.5854,
+    "recall@10": 0.8035,
+    "hit@1": 0.447,
+    "hit@5": 0.697,
+    "hit@10": 0.8712,
+    "r1@0.5": 0.053,
+    "r1@0.7": 0.0076,
+    "r5@0.5": 0.1818,
+    "r5@0.7": 0.0455,
+    "map@0.5": 0.0756,
+    "map@0.75": 0.0073,
+    "map": 0.0222,
+    "latency_p50_ms": 0.0,
+    "latency_p95_ms": 0.0,
+    "lanes_per_query": 0,
+    "n": 132
+  },
+  "by_modality": {
+    "all": {
+      "mrr": 0.5513,
+      "ndcg@10": 0.5927,
+      "recall@1": 0.332,
+      "recall@5": 0.5854,
+      "recall@10": 0.8035,
+      "hit@1": 0.447,
+      "hit@5": 0.697,
+      "hit@10": 0.8712,
+      "r1@0.5": 0.053,
+      "r1@0.7": 0.0076,
+      "r5@0.5": 0.1818,
+      "r5@0.7": 0.0455,
+      "map@0.5": 0.0756,
+      "map@0.75": 0.0073,
+      "map": 0.0222,
+      "latency_p50_ms": 0.0,
+      "latency_p95_ms": 0.0,
+      "lanes_per_query": 0,
+      "n": 132
+    }
+  },
+  "queries": [
+    {
+      "id": "8294",
+      "query_id": "095d9b8b-460f-416d-9868-44e83e3d316a",
+      "text": "a woman shows the camera an enamel pin",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.14285714285714285,
+      "map@0.75": 0.14285714285714285,
+      "map": 0.08571428571428572,
+      "top": [
+        {
+          "video": "00DH3yn5C30_510.0_660.0",
+          "start_s": 73.11,
+          "end_s": 81.75
+        },
+        {
+          "video": "00DH3yn5C30_510.0_660.0",
+          "start_s": 0.0,
+          "end_s": 13.72
+        },
+        {
+          "video": "00DH3yn5C30_510.0_660.0",
+          "start_s": 13.72,
+          "end_s": 25.44
+        }
+      ]
+    },
+    {
+      "id": "10022",
+      "query_id": "aa3b9ab6-e6c4-42b1-9101-8372410fee19",
+      "text": "Black people wearing green outfits are speaking at a press conference with a green backdrop.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "0Yf4z13YlrY_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "0Yf4z13YlrY_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 20.75
+        },
+        {
+          "video": "0Yf4z13YlrY_60.0_210.0",
+          "start_s": 20.75,
+          "end_s": 31.99
+        }
+      ]
+    },
+    {
+      "id": "6656",
+      "query_id": "d07cc942-fa52-4218-84a8-e4dc5af12a44",
+      "text": "A young woman  in a green jacket films her outfits on the mirror.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "0zDV_cVzPiI_210.0_360.0",
+          "start_s": 52.53,
+          "end_s": 60.0
+        },
+        {
+          "video": "0zDV_cVzPiI_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.68
+        },
+        {
+          "video": "0zDV_cVzPiI_210.0_360.0",
+          "start_s": 10.68,
+          "end_s": 20.08
+        }
+      ]
+    },
+    {
+      "id": "6288",
+      "query_id": "4cbab2cf-119f-498e-8192-355307866eb9",
+      "text": "A black man in a red sweater is sprawling around in bed.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.14285714285714285,
+      "first_hit_rank": 7,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.3333333333333333,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "109g6BhejP0_360.0_510.0",
+          "start_s": 28.22,
+          "end_s": 38.42
+        },
+        {
+          "video": "109g6BhejP0_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 7.92
+        },
+        {
+          "video": "109g6BhejP0_360.0_510.0",
+          "start_s": 7.92,
+          "end_s": 17.98
+        }
+      ]
+    },
+    {
+      "id": "1970",
+      "query_id": "081099ae-17ba-42e5-a0ff-7efb1c458dcc",
+      "text": "A group of young people check into their AirBnB... and love it",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "13U4xVzZFQ8_360.0_510.0",
+          "start_s": 31.41,
+          "end_s": 43.29
+        },
+        {
+          "video": "13U4xVzZFQ8_360.0_510.0",
+          "start_s": 52.24,
+          "end_s": 60.0
+        },
+        {
+          "video": "13U4xVzZFQ8_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "5238",
+      "query_id": "80ff69be-661a-4c1a-9b82-d1bd9e96c007",
+      "text": "An woman in a black mask is shopping in a department store with help from a retail associate in a blue mask.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6309297535714575,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "2vFzBa_WKNg_360.0_510.0",
+          "start_s": 143.88,
+          "end_s": 150.05
+        },
+        {
+          "video": "2vFzBa_WKNg_360.0_510.0",
+          "start_s": 133.3,
+          "end_s": 143.88
+        },
+        {
+          "video": "2vFzBa_WKNg_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 14.48
+        }
+      ]
+    },
+    {
+      "id": "1586",
+      "query_id": "f7a0ed11-6cf4-43b2-9262-77b2573fdd6d",
+      "text": "A girl doing her face make up",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.3333333333333333,
+      "first_hit_rank": 3,
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.3065735963827292,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "3Bk5MJEo2EA_210.0_360.0",
+          "start_s": 60.0,
+          "end_s": 70.62
+        },
+        {
+          "video": "3Bk5MJEo2EA_210.0_360.0",
+          "start_s": 130.0,
+          "end_s": 140.74
+        },
+        {
+          "video": "3Bk5MJEo2EA_210.0_360.0",
+          "start_s": 98.9,
+          "end_s": 110.88
+        }
+      ]
+    },
+    {
+      "id": "7066",
+      "query_id": "a9042f41-bcaf-4c96-bc13-f7c8f299c819",
+      "text": "Vlogger walks past the desert counter.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.2,
+      "first_hit_rank": 5,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.38685280723454163,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "3Bk5MJEo2EA_510.0_660.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "3Bk5MJEo2EA_510.0_660.0",
+          "start_s": 10.0,
+          "end_s": 18.64
+        },
+        {
+          "video": "3Bk5MJEo2EA_510.0_660.0",
+          "start_s": 18.64,
+          "end_s": 28.64
+        }
+      ]
+    },
+    {
+      "id": "6472",
+      "query_id": "70d6f34d-7deb-43bb-94a6-d88c8890ead8",
+      "text": "Underwater views of whale sharks and people swimming with them.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.3333333333333333,
+      "first_hit_rank": 3,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.5,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "4bCnOd17KNM_60.0_210.0",
+          "start_s": 60.0,
+          "end_s": 71.36
+        },
+        {
+          "video": "4bCnOd17KNM_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "4bCnOd17KNM_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        }
+      ]
+    },
+    {
+      "id": "9545",
+      "query_id": "ecd03305-1430-4f84-bc6e-dfa63873a84d",
+      "text": "A group of men is walking in a deserted path.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.1,
+      "first_hit_rank": 10,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.2890648263178879,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "4G9S-eoLgX4_210.0_360.0",
+          "start_s": 83.37,
+          "end_s": 94.41
+        },
+        {
+          "video": "4G9S-eoLgX4_210.0_360.0",
+          "start_s": 73.37,
+          "end_s": 83.37
+        },
+        {
+          "video": "4G9S-eoLgX4_210.0_360.0",
+          "start_s": 28.94,
+          "end_s": 41.58
+        }
+      ]
+    },
+    {
+      "id": "5775",
+      "query_id": "f610b8c1-6081-43c7-aaca-b1817c988eb8",
+      "text": "Woman in pink sari drinks a cocktail.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.43067655807339306,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.2,
+      "map@0.75": 0.0,
+      "map": 0.06000000000000001,
+      "top": [
+        {
+          "video": "5oucQKLn88A_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 8.53
+        },
+        {
+          "video": "5oucQKLn88A_210.0_360.0",
+          "start_s": 8.53,
+          "end_s": 18.6
+        },
+        {
+          "video": "5oucQKLn88A_210.0_360.0",
+          "start_s": 18.6,
+          "end_s": 30.02
+        }
+      ]
+    },
+    {
+      "id": "9842",
+      "query_id": "3f1d061d-b595-4ae5-b8fb-5621e2d62be4",
+      "text": "Two men are walking next to a river.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6934264036172708,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "63qdAAxHSwU_210.0_360.0",
+          "start_s": 79.3,
+          "end_s": 90.18
+        },
+        {
+          "video": "63qdAAxHSwU_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 11.66
+        },
+        {
+          "video": "63qdAAxHSwU_210.0_360.0",
+          "start_s": 11.66,
+          "end_s": 18.03
+        }
+      ]
+    },
+    {
+      "id": "1271",
+      "query_id": "49b51ef4-095d-44a7-be79-70565c084300",
+      "text": "A boy and girl interact with a clown in a mall.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.125,
+      "first_hit_rank": 8,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.31546487678572877,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "6aFvTqmnrJQ_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "6aFvTqmnrJQ_210.0_360.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "6aFvTqmnrJQ_210.0_360.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "7364",
+      "query_id": "021f70f9-f08c-4b2f-8a9e-d1a98f4f9aa4",
+      "text": "Woman wears a blue tank sitting in a greenhouse.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "6gmGISTKDPw_660.0_810.0",
+          "start_s": 92.12,
+          "end_s": 100.46
+        },
+        {
+          "video": "6gmGISTKDPw_660.0_810.0",
+          "start_s": 0.0,
+          "end_s": 6.06
+        },
+        {
+          "video": "6gmGISTKDPw_660.0_810.0",
+          "start_s": 6.06,
+          "end_s": 16.88
+        }
+      ]
+    },
+    {
+      "id": "5375",
+      "query_id": "d9bcdebb-ffd3-4f3c-be05-13b3c4ea53e8",
+      "text": "Woman monologues leaning against her padded headboard.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 3,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.3333333333333333,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "6IO6lBl332U_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "6IO6lBl332U_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "6IO6lBl332U_60.0_210.0",
+          "start_s": 20.0,
+          "end_s": 34.14
+        }
+      ]
+    },
+    {
+      "id": "3888",
+      "query_id": "eb57e04f-775a-45a1-9513-7e22820ef4ec",
+      "text": "YouTube subscribe button is in the bottom left.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "71Fa81Wr-dE_210.0_360.0",
+          "start_s": 31.6,
+          "end_s": 44.25
+        },
+        {
+          "video": "71Fa81Wr-dE_210.0_360.0",
+          "start_s": 44.25,
+          "end_s": 60.0
+        },
+        {
+          "video": "71Fa81Wr-dE_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.12
+        }
+      ]
+    },
+    {
+      "id": "3370",
+      "query_id": "03f90d03-02ca-429f-b503-c0b9608b6b2e",
+      "text": "Two people check out a bakery and eat some of the treats there.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.1,
+      "first_hit_rank": 10,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.2890648263178879,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "869XmJMiEys_210.0_360.0",
+          "start_s": 13.4,
+          "end_s": 23.75
+        },
+        {
+          "video": "869XmJMiEys_210.0_360.0",
+          "start_s": 32.03,
+          "end_s": 42.03
+        },
+        {
+          "video": "869XmJMiEys_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 13.4
+        }
+      ]
+    },
+    {
+      "id": "10240",
+      "query_id": "a62a95f6-2b4b-4adf-bb7e-ec58079586bc",
+      "text": "Mike Pence speaks in front of a blue background with words on it.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 12,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.08333333333333333,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.6666666666666666,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.8414929602590189,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.020833333333333332,
+      "map@0.75": 0.0,
+      "map": 0.0020833333333333333,
+      "top": [
+        {
+          "video": "8_RYMkPdpE8_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 14.28
+        },
+        {
+          "video": "8_RYMkPdpE8_60.0_210.0",
+          "start_s": 14.28,
+          "end_s": 25.12
+        },
+        {
+          "video": "8_RYMkPdpE8_60.0_210.0",
+          "start_s": 25.12,
+          "end_s": 35.12
+        }
+      ]
+    },
+    {
+      "id": "5468",
+      "query_id": "b64306af-a5be-4c09-967a-94162d254aa9",
+      "text": "Names of countries are displayed on a wall.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6131471927654584,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.25,
+      "map@0.75": 0.0,
+      "map": 0.025,
+      "top": [
+        {
+          "video": "9kF-Rw5PrDY_210.0_360.0",
+          "start_s": 110.22,
+          "end_s": 120.0
+        },
+        {
+          "video": "9kF-Rw5PrDY_210.0_360.0",
+          "start_s": 91.98,
+          "end_s": 102.09
+        },
+        {
+          "video": "9kF-Rw5PrDY_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 12.2
+        }
+      ]
+    },
+    {
+      "id": "5923",
+      "query_id": "03f60838-53aa-499e-b158-19176742f700",
+      "text": "A man is dipping his feet into the water of a river with fish in it.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.14285714285714285,
+      "map@0.75": 0.0,
+      "map": 0.014285714285714285,
+      "top": [
+        {
+          "video": "9kF-Rw5PrDY_360.0_510.0",
+          "start_s": 44.27,
+          "end_s": 52.47
+        },
+        {
+          "video": "9kF-Rw5PrDY_360.0_510.0",
+          "start_s": 24.45,
+          "end_s": 35.33
+        },
+        {
+          "video": "9kF-Rw5PrDY_360.0_510.0",
+          "start_s": 35.33,
+          "end_s": 44.27
+        }
+      ]
+    },
+    {
+      "id": "4041",
+      "query_id": "bbe2a701-02e8-466a-a669-bb68eff21d6d",
+      "text": "A man in a red tank top is smoking from a bong.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.448643819352159,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.05555555555555555,
+      "map@0.75": 0.05555555555555555,
+      "map": 0.05,
+      "top": [
+        {
+          "video": "A0JmK8Dwv3Q_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 10.88
+        },
+        {
+          "video": "A0JmK8Dwv3Q_360.0_510.0",
+          "start_s": 10.88,
+          "end_s": 21.9
+        },
+        {
+          "video": "A0JmK8Dwv3Q_360.0_510.0",
+          "start_s": 21.9,
+          "end_s": 31.42
+        }
+      ]
+    },
+    {
+      "id": "9942",
+      "query_id": "8d8dd915-d2f0-4973-8433-c8c46e5e349d",
+      "text": "The Honorable Jackie Speier is speaking at some sort of conference at a podium.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.8772153153380493,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.25,
+      "map@0.75": 0.0,
+      "map": 0.075,
+      "top": [
+        {
+          "video": "A6U90Hon6bE_60.0_210.0",
+          "start_s": 35.84,
+          "end_s": 47.72
+        },
+        {
+          "video": "A6U90Hon6bE_60.0_210.0",
+          "start_s": 21.24,
+          "end_s": 35.84
+        },
+        {
+          "video": "A6U90Hon6bE_60.0_210.0",
+          "start_s": 10.42,
+          "end_s": 21.24
+        }
+      ]
+    },
+    {
+      "id": "3472",
+      "query_id": "1cec0093-f7ee-422d-a3ff-40c5229db888",
+      "text": "A woman in a stripped top and a cap is talking on different backgrounds.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 9,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 0.4444444444444444,
+      "recall@10": 0.8888888888888888,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.749172937504612,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.027777777777777776,
+      "map@0.75": 0.0,
+      "map": 0.008333333333333333,
+      "top": [
+        {
+          "video": "AWoPkPjhxSo_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "AWoPkPjhxSo_210.0_360.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "AWoPkPjhxSo_210.0_360.0",
+          "start_s": 20.0,
+          "end_s": 27.15
+        }
+      ]
+    },
+    {
+      "id": "4112",
+      "query_id": "96c6262e-4d08-49e7-a85d-653d60ddd6b6",
+      "text": "Vlogger gives a tour of the bathroom.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.14285714285714285,
+      "first_hit_rank": 7,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.3889580943680543,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0625,
+      "map@0.75": 0.0,
+      "map": 0.0125,
+      "top": [
+        {
+          "video": "bTqMo5klaCE_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 13.58
+        },
+        {
+          "video": "bTqMo5klaCE_60.0_210.0",
+          "start_s": 13.58,
+          "end_s": 21.58
+        },
+        {
+          "video": "bTqMo5klaCE_60.0_210.0",
+          "start_s": 21.58,
+          "end_s": 27.79
+        }
+      ]
+    },
+    {
+      "id": "1950",
+      "query_id": "715674a3-cd6a-4f74-aff8-8e96a49e33b5",
+      "text": "A couple amazed by the view of the room they checked in",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "c2iz3qqVRbg_60.0_210.0",
+          "start_s": 101.39,
+          "end_s": 111.39
+        },
+        {
+          "video": "c2iz3qqVRbg_60.0_210.0",
+          "start_s": 60.0,
+          "end_s": 74.51
+        },
+        {
+          "video": "c2iz3qqVRbg_60.0_210.0",
+          "start_s": 19.46,
+          "end_s": 28.86
+        }
+      ]
+    },
+    {
+      "id": "5690",
+      "query_id": "41a5eeec-16a2-4596-84c2-9cf796f38755",
+      "text": "The screen gives their social media handles.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Ci4jrBQXtTI_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.2
+        },
+        {
+          "video": "Ci4jrBQXtTI_360.0_510.0",
+          "start_s": 9.2,
+          "end_s": 19.2
+        },
+        {
+          "video": "Ci4jrBQXtTI_360.0_510.0",
+          "start_s": 19.2,
+          "end_s": 29.2
+        }
+      ]
+    },
+    {
+      "id": "6046",
+      "query_id": "5f8c8a57-8b34-4290-a60c-0dbf01f56936",
+      "text": "Horse's head seen walking down the trail.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 8,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.125,
+      "recall@5": 0.25,
+      "recall@10": 0.625,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6600628612447168,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "CXTWqVz5rhY_360.0_510.0",
+          "start_s": 102.51,
+          "end_s": 108.54
+        },
+        {
+          "video": "CXTWqVz5rhY_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 10.62
+        },
+        {
+          "video": "CXTWqVz5rhY_360.0_510.0",
+          "start_s": 10.62,
+          "end_s": 19.72
+        }
+      ]
+    },
+    {
+      "id": "9056",
+      "query_id": "6283c0ea-9fc4-4558-80bf-6b8db44bfb41",
+      "text": "Woman holds a beer stein and drinks it.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "DTh3uCDtres_510.0_660.0",
+          "start_s": 139.84,
+          "end_s": 150.0
+        },
+        {
+          "video": "DTh3uCDtres_510.0_660.0",
+          "start_s": 0.0,
+          "end_s": 9.76
+        },
+        {
+          "video": "DTh3uCDtres_510.0_660.0",
+          "start_s": 9.76,
+          "end_s": 21.2
+        }
+      ]
+    },
+    {
+      "id": "8987",
+      "query_id": "69196549-1a96-40dc-8c48-08b5a8c29815",
+      "text": "women show the Bollywood walk of fame",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "DTrwYYi25Dc_660.0_810.0",
+          "start_s": 68.88,
+          "end_s": 77.24
+        },
+        {
+          "video": "DTrwYYi25Dc_660.0_810.0",
+          "start_s": 0.0,
+          "end_s": 8.84
+        },
+        {
+          "video": "DTrwYYi25Dc_660.0_810.0",
+          "start_s": 8.84,
+          "end_s": 16.34
+        }
+      ]
+    },
+    {
+      "id": "8173",
+      "query_id": "5f2155b0-3af0-4846-8fee-7df37f61860b",
+      "text": "Friends hug each other on the bed.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "DU3E7tTt0_s_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 8.31
+        },
+        {
+          "video": "DU3E7tTt0_s_60.0_210.0",
+          "start_s": 8.31,
+          "end_s": 16.86
+        },
+        {
+          "video": "DU3E7tTt0_s_60.0_210.0",
+          "start_s": 16.86,
+          "end_s": 29.4
+        }
+      ]
+    },
+    {
+      "id": "7581",
+      "query_id": "dd4a7b0b-5c1c-43c0-81d4-e3b7befa8f34",
+      "text": "People sit behind a desk during a press conference.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.125,
+      "first_hit_rank": 8,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.31546487678572877,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "E6yFTWlChmE_660.0_810.0",
+          "start_s": 0.0,
+          "end_s": 11.8
+        },
+        {
+          "video": "E6yFTWlChmE_660.0_810.0",
+          "start_s": 11.8,
+          "end_s": 22.74
+        },
+        {
+          "video": "E6yFTWlChmE_660.0_810.0",
+          "start_s": 22.74,
+          "end_s": 32.0
+        }
+      ]
+    },
+    {
+      "id": "8420",
+      "query_id": "d5ae4278-d39b-4dfe-9049-32fef07dce62",
+      "text": "Footage of two eggs being fried on a small pan",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "_e8_yuedv6w_660.0_810.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "_e8_yuedv6w_660.0_810.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "_e8_yuedv6w_660.0_810.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "8824",
+      "query_id": "a5ccd63f-58db-4695-b20a-657380ea285e",
+      "text": "A couple are talking and showing the food and drink they had in the restaurant.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 5,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.2,
+      "recall@5": 0.8,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.9374130297304558,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.2,
+      "map@0.75": 0.0,
+      "map": 0.04,
+      "top": [
+        {
+          "video": "eeeYIo6nxcA_510.0_660.0",
+          "start_s": 79.76,
+          "end_s": 87.02
+        },
+        {
+          "video": "eeeYIo6nxcA_510.0_660.0",
+          "start_s": 96.12,
+          "end_s": 104.2
+        },
+        {
+          "video": "eeeYIo6nxcA_510.0_660.0",
+          "start_s": 27.46,
+          "end_s": 35.6
+        }
+      ]
+    },
+    {
+      "id": "8309",
+      "query_id": "ed879f52-1bef-416a-906f-60145ce604e7",
+      "text": "A woman in a black blouse and a man in a pink t-shirt are talking in front of the camera",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 4,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.25,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.75369761125927,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "eeeYIo6nxcA_660.0_810.0",
+          "start_s": 60.0,
+          "end_s": 70.28
+        },
+        {
+          "video": "eeeYIo6nxcA_660.0_810.0",
+          "start_s": 53.1,
+          "end_s": 60.0
+        },
+        {
+          "video": "eeeYIo6nxcA_660.0_810.0",
+          "start_s": 32.74,
+          "end_s": 42.48
+        }
+      ]
+    },
+    {
+      "id": "3696",
+      "query_id": "d44f991a-c8e5-4879-80dd-ccdc43d07882",
+      "text": "A young man standing in front of a whiteboard teaching a class.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "EriqfBlZe5Y_60.0_210.0",
+          "start_s": 32.82,
+          "end_s": 41.96
+        },
+        {
+          "video": "EriqfBlZe5Y_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "EriqfBlZe5Y_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 22.76
+        }
+      ]
+    },
+    {
+      "id": "5450",
+      "query_id": "2bbb6301-b0eb-4dca-8912-2695a2c654f8",
+      "text": "Man is talking on the same spot of a busy sidewalk.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 1.0,
+      "map@0.75": 0.0,
+      "map": 0.2,
+      "top": [
+        {
+          "video": "EriqfBlZe5Y_60.0_210.0",
+          "start_s": 32.82,
+          "end_s": 41.96
+        },
+        {
+          "video": "EriqfBlZe5Y_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "EriqfBlZe5Y_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 22.76
+        }
+      ]
+    },
+    {
+      "id": "8255",
+      "query_id": "e142b6dc-b1a7-456e-a538-8d0fa05bb98d",
+      "text": "A young girl with glasses and a hat is recording herself while walking in the park.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.8503449055347546,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 1.0,
+      "map@0.5": 0.1,
+      "map@0.75": 0.0,
+      "map": 0.05,
+      "top": [
+        {
+          "video": "FYhdTvyavoU_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 11.44
+        },
+        {
+          "video": "FYhdTvyavoU_210.0_360.0",
+          "start_s": 11.44,
+          "end_s": 22.88
+        },
+        {
+          "video": "FYhdTvyavoU_210.0_360.0",
+          "start_s": 22.88,
+          "end_s": 32.72
+        }
+      ]
+    },
+    {
+      "id": "3403",
+      "query_id": "d7eb4496-aed0-4aaf-a8d0-10591b852d93",
+      "text": "Couples having fun and sharing some cool scenes",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 3,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.1111111111111111,
+      "first_hit_rank": 9,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.3333333333333333,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.14126697285982898,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "GAUdBAL0K5A_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 12.76
+        },
+        {
+          "video": "GAUdBAL0K5A_210.0_360.0",
+          "start_s": 12.76,
+          "end_s": 22.44
+        },
+        {
+          "video": "GAUdBAL0K5A_210.0_360.0",
+          "start_s": 22.44,
+          "end_s": 33.57
+        }
+      ]
+    },
+    {
+      "id": "9590",
+      "query_id": "2797a721-5f44-49d9-9c7b-7c7e57106dfe",
+      "text": "A animation is showing sacks of money dropping down alongside everyday objects.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "GizQlpAvD8s_210.0_360.0",
+          "start_s": 81.37,
+          "end_s": 94.11
+        },
+        {
+          "video": "GizQlpAvD8s_210.0_360.0",
+          "start_s": 28.41,
+          "end_s": 38.51
+        },
+        {
+          "video": "GizQlpAvD8s_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 8.72
+        }
+      ]
+    },
+    {
+      "id": "2583",
+      "query_id": "c0900aa0-0547-4c80-9039-5a5964b2fa24",
+      "text": "Mother showing some peaches to her son and having chat",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "h6QKDqomIPk_360.0_510.0",
+          "start_s": 8.42,
+          "end_s": 17.92
+        },
+        {
+          "video": "h6QKDqomIPk_360.0_510.0",
+          "start_s": 26.26,
+          "end_s": 35.9
+        },
+        {
+          "video": "h6QKDqomIPk_360.0_510.0",
+          "start_s": 82.52,
+          "end_s": 92.66
+        }
+      ]
+    },
+    {
+      "id": "4240",
+      "query_id": "50077dbe-a417-4f0c-afb8-222b2b0020f8",
+      "text": "The dashboard of the car when it's driving.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6131471927654584,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "HL60CCu_R44_210.0_360.0",
+          "start_s": 35.81,
+          "end_s": 47.86
+        },
+        {
+          "video": "HL60CCu_R44_210.0_360.0",
+          "start_s": 16.56,
+          "end_s": 25.75
+        },
+        {
+          "video": "HL60CCu_R44_210.0_360.0",
+          "start_s": 25.75,
+          "end_s": 35.81
+        }
+      ]
+    },
+    {
+      "id": "3088",
+      "query_id": "828077e0-d734-4ebd-819c-0dd0358630f8",
+      "text": "Teen girl does skincare routing on the plane.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6309297535714575,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Ho_5YisGHyU_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "Ho_5YisGHyU_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "Ho_5YisGHyU_60.0_210.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "7309",
+      "query_id": "1fd87264-d1fe-4cb8-9abe-600d00136d8f",
+      "text": "A man sets his drone on the ground and prepares to fly it.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "hpcc5pGNKZk_660.0_810.0",
+          "start_s": 66.02,
+          "end_s": 76.13
+        },
+        {
+          "video": "hpcc5pGNKZk_660.0_810.0",
+          "start_s": 9.2,
+          "end_s": 19.42
+        },
+        {
+          "video": "hpcc5pGNKZk_660.0_810.0",
+          "start_s": 29.7,
+          "end_s": 39.76
+        }
+      ]
+    },
+    {
+      "id": "6316",
+      "query_id": "14161d5a-0fd9-407d-986a-a8021a16828a",
+      "text": "A woman holding a camera and then putting it inside a backpack",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6309297535714575,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.14285714285714285,
+      "map@0.75": 0.0,
+      "map": 0.02857142857142857,
+      "top": [
+        {
+          "video": "HpO-sV7TSSk_60.0_210.0",
+          "start_s": 120.0,
+          "end_s": 130.02
+        },
+        {
+          "video": "HpO-sV7TSSk_60.0_210.0",
+          "start_s": 28.97,
+          "end_s": 39.45
+        },
+        {
+          "video": "HpO-sV7TSSk_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 8.5
+        }
+      ]
+    },
+    {
+      "id": "6084",
+      "query_id": "5601fce3-cb95-4394-81d6-2f5cbd82430b",
+      "text": "Vlogger fills their car up with gas.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6934264036172708,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0625,
+      "map@0.75": 0.0625,
+      "map": 0.04375,
+      "top": [
+        {
+          "video": "h_XoA5-_8W0_60.0_210.0",
+          "start_s": 19.05,
+          "end_s": 26.54
+        },
+        {
+          "video": "h_XoA5-_8W0_60.0_210.0",
+          "start_s": 70.0,
+          "end_s": 80.0
+        },
+        {
+          "video": "h_XoA5-_8W0_60.0_210.0",
+          "start_s": 36.54,
+          "end_s": 46.54
+        }
+      ]
+    },
+    {
+      "id": "2374",
+      "query_id": "e34191a1-9a4b-443b-9649-f33c3119282d",
+      "text": "Woman talks to the camera from the tallest floor of a building at night.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 3,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.125,
+      "first_hit_rank": 8,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.3333333333333333,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.1480409554829326,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.037037037037037035,
+      "map@0.75": 0.037037037037037035,
+      "map": 0.02222222222222222,
+      "top": [
+        {
+          "video": "HZBdPoVFViw_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.52
+        },
+        {
+          "video": "HZBdPoVFViw_210.0_360.0",
+          "start_s": 10.52,
+          "end_s": 19.66
+        },
+        {
+          "video": "HZBdPoVFViw_210.0_360.0",
+          "start_s": 19.66,
+          "end_s": 30.18
+        }
+      ]
+    },
+    {
+      "id": "657",
+      "query_id": "e6288c93-da6d-4406-be4b-773b4609005b",
+      "text": "Woman enters a hotel room and shows it off.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "iD6VPW7oJ_I_60.0_210.0",
+          "start_s": 40.83,
+          "end_s": 51.71
+        },
+        {
+          "video": "iD6VPW7oJ_I_60.0_210.0",
+          "start_s": 51.71,
+          "end_s": 60.0
+        },
+        {
+          "video": "iD6VPW7oJ_I_60.0_210.0",
+          "start_s": 69.86,
+          "end_s": 78.76
+        }
+      ]
+    },
+    {
+      "id": "7002",
+      "query_id": "1a17e0ed-7425-4648-8649-09aa1412037b",
+      "text": "Man stands behind the woman at the table.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.1111111111111111,
+      "first_hit_rank": 9,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.5,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.18457569677956817,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "IdpHJK90VDw_510.0_660.0",
+          "start_s": 0.0,
+          "end_s": 9.22
+        },
+        {
+          "video": "IdpHJK90VDw_510.0_660.0",
+          "start_s": 9.22,
+          "end_s": 19.88
+        },
+        {
+          "video": "IdpHJK90VDw_510.0_660.0",
+          "start_s": 19.88,
+          "end_s": 29.98
+        }
+      ]
+    },
+    {
+      "id": "2647",
+      "query_id": "3df49ff8-6192-4e0b-94c8-ceeb10bcd654",
+      "text": "Blonde woman holds a makeup brush and palette and applies it to her face.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 3,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.3333333333333333,
+      "recall@5": 0.6666666666666666,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.8385465274895063,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.05555555555555555,
+      "map@0.75": 0.0,
+      "map": 0.005555555555555555,
+      "top": [
+        {
+          "video": "iH1-Z6eB2cY_360.0_510.0",
+          "start_s": 81.19,
+          "end_s": 93.64
+        },
+        {
+          "video": "iH1-Z6eB2cY_360.0_510.0",
+          "start_s": 93.64,
+          "end_s": 105.57
+        },
+        {
+          "video": "iH1-Z6eB2cY_360.0_510.0",
+          "start_s": 105.57,
+          "end_s": 120.0
+        }
+      ]
+    },
+    {
+      "id": "3898",
+      "query_id": "321402f1-7829-4fdd-a1a6-8e98a59b1556",
+      "text": "A lady cuddling her dogs at outdoors",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 4,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.25,
+      "recall@5": 0.75,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.9349366583346496,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "iH1-Z6eB2cY_60.0_210.0",
+          "start_s": 60.0,
+          "end_s": 69.7
+        },
+        {
+          "video": "iH1-Z6eB2cY_60.0_210.0",
+          "start_s": 80.1,
+          "end_s": 88.3
+        },
+        {
+          "video": "iH1-Z6eB2cY_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 9.53
+        }
+      ]
+    },
+    {
+      "id": "6992",
+      "query_id": "a2ecfc6e-641a-4997-a352-d4945d05bf79",
+      "text": "Woman uses hair spray in her hair then brushes it.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.2,
+      "first_hit_rank": 5,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.38685280723454163,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "iH1-Z6eB2cY_660.0_810.0",
+          "start_s": 131.86,
+          "end_s": 138.36
+        },
+        {
+          "video": "iH1-Z6eB2cY_660.0_810.0",
+          "start_s": 88.37,
+          "end_s": 99.75
+        },
+        {
+          "video": "iH1-Z6eB2cY_660.0_810.0",
+          "start_s": 138.36,
+          "end_s": 150.0
+        }
+      ]
+    },
+    {
+      "id": "5209",
+      "query_id": "39ff022c-e374-4493-9799-4b071df8012e",
+      "text": "Teams play in ping pong tournament.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 6,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.6666666666666666,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.5112330469308766,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 1.0,
+      "map@0.5": 0.25,
+      "map@0.75": 0.1111111111111111,
+      "map": 0.09777777777777777,
+      "top": [
+        {
+          "video": "iQ0io56PejM_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.68
+        },
+        {
+          "video": "iQ0io56PejM_360.0_510.0",
+          "start_s": 9.68,
+          "end_s": 18.55
+        },
+        {
+          "video": "iQ0io56PejM_360.0_510.0",
+          "start_s": 18.55,
+          "end_s": 28.2
+        }
+      ]
+    },
+    {
+      "id": "8327",
+      "query_id": "bf324d31-f8bd-4e7c-a2ce-894fa46cbfc9",
+      "text": "Two table tennis players are playing an intense game with each other",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "iQ0io56PejM_660.0_810.0",
+          "start_s": 33.42,
+          "end_s": 43.42
+        },
+        {
+          "video": "iQ0io56PejM_660.0_810.0",
+          "start_s": 79.55,
+          "end_s": 92.28
+        },
+        {
+          "video": "iQ0io56PejM_660.0_810.0",
+          "start_s": 92.28,
+          "end_s": 102.28
+        }
+      ]
+    },
+    {
+      "id": "4370",
+      "query_id": "0ab858e7-482c-4cd0-aa62-d127dac7c03e",
+      "text": "Girls sharing some beautiful scenes during the drive",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Iu7nF2VLF3c_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "Iu7nF2VLF3c_360.0_510.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "Iu7nF2VLF3c_360.0_510.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "536",
+      "query_id": "3d5eb062-b1ba-4b42-ad7d-99c5180d8dfe",
+      "text": "A couple of shirtless rappers are performing on a red stage.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.1,
+      "first_hit_rank": 10,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.2890648263178879,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "jdQ_zQJD0I4_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "jdQ_zQJD0I4_210.0_360.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "jdQ_zQJD0I4_210.0_360.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "1755",
+      "query_id": "d43b4ca3-7355-4047-8b55-f8a53532c322",
+      "text": "Two men cut up and spray paint a gym floor.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.5012658353418871,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "JHiLEkV8l_8_210.0_360.0",
+          "start_s": 9.75,
+          "end_s": 20.45
+        },
+        {
+          "video": "JHiLEkV8l_8_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 9.75
+        },
+        {
+          "video": "JHiLEkV8l_8_210.0_360.0",
+          "start_s": 20.45,
+          "end_s": 30.68
+        }
+      ]
+    },
+    {
+      "id": "5299",
+      "query_id": "96a8d35b-5dc7-4a70-b263-30275fcdb58f",
+      "text": "Vlogger sprinkles chocolate on rice cakes.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 1.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 1.0,
+      "map@0.5": 0.5,
+      "map@0.75": 0.5,
+      "map": 0.3,
+      "top": [
+        {
+          "video": "JlWjckrziyw_210.0_360.0",
+          "start_s": 29.26,
+          "end_s": 42.02
+        },
+        {
+          "video": "JlWjckrziyw_210.0_360.0",
+          "start_s": 42.02,
+          "end_s": 49.92
+        },
+        {
+          "video": "JlWjckrziyw_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.9
+        }
+      ]
+    },
+    {
+      "id": "4982",
+      "query_id": "6430e133-a1c7-4729-9fce-427ae2c6a7af",
+      "text": "Woman is reading a book.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.43067655807339306,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 1.0,
+      "map@0.5": 0.25,
+      "map@0.75": 0.0,
+      "map": 0.125,
+      "top": [
+        {
+          "video": "JlWjckrziyw_360.0_510.0",
+          "start_s": 120.0,
+          "end_s": 130.58
+        },
+        {
+          "video": "JlWjckrziyw_360.0_510.0",
+          "start_s": 60.0,
+          "end_s": 73.79
+        },
+        {
+          "video": "JlWjckrziyw_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        }
+      ]
+    },
+    {
+      "id": "582",
+      "query_id": "1c35fa10-e7b2-4343-9a0c-68e93f63e4fc",
+      "text": "vlogger is pointing to tea mugs.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 1.0,
+      "map@0.5": 0.25,
+      "map@0.75": 0.0,
+      "map": 0.125,
+      "top": [
+        {
+          "video": "jYAfivk0mKI_360.0_510.0",
+          "start_s": 40.62,
+          "end_s": 60.0
+        },
+        {
+          "video": "jYAfivk0mKI_360.0_510.0",
+          "start_s": 60.0,
+          "end_s": 70.37
+        },
+        {
+          "video": "jYAfivk0mKI_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.98
+        }
+      ]
+    },
+    {
+      "id": "3739",
+      "query_id": "96781ca8-f49e-4c18-8885-90ff1cad6aec",
+      "text": "Man with curly hair speaks directly to camera.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6131471927654584,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.5,
+      "map@0.75": 0.0,
+      "map": 0.05,
+      "top": [
+        {
+          "video": "Jz1Cszaqck0_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.02
+        },
+        {
+          "video": "Jz1Cszaqck0_60.0_210.0",
+          "start_s": 10.02,
+          "end_s": 19.38
+        },
+        {
+          "video": "Jz1Cszaqck0_60.0_210.0",
+          "start_s": 19.38,
+          "end_s": 29.58
+        }
+      ]
+    },
+    {
+      "id": "7724",
+      "query_id": "7b94a743-3215-46d5-b1ec-4722aeddc34c",
+      "text": "A woman in long brown hair is trying on a black hat in a shop.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "K5PTawokTA4_360.0_510.0",
+          "start_s": 43.0,
+          "end_s": 52.17
+        },
+        {
+          "video": "K5PTawokTA4_360.0_510.0",
+          "start_s": 67.3,
+          "end_s": 76.14
+        },
+        {
+          "video": "K5PTawokTA4_360.0_510.0",
+          "start_s": 52.17,
+          "end_s": 60.0
+        }
+      ]
+    },
+    {
+      "id": "9554",
+      "query_id": "7740a1f4-8209-4083-bf91-051a2d0c4cf7",
+      "text": "Rapist being sentenced in court",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.48247555939075504,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.125,
+      "map@0.75": 0.0,
+      "map": 0.0125,
+      "top": [
+        {
+          "video": "kE-LxJdtTT0_60.0_210.0",
+          "start_s": 131.08,
+          "end_s": 137.88
+        },
+        {
+          "video": "kE-LxJdtTT0_60.0_210.0",
+          "start_s": 110.15,
+          "end_s": 120.0
+        },
+        {
+          "video": "kE-LxJdtTT0_60.0_210.0",
+          "start_s": 70.86,
+          "end_s": 82.34
+        }
+      ]
+    },
+    {
+      "id": "4237",
+      "query_id": "eca9a9a4-4d7b-4814-bb5c-59ec5aa582fb",
+      "text": "Display of different foods in Dubai",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 7,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 0.42857142857142855,
+      "recall@10": 0.7142857142857143,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6138753702448353,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "KJ2il8oTpKY_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.46
+        },
+        {
+          "video": "KJ2il8oTpKY_360.0_510.0",
+          "start_s": 29.5,
+          "end_s": 37.9
+        },
+        {
+          "video": "KJ2il8oTpKY_360.0_510.0",
+          "start_s": 95.4,
+          "end_s": 106.6
+        }
+      ]
+    },
+    {
+      "id": "8671",
+      "query_id": "ec2464ff-8f95-45c0-a568-928952ad23d6",
+      "text": "Multiple kids with white tops are playing in back garden.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.2,
+      "first_hit_rank": 5,
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.430624116386567,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "KQyJtq52Jcw_510.0_660.0",
+          "start_s": 17.23,
+          "end_s": 30.27
+        },
+        {
+          "video": "KQyJtq52Jcw_510.0_660.0",
+          "start_s": 0.0,
+          "end_s": 7.23
+        },
+        {
+          "video": "KQyJtq52Jcw_510.0_660.0",
+          "start_s": 7.23,
+          "end_s": 17.23
+        }
+      ]
+    },
+    {
+      "id": "4973",
+      "query_id": "20a4c440-95cb-4c34-833b-97320d9a78e8",
+      "text": "A woman in white is holding up a black swewater with white stars on it.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 1.0,
+      "map@0.75": 0.0,
+      "map": 0.2,
+      "top": [
+        {
+          "video": "KRHEqswrh9I_360.0_510.0",
+          "start_s": 7.94,
+          "end_s": 18.48
+        },
+        {
+          "video": "KRHEqswrh9I_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 7.94
+        },
+        {
+          "video": "KRHEqswrh9I_360.0_510.0",
+          "start_s": 18.48,
+          "end_s": 30.9
+        }
+      ]
+    },
+    {
+      "id": "2469",
+      "query_id": "7e1defe8-7e09-487f-bd92-2d2e0e372e23",
+      "text": "Girl having some healthy breakfast",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 3,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.3333333333333333,
+      "recall@5": 0.6666666666666666,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.86034433104172,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.041666666666666664,
+      "map@0.75": 0.0,
+      "map": 0.016666666666666666,
+      "top": [
+        {
+          "video": "KRHEqswrh9I_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 14.96
+        },
+        {
+          "video": "KRHEqswrh9I_60.0_210.0",
+          "start_s": 23.66,
+          "end_s": 33.04
+        },
+        {
+          "video": "KRHEqswrh9I_60.0_210.0",
+          "start_s": 68.86,
+          "end_s": 78.4
+        }
+      ]
+    },
+    {
+      "id": "5708",
+      "query_id": "1cf4b743-09b7-4d9b-8eac-e59960dbb3b0",
+      "text": "A man in a white shirt is holding up a silver laptop and reviwing it.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Kuq50cVSFbw_360.0_510.0",
+          "start_s": 51.48,
+          "end_s": 60.0
+        },
+        {
+          "video": "Kuq50cVSFbw_360.0_510.0",
+          "start_s": 32.12,
+          "end_s": 40.5
+        },
+        {
+          "video": "Kuq50cVSFbw_360.0_510.0",
+          "start_s": 60.0,
+          "end_s": 70.22
+        }
+      ]
+    },
+    {
+      "id": "1505",
+      "query_id": "4a3680cd-6fc7-4712-8fb0-6812444017b5",
+      "text": "A woman talks about yoga and leads people through breathing exercise.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "KWBfQjuwp4E_210.0_360.0",
+          "start_s": 19.76,
+          "end_s": 29.18
+        },
+        {
+          "video": "KWBfQjuwp4E_210.0_360.0",
+          "start_s": 88.19,
+          "end_s": 99.61
+        },
+        {
+          "video": "KWBfQjuwp4E_210.0_360.0",
+          "start_s": 60.0,
+          "end_s": 68.66
+        }
+      ]
+    },
+    {
+      "id": "683",
+      "query_id": "50981973-763c-4a4c-bcb5-d6b36dedfdaf",
+      "text": "Woman picks up makeup from the floor.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.3333333333333333,
+      "first_hit_rank": 3,
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.3065735963827292,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "_KxhUp5EzZ8_210.0_360.0",
+          "start_s": 90.06,
+          "end_s": 100.26
+        },
+        {
+          "video": "_KxhUp5EzZ8_210.0_360.0",
+          "start_s": 108.78,
+          "end_s": 120.0
+        },
+        {
+          "video": "_KxhUp5EzZ8_210.0_360.0",
+          "start_s": 137.32,
+          "end_s": 150.017
+        }
+      ]
+    },
+    {
+      "id": "344",
+      "query_id": "ee394d5c-30ca-44f9-9664-2c076326257a",
+      "text": "People are doing tricks on surfboards.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 4,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "lEmQV__Hauc_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.4
+        },
+        {
+          "video": "lEmQV__Hauc_360.0_510.0",
+          "start_s": 9.4,
+          "end_s": 16.84
+        },
+        {
+          "video": "lEmQV__Hauc_360.0_510.0",
+          "start_s": 16.84,
+          "end_s": 28.3
+        }
+      ]
+    },
+    {
+      "id": "3498",
+      "query_id": "d25f31ed-8b29-4432-8a14-33f51d911b9e",
+      "text": "A lady checking out a pamphlet of a visitor attraction",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.16666666666666666,
+      "first_hit_rank": 6,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.3562071871080222,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "M0aeShHuNvg_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.42
+        },
+        {
+          "video": "M0aeShHuNvg_60.0_210.0",
+          "start_s": 10.42,
+          "end_s": 19.91
+        },
+        {
+          "video": "M0aeShHuNvg_60.0_210.0",
+          "start_s": 19.91,
+          "end_s": 31.03
+        }
+      ]
+    },
+    {
+      "id": "10050",
+      "query_id": "afa9fa25-9589-44d4-9e3f-fc0942e3d894",
+      "text": "A cricket team with a red uniform is celebrating a win on the field.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.43067655807339306,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 1.0,
+      "map@0.5": 0.2,
+      "map@0.75": 0.0,
+      "map": 0.1,
+      "top": [
+        {
+          "video": "mEqAtcljxHc_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "mEqAtcljxHc_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "mEqAtcljxHc_60.0_210.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "9988",
+      "query_id": "fd885776-bdfc-4cd0-b254-a1855784a8cb",
+      "text": "Man in pink top navigates a building in rubble.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 4,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Mi7P9r1R6RA_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 11.26
+        },
+        {
+          "video": "Mi7P9r1R6RA_360.0_510.0",
+          "start_s": 11.26,
+          "end_s": 21.57
+        },
+        {
+          "video": "Mi7P9r1R6RA_360.0_510.0",
+          "start_s": 21.57,
+          "end_s": 31.57
+        }
+      ]
+    },
+    {
+      "id": "7338",
+      "query_id": "daad81bf-6dcb-432f-8ade-d08d0f62a347",
+      "text": "Security members wearing red vest stand in a row beside fans at a stadium.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "N5g7D9Qk7WI_660.0_810.0",
+          "start_s": 0.0,
+          "end_s": 9.48
+        },
+        {
+          "video": "N5g7D9Qk7WI_660.0_810.0",
+          "start_s": 9.48,
+          "end_s": 19.26
+        },
+        {
+          "video": "N5g7D9Qk7WI_660.0_810.0",
+          "start_s": 19.26,
+          "end_s": 29.04
+        }
+      ]
+    },
+    {
+      "id": "9690",
+      "query_id": "106e9438-2f42-4410-bb14-1d4a752ab259",
+      "text": "Man in blue suit talks in front of a castle.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 3,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.3333333333333333,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.9060254355346823,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.1111111111111111,
+      "map@0.75": 0.0,
+      "map": 0.04444444444444444,
+      "top": [
+        {
+          "video": "N8dPpthy7z4_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.56
+        },
+        {
+          "video": "N8dPpthy7z4_210.0_360.0",
+          "start_s": 10.56,
+          "end_s": 21.46
+        },
+        {
+          "video": "N8dPpthy7z4_210.0_360.0",
+          "start_s": 21.46,
+          "end_s": 32.44
+        }
+      ]
+    },
+    {
+      "id": "5469",
+      "query_id": "b63046fc-c946-4d9d-bd41-52dfd8cd1294",
+      "text": "Man in white top sits on a park bench.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 4,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.25,
+      "recall@5": 0.75,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.9493885684853096,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "ngen9r1T-5w_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 12.1
+        },
+        {
+          "video": "ngen9r1T-5w_360.0_510.0",
+          "start_s": 12.1,
+          "end_s": 21.96
+        },
+        {
+          "video": "ngen9r1T-5w_360.0_510.0",
+          "start_s": 21.96,
+          "end_s": 32.74
+        }
+      ]
+    },
+    {
+      "id": "3793",
+      "query_id": "186cc1f1-de7f-4b13-8a6b-f149334810ab",
+      "text": "People many kids of foods in a airport.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 4,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.1111111111111111,
+      "first_hit_rank": 9,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.5,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.2303612461053624,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Nhelnhenn1w_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "Nhelnhenn1w_210.0_360.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "Nhelnhenn1w_210.0_360.0",
+          "start_s": 20.0,
+          "end_s": 30.07
+        }
+      ]
+    },
+    {
+      "id": "1303",
+      "query_id": "5dafd1a4-4595-4e67-a690-70f02fdbe5fd",
+      "text": "An Asian woman eating french fries and talking at the same time",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 4,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.3333333333333333,
+      "first_hit_rank": 3,
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6153925060653322,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.16666666666666666,
+      "map@0.75": 0.0,
+      "map": 0.03333333333333333,
+      "top": [
+        {
+          "video": "Nhelnhenn1w_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.84
+        },
+        {
+          "video": "Nhelnhenn1w_360.0_510.0",
+          "start_s": 9.84,
+          "end_s": 20.88
+        },
+        {
+          "video": "Nhelnhenn1w_360.0_510.0",
+          "start_s": 20.88,
+          "end_s": 34.68
+        }
+      ]
+    },
+    {
+      "id": "7285",
+      "query_id": "0ca0ce10-577d-4ca4-80b3-9727cc95ed8c",
+      "text": "A man in white is browsing through clothes at a department store.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.43067655807339306,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Nhelnhenn1w_660.0_810.0",
+          "start_s": 106.72,
+          "end_s": 120.0
+        },
+        {
+          "video": "Nhelnhenn1w_660.0_810.0",
+          "start_s": 72.09,
+          "end_s": 82.09
+        },
+        {
+          "video": "Nhelnhenn1w_660.0_810.0",
+          "start_s": 82.09,
+          "end_s": 92.09
+        }
+      ]
+    },
+    {
+      "id": "4648",
+      "query_id": "37edbbf0-22f5-4dd7-9967-3951864665d7",
+      "text": "Large group of people sit in fields.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 5,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.2,
+      "recall@5": 0.8,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.9818483242455301,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.15714285714285714,
+      "map@0.75": 0.0,
+      "map": 0.041428571428571426,
+      "top": [
+        {
+          "video": "nkmFFjRrqHM_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "nkmFFjRrqHM_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "nkmFFjRrqHM_60.0_210.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "8188",
+      "query_id": "614af5c4-d4d4-45e6-93f1-bed4fc44aa3b",
+      "text": "Kid walks around a backyard.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.1111111111111111,
+      "first_hit_rank": 9,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.36181498356361597,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "NM0rYteX0DU_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 8.22
+        },
+        {
+          "video": "NM0rYteX0DU_210.0_360.0",
+          "start_s": 8.22,
+          "end_s": 19.34
+        },
+        {
+          "video": "NM0rYteX0DU_210.0_360.0",
+          "start_s": 19.34,
+          "end_s": 31.6
+        }
+      ]
+    },
+    {
+      "id": "919",
+      "query_id": "66619e27-4e10-4fdf-9a33-c7da8153e31f",
+      "text": "Baby is wrapped in the stroller inside.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.14285714285714285,
+      "first_hit_rank": 7,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.3333333333333333,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.125,
+      "map@0.75": 0.0,
+      "map": 0.0625,
+      "top": [
+        {
+          "video": "NM0rYteX0DU_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "NM0rYteX0DU_360.0_510.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "NM0rYteX0DU_360.0_510.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "1136",
+      "query_id": "6920ac96-0551-41dd-8962-5dba5e55fe59",
+      "text": "Two kids and a man walking and carrying suitcases through a tunnel.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.2,
+      "first_hit_rank": 5,
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.430624116386567,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "n_NdBRz6Z1E_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 9.28
+        },
+        {
+          "video": "n_NdBRz6Z1E_210.0_360.0",
+          "start_s": 9.28,
+          "end_s": 19.66
+        },
+        {
+          "video": "n_NdBRz6Z1E_210.0_360.0",
+          "start_s": 19.66,
+          "end_s": 29.08
+        }
+      ]
+    },
+    {
+      "id": "9816",
+      "query_id": "a0d36dd7-b775-4ef0-8292-9100664a58cd",
+      "text": "Man sits on a desk with a binder in front of time.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.14285714285714285,
+      "map@0.75": 0.0,
+      "map": 0.02857142857142857,
+      "top": [
+        {
+          "video": "ny_1mBy6anU_210.0_360.0",
+          "start_s": 60.0,
+          "end_s": 72.43
+        },
+        {
+          "video": "ny_1mBy6anU_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "ny_1mBy6anU_210.0_360.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        }
+      ]
+    },
+    {
+      "id": "6480",
+      "query_id": "fb5e512e-5bc5-4d3e-aa50-6318e73ad320",
+      "text": "Two sisters fly to Fiji.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "O3C0weLq0Tg_60.0_210.0",
+          "start_s": 17.1,
+          "end_s": 27.1
+        },
+        {
+          "video": "O3C0weLq0Tg_60.0_210.0",
+          "start_s": 37.1,
+          "end_s": 45.46
+        },
+        {
+          "video": "O3C0weLq0Tg_60.0_210.0",
+          "start_s": 113.58,
+          "end_s": 120.0
+        }
+      ]
+    },
+    {
+      "id": "4672",
+      "query_id": "cf6cf40b-3dfb-4f50-a059-a19369195875",
+      "text": "Tourist girl having fun and sharing amazing scenes from Indonesia",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "OiueSrtEfvs_210.0_360.0",
+          "start_s": 80.24,
+          "end_s": 86.58
+        },
+        {
+          "video": "OiueSrtEfvs_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.27
+        },
+        {
+          "video": "OiueSrtEfvs_210.0_360.0",
+          "start_s": 10.27,
+          "end_s": 21.81
+        }
+      ]
+    },
+    {
+      "id": "4540",
+      "query_id": "07f12543-a73d-408f-b74a-58cf307f95f8",
+      "text": "A group of people are sailing on a boat.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.5640920940185894,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.05,
+      "map@0.75": 0.05,
+      "map": 0.05,
+      "top": [
+        {
+          "video": "OtMUZzca89Q_360.0_510.0",
+          "start_s": 142.03,
+          "end_s": 150.066
+        },
+        {
+          "video": "OtMUZzca89Q_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "OtMUZzca89Q_360.0_510.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        }
+      ]
+    },
+    {
+      "id": "2302",
+      "query_id": "b1fa5c6f-6a15-4585-89d8-50614a67a245",
+      "text": "A view of beach surrounded by mountains in Cape Town",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.3333333333333333,
+      "first_hit_rank": 3,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.5,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "OvxqaVabXiE_360.0_510.0",
+          "start_s": 36.95,
+          "end_s": 44.24
+        },
+        {
+          "video": "OvxqaVabXiE_360.0_510.0",
+          "start_s": 134.12,
+          "end_s": 142.43
+        },
+        {
+          "video": "OvxqaVabXiE_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 11.61
+        }
+      ]
+    },
+    {
+      "id": "4157",
+      "query_id": "20cf64e7-d96c-412b-a079-ab8147bef58b",
+      "text": "Teacher and student writing on a electronic whiteboard",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 4,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.25,
+      "recall@5": 0.75,
+      "recall@10": 0.75,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.75369761125927,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Piw-9dOC8YQ_360.0_510.0",
+          "start_s": 83.39,
+          "end_s": 95.28
+        },
+        {
+          "video": "Piw-9dOC8YQ_360.0_510.0",
+          "start_s": 126.66,
+          "end_s": 138.56
+        },
+        {
+          "video": "Piw-9dOC8YQ_360.0_510.0",
+          "start_s": 95.28,
+          "end_s": 105.66
+        }
+      ]
+    },
+    {
+      "id": "1365",
+      "query_id": "e9edce91-a742-48f0-b89e-af38b5f3e48b",
+      "text": "Indian Girl sharing some beautiful flowers and plants clips",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "pmGyw055pQg_210.0_360.0",
+          "start_s": 60.0,
+          "end_s": 68.7
+        },
+        {
+          "video": "pmGyw055pQg_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "pmGyw055pQg_210.0_360.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        }
+      ]
+    },
+    {
+      "id": "401",
+      "query_id": "a630d539-9efe-4eb9-87f1-d2d27ad9635c",
+      "text": "A man in a blue baseball cap is sitting while his son hangs on his back.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.14285714285714285,
+      "first_hit_rank": 7,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.39780880120575696,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.05555555555555555,
+      "map@0.75": 0.0,
+      "map": 0.016666666666666666,
+      "top": [
+        {
+          "video": "PMm8xTk8ofI_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "PMm8xTk8ofI_210.0_360.0",
+          "start_s": 10.0,
+          "end_s": 21.55
+        },
+        {
+          "video": "PMm8xTk8ofI_210.0_360.0",
+          "start_s": 21.55,
+          "end_s": 31.07
+        }
+      ]
+    },
+    {
+      "id": "2355",
+      "query_id": "9ed347ef-423c-4569-afc1-3f4b24c324b5",
+      "text": "A panel is talking in a auditorium.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 1.0,
+      "map@0.75": 0.0,
+      "map": 0.3,
+      "top": [
+        {
+          "video": "q4WEUoz2wHc_210.0_360.0",
+          "start_s": 46.29,
+          "end_s": 60.0
+        },
+        {
+          "video": "q4WEUoz2wHc_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 13.52
+        },
+        {
+          "video": "q4WEUoz2wHc_210.0_360.0",
+          "start_s": 13.52,
+          "end_s": 24.6
+        }
+      ]
+    },
+    {
+      "id": "6950",
+      "query_id": "8941d463-a12e-4f16-9e83-b3300a74d66f",
+      "text": "A young woman reading in bed finally finishes the book \"Atomic Habits\" after many months and really liked it",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "qBe1PUrRHUo_510.0_660.0",
+          "start_s": 60.0,
+          "end_s": 72.54
+        },
+        {
+          "video": "qBe1PUrRHUo_510.0_660.0",
+          "start_s": 51.44,
+          "end_s": 60.0
+        },
+        {
+          "video": "qBe1PUrRHUo_510.0_660.0",
+          "start_s": 22.74,
+          "end_s": 31.44
+        }
+      ]
+    },
+    {
+      "id": "9073",
+      "query_id": "b6f550e0-9d6b-4781-97ec-6ff9b6ed42b5",
+      "text": "Woman holds up a book lying in bed.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "qBe1PUrRHUo_510.0_660.0",
+          "start_s": 51.44,
+          "end_s": 60.0
+        },
+        {
+          "video": "qBe1PUrRHUo_510.0_660.0",
+          "start_s": 60.0,
+          "end_s": 72.54
+        },
+        {
+          "video": "qBe1PUrRHUo_510.0_660.0",
+          "start_s": 132.18,
+          "end_s": 150.025
+        }
+      ]
+    },
+    {
+      "id": "967",
+      "query_id": "57db144f-c78b-40a5-9de4-df1dd3052738",
+      "text": "People walk through beautiful man made enviroments.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "_RiI6qVZ1Hk_60.0_210.0",
+          "start_s": 78.08,
+          "end_s": 87.56
+        },
+        {
+          "video": "_RiI6qVZ1Hk_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.38
+        },
+        {
+          "video": "_RiI6qVZ1Hk_60.0_210.0",
+          "start_s": 10.38,
+          "end_s": 20.72
+        }
+      ]
+    },
+    {
+      "id": "4509",
+      "query_id": "0a189639-1e09-4bbd-9ae6-38e1f890c373",
+      "text": "A woman is petting her very fluffy cat who looks to be sleepy.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "RWvWkkCtjfY_210.0_360.0",
+          "start_s": 120.0,
+          "end_s": 130.0
+        },
+        {
+          "video": "RWvWkkCtjfY_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.08
+        },
+        {
+          "video": "RWvWkkCtjfY_210.0_360.0",
+          "start_s": 10.08,
+          "end_s": 20.08
+        }
+      ]
+    },
+    {
+      "id": "1070",
+      "query_id": "1b97735c-78b1-4815-8fa3-6a10f4b5fbc1",
+      "text": "People are riding on motorcycles.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "R_ZGwbK0aXE_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 7.54
+        },
+        {
+          "video": "R_ZGwbK0aXE_210.0_360.0",
+          "start_s": 7.54,
+          "end_s": 18.84
+        },
+        {
+          "video": "R_ZGwbK0aXE_210.0_360.0",
+          "start_s": 18.84,
+          "end_s": 30.8
+        }
+      ]
+    },
+    {
+      "id": "5826",
+      "query_id": "32381329-e71f-4786-a65b-6c487ff09e0d",
+      "text": "Man goes shopping for cigars.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.2,
+      "first_hit_rank": 5,
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.4415801103577823,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "R_ZGwbK0aXE_360.0_510.0",
+          "start_s": 113.2,
+          "end_s": 120.0
+        },
+        {
+          "video": "R_ZGwbK0aXE_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 8.8
+        },
+        {
+          "video": "R_ZGwbK0aXE_360.0_510.0",
+          "start_s": 8.8,
+          "end_s": 17.8
+        }
+      ]
+    },
+    {
+      "id": "2435",
+      "query_id": "d6086a78-c413-4c07-baab-4a1621fe15cd",
+      "text": "Man is wearing a yellow blanket around himself.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "-_s0sXOfS3w_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 9.36
+        },
+        {
+          "video": "-_s0sXOfS3w_210.0_360.0",
+          "start_s": 9.36,
+          "end_s": 22.02
+        },
+        {
+          "video": "-_s0sXOfS3w_210.0_360.0",
+          "start_s": 22.02,
+          "end_s": 32.52
+        }
+      ]
+    },
+    {
+      "id": "6518",
+      "query_id": "9eb95281-b416-43d0-919e-ab448fb55025",
+      "text": "A woman is sitting in front of a window wearing a very bright orange robe.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.14285714285714285,
+      "first_hit_rank": 7,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.3333333333333333,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "S4z8QOxZisc_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "S4z8QOxZisc_360.0_510.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "S4z8QOxZisc_360.0_510.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "9483",
+      "query_id": "ef2682ea-f005-40fa-af23-61e0ad9a968b",
+      "text": "A woman shouts, holding a microphone in a court room.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "SST7vk2qmCY_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 9.49
+        },
+        {
+          "video": "SST7vk2qmCY_210.0_360.0",
+          "start_s": 9.49,
+          "end_s": 19.49
+        },
+        {
+          "video": "SST7vk2qmCY_210.0_360.0",
+          "start_s": 19.49,
+          "end_s": 29.49
+        }
+      ]
+    },
+    {
+      "id": "4378",
+      "query_id": "d46527f8-d028-4196-8672-8f01d87b325d",
+      "text": "A dash cam view of the car drive at night.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "_t21xx94wZw_360.0_510.0",
+          "start_s": 120.0,
+          "end_s": 130.0
+        },
+        {
+          "video": "_t21xx94wZw_360.0_510.0",
+          "start_s": 48.31,
+          "end_s": 60.0
+        },
+        {
+          "video": "_t21xx94wZw_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.2
+        }
+      ]
+    },
+    {
+      "id": "7671",
+      "query_id": "738a03f0-301b-4643-8a4a-aac448f6b3dd",
+      "text": "People are hanging out at the beach.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.2,
+      "first_hit_rank": 5,
+      "recall@1": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.23719771276929622,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.1,
+      "map@0.75": 0.0,
+      "map": 0.02,
+      "top": [
+        {
+          "video": "TJERhGzxRK8_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 12.92
+        },
+        {
+          "video": "TJERhGzxRK8_60.0_210.0",
+          "start_s": 12.92,
+          "end_s": 24.64
+        },
+        {
+          "video": "TJERhGzxRK8_60.0_210.0",
+          "start_s": 24.64,
+          "end_s": 35.7
+        }
+      ]
+    },
+    {
+      "id": "2887",
+      "query_id": "e67c5f31-60de-422f-8e27-e75ef98f3919",
+      "text": "Bearded man in blue top narrates outside a apartment building.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.2,
+      "first_hit_rank": 5,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.38685280723454163,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Uale9QeyLMI_210.0_360.0",
+          "start_s": 128.11,
+          "end_s": 141.596
+        },
+        {
+          "video": "Uale9QeyLMI_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 8.74
+        },
+        {
+          "video": "Uale9QeyLMI_210.0_360.0",
+          "start_s": 8.74,
+          "end_s": 19.41
+        }
+      ]
+    },
+    {
+      "id": "502",
+      "query_id": "3ec2aec0-1575-466a-86f5-6389142aedb2",
+      "text": "A man is talking about the Christmas",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Uale9QeyLMI_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 12.01
+        },
+        {
+          "video": "Uale9QeyLMI_60.0_210.0",
+          "start_s": 22.9,
+          "end_s": 32.09
+        },
+        {
+          "video": "Uale9QeyLMI_60.0_210.0",
+          "start_s": 12.01,
+          "end_s": 22.9
+        }
+      ]
+    },
+    {
+      "id": "9512",
+      "query_id": "401752b1-7ee3-45fe-bbde-88a69331c6e3",
+      "text": "A mob of people and polices are fighting against each other.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "uGPMVvhFSCg_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 13.22
+        },
+        {
+          "video": "uGPMVvhFSCg_60.0_210.0",
+          "start_s": 13.22,
+          "end_s": 23.22
+        },
+        {
+          "video": "uGPMVvhFSCg_60.0_210.0",
+          "start_s": 23.22,
+          "end_s": 33.22
+        }
+      ]
+    },
+    {
+      "id": "6546",
+      "query_id": "9b0411cf-7485-4c7e-887d-d87bc649aa5e",
+      "text": "A man in black t-shirt is talking in front of the camera while drinking hot chocolate",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 3,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.3333333333333333,
+      "recall@5": 0.6666666666666666,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.7920874914199381,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.05555555555555555,
+      "map@0.75": 0.0,
+      "map": 0.02222222222222222,
+      "top": [
+        {
+          "video": "v9bV5ERmcCk_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 8.93
+        },
+        {
+          "video": "v9bV5ERmcCk_210.0_360.0",
+          "start_s": 8.93,
+          "end_s": 18.93
+        },
+        {
+          "video": "v9bV5ERmcCk_210.0_360.0",
+          "start_s": 18.93,
+          "end_s": 29.73
+        }
+      ]
+    },
+    {
+      "id": "4477",
+      "query_id": "141ace46-0958-42c9-a616-c757fff1b61f",
+      "text": "The vlogger gives a tour of their hotel room.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "VoK0IcmS_5I_60.0_210.0",
+          "start_s": 90.0,
+          "end_s": 100.42
+        },
+        {
+          "video": "VoK0IcmS_5I_60.0_210.0",
+          "start_s": 139.48,
+          "end_s": 150.025
+        },
+        {
+          "video": "VoK0IcmS_5I_60.0_210.0",
+          "start_s": 100.42,
+          "end_s": 111.1
+        }
+      ]
+    },
+    {
+      "id": "4927",
+      "query_id": "a83a17c7-651d-4c44-a779-b61f2bdc77c5",
+      "text": "People are filing out of a bus at night.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.14285714285714285,
+      "first_hit_rank": 7,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.3333333333333333,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.125,
+      "map@0.75": 0.0,
+      "map": 0.025,
+      "top": [
+        {
+          "video": "VUV77-5ERxA_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 11.08
+        },
+        {
+          "video": "VUV77-5ERxA_60.0_210.0",
+          "start_s": 120.0,
+          "end_s": 130.0
+        },
+        {
+          "video": "VUV77-5ERxA_60.0_210.0",
+          "start_s": 28.96,
+          "end_s": 35.06
+        }
+      ]
+    },
+    {
+      "id": "8135",
+      "query_id": "50b2a914-4583-469c-8461-ec34f1a09330",
+      "text": "Woman carries a baby while walking.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.43067655807339306,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.2,
+      "map@0.75": 0.0,
+      "map": 0.02,
+      "top": [
+        {
+          "video": "VYco9EldD0Q_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "VYco9EldD0Q_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "VYco9EldD0Q_60.0_210.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "2232",
+      "query_id": "4bf6ed82-4a11-42e1-87ae-37021ef2906a",
+      "text": "Human nature to compare things",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 18,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.05555555555555555,
+      "recall@5": 0.2222222222222222,
+      "recall@10": 0.5,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.914856882358379,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "w1UC0rFTPcM_60.0_210.0",
+          "start_s": 47.78,
+          "end_s": 60.0
+        },
+        {
+          "video": "w1UC0rFTPcM_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "w1UC0rFTPcM_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 20.14
+        }
+      ]
+    },
+    {
+      "id": "9528",
+      "query_id": "a10f46fb-c6b7-4dbb-9c20-340a75493146",
+      "text": "Man with orange top points to things on a white board.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "W9px1LFMICg_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "W9px1LFMICg_210.0_360.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "W9px1LFMICg_210.0_360.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "939",
+      "query_id": "3d8733ec-c2f5-4411-ae19-ab4f87527951",
+      "text": "Masked man walks around a city.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 3,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 0.6666666666666666,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.34337431936037655,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.03333333333333333,
+      "map@0.75": 0.0,
+      "map": 0.003333333333333333,
+      "top": [
+        {
+          "video": "WEpnzfufxJQ_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 11.36
+        },
+        {
+          "video": "WEpnzfufxJQ_360.0_510.0",
+          "start_s": 11.36,
+          "end_s": 21.36
+        },
+        {
+          "video": "WEpnzfufxJQ_360.0_510.0",
+          "start_s": 21.36,
+          "end_s": 31.36
+        }
+      ]
+    },
+    {
+      "id": "4287",
+      "query_id": "29ebe01b-30a8-4089-b2f2-e3c4e2c3ddf1",
+      "text": "Indian woman inside a car with her seat belt on, talking to the camera while his husband drives.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 3,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.14285714285714285,
+      "first_hit_rank": 7,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.6666666666666666,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.2920782154400332,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "x6IuCndPqkU_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "x6IuCndPqkU_360.0_510.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        },
+        {
+          "video": "x6IuCndPqkU_360.0_510.0",
+          "start_s": 20.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "id": "5406",
+      "query_id": "9ee6a791-6eda-4898-871e-49542d4d017a",
+      "text": "Friends receive their food from the waiter and eat it during their conversation.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "xb-GHGr3s6k_360.0_510.0",
+          "start_s": 10.24,
+          "end_s": 20.43
+        },
+        {
+          "video": "xb-GHGr3s6k_360.0_510.0",
+          "start_s": 69.15,
+          "end_s": 80.05
+        },
+        {
+          "video": "xb-GHGr3s6k_360.0_510.0",
+          "start_s": 40.22,
+          "end_s": 52.3
+        }
+      ]
+    },
+    {
+      "id": "10053",
+      "query_id": "8c2e78de-4e0b-43c5-8a63-a3b1ddb2a128",
+      "text": "Some African people walk together in a large group and attend a ceremony.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.1,
+      "first_hit_rank": 10,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.2890648263178879,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "xivzc8l7O_A_360.0_510.0",
+          "start_s": 40.48,
+          "end_s": 50.74
+        },
+        {
+          "video": "xivzc8l7O_A_360.0_510.0",
+          "start_s": 19.43,
+          "end_s": 30.3
+        },
+        {
+          "video": "xivzc8l7O_A_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.15
+        }
+      ]
+    },
+    {
+      "id": "10066",
+      "query_id": "f77a3198-ad3d-44c4-a0e7-1fecfe786c1b",
+      "text": "An explosion sends a cloud of dust and smoke into the air in a forest.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.16666666666666666,
+      "first_hit_rank": 6,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.3562071871080222,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.14285714285714285,
+      "map@0.75": 0.0,
+      "map": 0.02857142857142857,
+      "top": [
+        {
+          "video": "xivzc8l7O_A_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 11.2
+        },
+        {
+          "video": "xivzc8l7O_A_60.0_210.0",
+          "start_s": 11.2,
+          "end_s": 22.35
+        },
+        {
+          "video": "xivzc8l7O_A_60.0_210.0",
+          "start_s": 22.35,
+          "end_s": 32.49
+        }
+      ]
+    },
+    {
+      "id": "525",
+      "query_id": "7c2e0318-3110-48c2-89c3-5c45cccd44cf",
+      "text": "Two men are looking at tools in Home Depot.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.1,
+      "first_hit_rank": 10,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.2890648263178879,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "XpVt6Z1Gjjo_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.11
+        },
+        {
+          "video": "XpVt6Z1Gjjo_360.0_510.0",
+          "start_s": 9.11,
+          "end_s": 19.98
+        },
+        {
+          "video": "XpVt6Z1Gjjo_360.0_510.0",
+          "start_s": 19.98,
+          "end_s": 29.9
+        }
+      ]
+    },
+    {
+      "id": "6939",
+      "query_id": "22b6bb06-93a7-46de-a4a7-a6ac97cd5cbf",
+      "text": "Blonde man eats shirtless next to his friend.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "XpVt6Z1Gjjo_510.0_660.0",
+          "start_s": 0.0,
+          "end_s": 7.93
+        },
+        {
+          "video": "XpVt6Z1Gjjo_510.0_660.0",
+          "start_s": 7.93,
+          "end_s": 19.29
+        },
+        {
+          "video": "XpVt6Z1Gjjo_510.0_660.0",
+          "start_s": 19.29,
+          "end_s": 28.26
+        }
+      ]
+    },
+    {
+      "id": "8872",
+      "query_id": "fb8724ad-991d-42a1-92ae-09fa8190e961",
+      "text": "Two boys are eating and talking",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 1.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 1.0,
+      "map@0.75": 0.0,
+      "map": 0.4,
+      "top": [
+        {
+          "video": "XpVt6Z1Gjjo_660.0_810.0",
+          "start_s": 0.0,
+          "end_s": 10.44
+        },
+        {
+          "video": "XpVt6Z1Gjjo_660.0_810.0",
+          "start_s": 10.44,
+          "end_s": 20.44
+        },
+        {
+          "video": "XpVt6Z1Gjjo_660.0_810.0",
+          "start_s": 20.44,
+          "end_s": 32.52
+        }
+      ]
+    },
+    {
+      "id": "1018",
+      "query_id": "21bf21f0-8e9c-491c-873a-853e93378280",
+      "text": "Blonde woman travels in a canoe.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.125,
+      "first_hit_rank": 8,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.31546487678572877,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "xUb7T-C0Yt4_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.54
+        },
+        {
+          "video": "xUb7T-C0Yt4_360.0_510.0",
+          "start_s": 9.54,
+          "end_s": 20.31
+        },
+        {
+          "video": "xUb7T-C0Yt4_360.0_510.0",
+          "start_s": 20.31,
+          "end_s": 30.51
+        }
+      ]
+    },
+    {
+      "id": "1616",
+      "query_id": "7ce88024-1f12-4432-87b0-3ff6e5c59f2a",
+      "text": "A man holding a little snake on his hand",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "XzxRMH7G8Lk_210.0_360.0",
+          "start_s": 49.77,
+          "end_s": 60.0
+        },
+        {
+          "video": "XzxRMH7G8Lk_210.0_360.0",
+          "start_s": 60.0,
+          "end_s": 69.28
+        },
+        {
+          "video": "XzxRMH7G8Lk_210.0_360.0",
+          "start_s": 99.88,
+          "end_s": 109.44
+        }
+      ]
+    },
+    {
+      "id": "3530",
+      "query_id": "9c4a20a9-2bf9-4087-b8e5-ec6ccdc28071",
+      "text": "A girl doing her face make up",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "yeCaAL4uM-U_360.0_510.0",
+          "start_s": 42.62,
+          "end_s": 51.64
+        },
+        {
+          "video": "yeCaAL4uM-U_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 14.45
+        },
+        {
+          "video": "yeCaAL4uM-U_360.0_510.0",
+          "start_s": 14.45,
+          "end_s": 24.45
+        }
+      ]
+    },
+    {
+      "id": "2323",
+      "query_id": "89fbb77c-819c-49d9-b849-3404aa388072",
+      "text": "A girl's day routine on a Saturday",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.0,
+      "first_hit_rank": null,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 0.0,
+      "ndcg@10": 0.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "yeCaAL4uM-U_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 9.12
+        },
+        {
+          "video": "yeCaAL4uM-U_60.0_210.0",
+          "start_s": 9.12,
+          "end_s": 17.34
+        },
+        {
+          "video": "yeCaAL4uM-U_60.0_210.0",
+          "start_s": 17.34,
+          "end_s": 28.4
+        }
+      ]
+    },
+    {
+      "id": "3525",
+      "query_id": "3cb22345-2314-4cc7-8cea-40e4ff9108cb",
+      "text": "A girl doing a selfie video in her night dress",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 3,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.3333333333333333,
+      "first_hit_rank": 3,
+      "recall@1": 0.0,
+      "recall@5": 0.3333333333333333,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.5430667908374095,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.14814814814814814,
+      "map@0.75": 0.0,
+      "map": 0.02222222222222222,
+      "top": [
+        {
+          "video": "YIUaJzjNPuo_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 12.32
+        },
+        {
+          "video": "YIUaJzjNPuo_210.0_360.0",
+          "start_s": 12.32,
+          "end_s": 20.48
+        },
+        {
+          "video": "YIUaJzjNPuo_210.0_360.0",
+          "start_s": 20.48,
+          "end_s": 29.34
+        }
+      ]
+    },
+    {
+      "id": "1390",
+      "query_id": "5ced89f3-51ef-4107-aa21-7b6b1680e81b",
+      "text": "Display of cups and cakes on a store shelf",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.25,
+      "first_hit_rank": 4,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.43067655807339306,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.16666666666666666,
+      "map@0.75": 0.0,
+      "map": 0.03333333333333333,
+      "top": [
+        {
+          "video": "yJLmek6euTA_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 6.94
+        },
+        {
+          "video": "yJLmek6euTA_210.0_360.0",
+          "start_s": 6.94,
+          "end_s": 15.75
+        },
+        {
+          "video": "yJLmek6euTA_210.0_360.0",
+          "start_s": 15.75,
+          "end_s": 22.75
+        }
+      ]
+    },
+    {
+      "id": "3035",
+      "query_id": "748e2dab-07ee-4449-ae10-a713d8ef0296",
+      "text": "Masked man drives while his friend wears a mask under his chin.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6131471927654584,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "yuj1y5__jXg_360.0_510.0",
+          "start_s": 79.24,
+          "end_s": 89.09
+        },
+        {
+          "video": "yuj1y5__jXg_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "yuj1y5__jXg_360.0_510.0",
+          "start_s": 10.0,
+          "end_s": 20.0
+        }
+      ]
+    },
+    {
+      "id": "1046",
+      "query_id": "86947369-7bba-48f1-aeb1-072d1fbd42f7",
+      "text": "Man in black leans on a chair.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.5,
+      "first_hit_rank": 2,
+      "recall@1": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.6309297535714575,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 1.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.3333333333333333,
+      "map@0.75": 0.0,
+      "map": 0.03333333333333333,
+      "top": [
+        {
+          "video": "Z2hmY5JrQmo_360.0_510.0",
+          "start_s": 134.45,
+          "end_s": 150.066
+        },
+        {
+          "video": "Z2hmY5JrQmo_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 7.62
+        },
+        {
+          "video": "Z2hmY5JrQmo_360.0_510.0",
+          "start_s": 7.62,
+          "end_s": 19.56
+        }
+      ]
+    },
+    {
+      "id": "7990",
+      "query_id": "68807553-03f4-42f1-a70f-4ce1d26f7cb0",
+      "text": "A view from the window as the plane accelerates and takes off from the runway.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 0.1,
+      "first_hit_rank": 10,
+      "recall@1": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "hit@1": 0.0,
+      "hit@5": 0.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.2890648263178879,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Z3-IZ3HAmIA_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 11.31
+        },
+        {
+          "video": "Z3-IZ3HAmIA_60.0_210.0",
+          "start_s": 11.31,
+          "end_s": 22.9
+        },
+        {
+          "video": "Z3-IZ3HAmIA_60.0_210.0",
+          "start_s": 22.9,
+          "end_s": 31.66
+        }
+      ]
+    },
+    {
+      "id": "2741",
+      "query_id": "878e2814-556f-4270-9c2f-2ac58a63a8ab",
+      "text": "White American Vlogger showing her studio setup",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "Z4hMlOIhjJ4_360.0_510.0",
+          "start_s": 0.0,
+          "end_s": 9.24
+        },
+        {
+          "video": "Z4hMlOIhjJ4_360.0_510.0",
+          "start_s": 9.24,
+          "end_s": 21.0
+        },
+        {
+          "video": "Z4hMlOIhjJ4_360.0_510.0",
+          "start_s": 21.0,
+          "end_s": 31.0
+        }
+      ]
+    },
+    {
+      "id": "6794",
+      "query_id": "e4a909c2-7f0d-49bc-a0ac-193b2a015e0a",
+      "text": "A video showing cities in Philippines",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 1,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 1.0,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "ZjFzkhrqIZs_60.0_210.0",
+          "start_s": 0.0,
+          "end_s": 10.0
+        },
+        {
+          "video": "ZjFzkhrqIZs_60.0_210.0",
+          "start_s": 10.0,
+          "end_s": 21.4
+        },
+        {
+          "video": "ZjFzkhrqIZs_60.0_210.0",
+          "start_s": 21.4,
+          "end_s": 32.06
+        }
+      ]
+    },
+    {
+      "id": "10150",
+      "query_id": "8ac1ea29-afb5-4041-86ea-053d0ddbdac2",
+      "text": "Black and white photo of a man indicating we are listening to his audio.",
+      "modality": "all",
+      "author": null,
+      "notes": null,
+      "n_relevant": 2,
+      "latency_ms": 0.0,
+      "lanes_run": [],
+      "plan_source": "n/a",
+      "mrr": 1.0,
+      "first_hit_rank": 1,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "hit@1": 1.0,
+      "hit@5": 1.0,
+      "hit@10": 1.0,
+      "ndcg@10": 0.8772153153380493,
+      "r1@0.5": 0.0,
+      "r1@0.7": 0.0,
+      "r5@0.5": 0.0,
+      "r5@0.7": 0.0,
+      "map@0.5": 0.0,
+      "map@0.75": 0.0,
+      "map": 0.0,
+      "top": [
+        {
+          "video": "zTf-3BOLi8w_210.0_360.0",
+          "start_s": 98.85,
+          "end_s": 110.27
+        },
+        {
+          "video": "zTf-3BOLi8w_210.0_360.0",
+          "start_s": 138.52,
+          "end_s": 150.017
+        },
+        {
+          "video": "zTf-3BOLi8w_210.0_360.0",
+          "start_s": 0.0,
+          "end_s": 9.68
+        }
+      ]
+    }
+  ]
+}

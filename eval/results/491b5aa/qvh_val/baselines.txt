@@ -1,0 +1,4 @@
+qvh_val__random                          n=132  mrr=0.580  hit@1=0.388  r1@0.5=0.037  r1@0.7=0.011  map=0.023
+qvh_val__whole_clip                      n=132  mrr=1.000  hit@1=1.000  r1@0.5=0.083  r1@0.7=0.076  map=0.067
+qvh_val__oracle_segment                  n=132  mrr=1.000  hit@1=1.000  r1@0.5=0.462  r1@0.7=0.144  map=0.113
+qvh_val__bm25                            n=132  mrr=0.551  hit@1=0.447  r1@0.5=0.053  r1@0.7=0.008  map=0.022

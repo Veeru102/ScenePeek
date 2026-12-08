@@ -1,0 +1,130 @@
+[2m03:19:22[0m [[32m[1minfo     [0m] [1mloading model                 [0m [36mdevice[0m=[35mmps[0m [36mmodel[0m=[35msiglip_text[0m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 9416.00it/s]
+[transformers] [1mSiglipTextModel LOAD REPORT[0m from: google/siglip-base-patch16-224
+Key                                                            | Status     |  | 
+---------------------------------------------------------------+------------+--+-
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+vision_model.head.probe                                        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+vision_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+logit_bias                                                     | UNEXPECTED |  | 
+vision_model.head.mlp.fc2.weight                               | UNEXPECTED |  | 
+logit_scale                                                    | UNEXPECTED |  | 
+vision_model.head.mlp.fc2.bias                                 | UNEXPECTED |  | 
+vision_model.head.attention.out_proj.bias                      | UNEXPECTED |  | 
+vision_model.head.layernorm.weight                             | UNEXPECTED |  | 
+vision_model.head.attention.in_proj_weight                     | UNEXPECTED |  | 
+vision_model.head.layernorm.bias                               | UNEXPECTED |  | 
+vision_model.head.mlp.fc1.weight                               | UNEXPECTED |  | 
+vision_model.post_layernorm.bias                               | UNEXPECTED |  | 
+vision_model.embeddings.patch_embedding.weight                 | UNEXPECTED |  | 
+vision_model.post_layernorm.weight                             | UNEXPECTED |  | 
+vision_model.head.attention.out_proj.weight                    | UNEXPECTED |  | 
+vision_model.embeddings.patch_embedding.bias                   | UNEXPECTED |  | 
+vision_model.head.mlp.fc1.bias                                 | UNEXPECTED |  | 
+vision_model.head.attention.in_proj_bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mmodel ready                   [0m [36mmodel[0m=[35msiglip_text[0m [36mseconds[0m=[35m3.1[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m59.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.10[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m40.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.2[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m31.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.3[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m29.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m27.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.5[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m31.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.6[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m32.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.7[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m31.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.8[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m33.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.9[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m37.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_amortized.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m41.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_amortized.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m39.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_amortized.3[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m40.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m40.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.2[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m42.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:25[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.3[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m42.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m42.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_imagenet_cnn.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m48.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_imagenet_cnn.2[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m48.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_redblack.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m48.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_redblack.2[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m46.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_redblack.3[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m49.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m50.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m50.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m50.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m48.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.5[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m53.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.6[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m51.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m45.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.2[0m [36mmrr[0m=[35m0.167[0m [36mms[0m=[35m45.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m51.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.4[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m52.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.5[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m48.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.6[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m50.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.tool_grab_only.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m50.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:26[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.tool_grab_only.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m46.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:27[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.tool_grab_only.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m53.8[0m [36mr1_iou[0m=[35m1.0[0m
+[2m03:19:27[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m54.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:27[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.2[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m63.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:27[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.3[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m59.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:27[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m65.1[0m [36mr1_iou[0m=[35m0.0[0m
+
+## human_siglip_only  (41 queries)
+
+| scope | mrr | r1@0.5 | r1@0.7 | r5@0.5 | map@0.5 | map | recall@1 | recall@5 | recall@10 | ndcg@10 | latency_p50_ms | latency_p95_ms | n |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| overall | 0.429 | 0.024 | 0.024 | 0.024 | 0.024 | 0.019 | 0.366 | 0.537 | 0.561 | 0.461 | 48 | 60 | 41 |
+| multi | 0.607 | 0.143 | 0.143 | 0.143 | 0.143 | 0.114 | 0.571 | 0.714 | 0.714 | 0.633 | 48 | 54 | 7 |
+| ocr | 0.583 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.500 | 0.667 | 0.667 | 0.605 | 50 | 51 | 6 |
+| speech | 0.133 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.100 | 0.200 | 0.200 | 0.150 | 49 | 65 | 10 |
+| visual | 0.472 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.389 | 0.611 | 0.667 | 0.520 | 45 | 60 | 18 |
+
+| lane | hit@10 (alone) | queries only this lane found |
+|---|---|---|
+| caption | 0.000 | 0 |
+| lexical | 0.000 | 0 |
+| ocr | 0.000 | 0 |
+| temporal | 0.000 | 0 |
+| text | 0.000 | 0 |
+| visual | 0.658 | 27 |
+| any lane (ceiling) | 0.658 | |
+
+Queries with no hit in top 5:
+  - [human.bigbuckbunny.10] Bird gets hit in head by acord  (first hit: None)
+  - [human.bigbuckbunny.3] Big Buck Bunny sleeping in home  (first hit: None)  lanes that had it: visual
+  - [human.bigbuckbunny.4] Big Buck Bunny wakes up  (first hit: None)
+  - [human.bigbuckbunny.7] Big Buck Bunny chases butterfly  (first hit: None)  lanes that had it: visual
+  - [human.mit_amortized.1] Amortized Analysis Explained  (first hit: None)  lanes that had it: visual
+  - [human.mit_amortized.3] Recap of Amortized Algorithms  (first hit: None)
+  - [human.mit_asymptotic.1] Professor makes joke about his strength  (first hit: None)
+  - [human.mit_asymptotic.2] Professor answers questions about substitution method  (first hit: None)
+  - [human.mit_asymptotic.4] Case 3 of recursion tree method  (first hit: None)
+  - [human.mit_imagenet_cnn.1] progress of deep learning is based on neural network competitions  (first hit: None)
+  - [human.mit_imagenet_cnn.2] Overfitting reduction  (first hit: None)
+  - [human.mit_redblack.1] Rotation example of red black tree  (first hit: None)
+  - [human.mit_streams.4] Iterative factorial method  (first hit: None)  lanes that had it: visual
+  - [human.spring.2] Dog fetches tree branch  (first hit: 6)
+  - [human.spring.6] girls hits mysterious magical object  (first hit: None)
+  - [human.tool_grab_only.1] Robot unscrews  (first hit: None)  lanes that had it: visual
+  - [human.underactuated_robotics.2] Underactuated Explanation  (first hit: None)
+  - [human.underactuated_robotics.3] unknown model explanation  (first hit: None)
+  - [human.underactuated_robotics.4] under actuation is needed for robotics research  (first hit: None)
+[2m03:19:27[0m [[32m[1minfo     [0m] [1mreport written                [0m [36mexperiment[0m=[35m01ddccc5-d89d-48a4-99e6-31a8e1478b8c[0m [36mpath[0m=[35m/Users/veerusenthil/code/ScenePeek/eval/results/phase0/before/human_siglip_only.json[0m

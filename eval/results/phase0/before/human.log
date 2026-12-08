@@ -1,0 +1,132 @@
+[2m03:18:45[0m [[32m[1minfo     [0m] [1mloading model                 [0m [36mdevice[0m=[35mmps[0m [36mmodel[0m=[35mtext_embed[0m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9687.06it/s]
+[2m03:18:51[0m [[32m[1minfo     [0m] [1mmodel ready                   [0m [36mmodel[0m=[35mtext_embed[0m [36mseconds[0m=[35m6.2[0m
+[2m03:18:51[0m [[32m[1minfo     [0m] [1mloading model                 [0m [36mdevice[0m=[35mmps[0m [36mmodel[0m=[35msiglip_text[0m
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 8873.32it/s]
+[transformers] [1mSiglipTextModel LOAD REPORT[0m from: google/siglip-base-patch16-224
+Key                                                            | Status     |  | 
+---------------------------------------------------------------+------------+--+-
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+vision_model.head.attention.out_proj.weight                    | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+vision_model.embeddings.patch_embedding.bias                   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+logit_bias                                                     | UNEXPECTED |  | 
+vision_model.head.layernorm.bias                               | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+vision_model.post_layernorm.bias                               | UNEXPECTED |  | 
+vision_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+vision_model.head.attention.in_proj_weight                     | UNEXPECTED |  | 
+vision_model.head.mlp.fc2.weight                               | UNEXPECTED |  | 
+vision_model.head.mlp.fc2.bias                                 | UNEXPECTED |  | 
+vision_model.head.mlp.fc1.bias                                 | UNEXPECTED |  | 
+vision_model.head.layernorm.weight                             | UNEXPECTED |  | 
+vision_model.head.probe                                        | UNEXPECTED |  | 
+vision_model.embeddings.patch_embedding.weight                 | UNEXPECTED |  | 
+logit_scale                                                    | UNEXPECTED |  | 
+vision_model.head.attention.in_proj_bias                       | UNEXPECTED |  | 
+vision_model.post_layernorm.weight                             | UNEXPECTED |  | 
+vision_model.head.attention.out_proj.bias                      | UNEXPECTED |  | 
+vision_model.head.mlp.fc1.weight                               | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[2m03:18:52[0m [[32m[1minfo     [0m] [1mmodel ready                   [0m [36mmodel[0m=[35msiglip_text[0m [36mseconds[0m=[35m1.4[0m
+[2m03:18:53[0m [[32m[1minfo     [0m] [1mloading model                 [0m [36mdevice[0m=[35mmps[0m [36mmodel[0m=[35mreranker:BAAI/bge-reranker-base[0m
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 8697.48it/s]
+[2m03:18:57[0m [[32m[1minfo     [0m] [1mmodel ready                   [0m [36mmodel[0m=[35mreranker:BAAI/bge-reranker-base[0m [36mseconds[0m=[35m4.5[0m
+[2m03:18:58[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.1[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m759.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:18:59[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.10[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m291.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:18:59[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.2[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m266.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:18:59[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.3[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m236.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:18:59[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m223.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:00[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.5[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m201.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:00[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.6[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m287.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:00[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.7[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m239.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:01[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.8[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m310.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:01[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.bigbuckbunny.9[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m232.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:01[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_amortized.1[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m441.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:02[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_amortized.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m421.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:02[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_amortized.3[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m427.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:03[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m641.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:03[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.2[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m309.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:03[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m331.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:04[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_asymptotic.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m257.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:04[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_imagenet_cnn.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m350.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:04[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_imagenet_cnn.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m377.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:05[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_redblack.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m299.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:05[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_redblack.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m272.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:05[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_redblack.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m272.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:05[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m349.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:06[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.2[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m327.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:06[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m310.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:06[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.4[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m341.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:07[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.5[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m301.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:07[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.mit_streams.6[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m300.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:07[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m239.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:08[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.2[0m [36mmrr[0m=[35m0.111[0m [36mms[0m=[35m253.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:08[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m286.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:08[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.4[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m229.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:08[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.5[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m265.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:09[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.spring.6[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m315.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:09[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.tool_grab_only.1[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m301.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:09[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.tool_grab_only.2[0m [36mmrr[0m=[35m0.2[0m [36mms[0m=[35m315.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:10[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.tool_grab_only.3[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m301.8[0m [36mr1_iou[0m=[35m1.0[0m
+[2m03:19:10[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.1[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m290.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:10[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.2[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m477.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:11[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.3[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m297.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m03:19:11[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35mhuman.underactuated_robotics.4[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m340.4[0m [36mr1_iou[0m=[35m0.0[0m
+
+## human  (41 queries)
+
+| scope | mrr | r1@0.5 | r1@0.7 | r5@0.5 | map@0.5 | map | recall@1 | recall@5 | recall@10 | ndcg@10 | latency_p50_ms | latency_p95_ms | n |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| overall | 0.506 | 0.024 | 0.024 | 0.024 | 0.024 | 0.019 | 0.415 | 0.634 | 0.658 | 0.543 | 301 | 478 | 41 |
+| multi | 0.691 | 0.143 | 0.143 | 0.143 | 0.143 | 0.114 | 0.571 | 0.857 | 0.857 | 0.733 | 301 | 427 | 7 |
+| ocr | 0.833 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.833 | 0.833 | 0.833 | 0.833 | 327 | 350 | 6 |
+| speech | 0.500 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.400 | 0.600 | 0.600 | 0.526 | 350 | 642 | 10 |
+| visual | 0.328 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.222 | 0.500 | 0.556 | 0.382 | 267 | 760 | 18 |
+
+| lane | hit@10 (alone) | queries only this lane found |
+|---|---|---|
+| caption | 0.000 | 0 |
+| lexical | 0.390 | 0 |
+| ocr | 0.268 | 0 |
+| temporal | 0.000 | 0 |
+| text | 0.415 | 0 |
+| visual | 0.658 | 14 |
+| any lane (ceiling) | 0.780 | |
+
+Queries with no hit in top 5:
+  - [human.bigbuckbunny.10] Bird gets hit in head by acord  (first hit: None)
+  - [human.bigbuckbunny.3] Big Buck Bunny sleeping in home  (first hit: None)  lanes that had it: visual
+  - [human.bigbuckbunny.4] Big Buck Bunny wakes up  (first hit: None)
+  - [human.bigbuckbunny.6] Big Buck Bunny admires flying Butterfly  (first hit: None)  lanes that had it: visual
+  - [human.bigbuckbunny.7] Big Buck Bunny chases butterfly  (first hit: None)  lanes that had it: visual
+  - [human.bigbuckbunny.8] Big Bucky Bunny gets hit with acorns  (first hit: None)  lanes that had it: visual
+  - [human.mit_asymptotic.1] Professor makes joke about his strength  (first hit: None)
+  - [human.mit_asymptotic.4] Case 3 of recursion tree method  (first hit: None)
+  - [human.mit_redblack.1] Rotation example of red black tree  (first hit: None)
+  - [human.spring.2] Dog fetches tree branch  (first hit: 9)
+  - [human.spring.6] girls hits mysterious magical object  (first hit: None)
+  - [human.tool_grab_only.1] Robot unscrews  (first hit: None)  lanes that had it: visual
+  - [human.underactuated_robotics.2] Underactuated Explanation  (first hit: None)
+  - [human.underactuated_robotics.3] unknown model explanation  (first hit: None)
+  - [human.underactuated_robotics.4] under actuation is needed for robotics research  (first hit: None)  lanes that had it: text, lexical
+[2m03:19:11[0m [[32m[1minfo     [0m] [1mreport written                [0m [36mexperiment[0m=[35m4d993c03-b9be-445f-acfd-bb57b74b4aad[0m [36mpath[0m=[35m/Users/veerusenthil/code/ScenePeek/eval/results/phase0/before/human.json[0m
