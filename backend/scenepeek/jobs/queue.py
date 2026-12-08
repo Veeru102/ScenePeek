@@ -20,6 +20,11 @@ class NonRetryableError(Exception):
     """Raise from a handler to send the job straight to `dead`."""
 
 
+class LeaseLost(Exception):
+    """This worker no longer owns the job (it stalled past the lease and was reaped, and the job may
+    already be running elsewhere). Whatever it computed must not be written."""
+
+
 _ENQUEUE_SQL = text(
     """
     INSERT INTO jobs (id, type, queue, payload, idempotency_key, status, priority, max_attempts,
@@ -51,27 +56,36 @@ _LEASE_SQL = text(
         FOR UPDATE SKIP LOCKED
         LIMIT 1
     )
-    RETURNING id, type, queue, payload, attempts, max_attempts, video_id, priority
+    RETURNING id, type, queue, payload, attempts, max_attempts, video_id, priority, locked_by
     """
 )
 
-_HEARTBEAT_SQL = text("UPDATE jobs SET heartbeat_at = now() WHERE id = :id AND status = 'running'")
+# Fencing: every write a worker makes on behalf of a job is conditioned on still holding the lease,
+# identified by (locked_by, attempts). A worker that stalled past the lease (laptop sleep, GC pause,
+# partition) was reaped and the job re-leased; its late heartbeat/complete/fail must be no-ops.
+_OWNED = "id = :id AND status = 'running' AND locked_by = :worker AND attempts = :attempt"
+
+_HEARTBEAT_SQL = text(f"UPDATE jobs SET heartbeat_at = now() WHERE {_OWNED} RETURNING id")
+
+_FENCE_SQL = text(f"SELECT id FROM jobs WHERE {_OWNED} FOR UPDATE")
 
 # locked_by is kept on success so the System page can attribute work to workers
-_COMPLETE_SQL = text("UPDATE jobs SET status = 'succeeded', finished_at = now() WHERE id = :id")
+_COMPLETE_SQL = text(f"UPDATE jobs SET status = 'succeeded', finished_at = now() WHERE {_OWNED} RETURNING id")
 
 _RETRY_SQL = text(
-    """
+    f"""
     UPDATE jobs SET status = 'queued', run_after = now() + make_interval(secs => :delay), last_error = :error,
                     locked_by = NULL, locked_at = NULL, heartbeat_at = NULL
-    WHERE id = :id
+    WHERE {_OWNED}
+    RETURNING id
     """
 )
 
 _DEAD_SQL = text(
-    """
+    f"""
     UPDATE jobs SET status = 'dead', finished_at = now(), last_error = :error,
-                    locked_by = NULL WHERE id = :id
+                    locked_by = NULL WHERE {_OWNED}
+    RETURNING id
     """
 )
 
@@ -180,13 +194,27 @@ def lease(
     return dict(row) if row else None
 
 
-def heartbeat(conn: Connection, job_id: uuid.UUID) -> None:
-    conn.execute(_HEARTBEAT_SQL, {"id": job_id})
+def _token(job: dict[str, Any]) -> dict[str, Any]:
+    return {"id": job["id"], "worker": job["locked_by"], "attempt": job["attempts"]}
 
 
-def complete(conn: Connection, job: dict[str, Any]) -> None:
-    conn.execute(_COMPLETE_SQL, {"id": job["id"]})
-    JOBS_TOTAL.labels(type=job["type"], status="succeeded").inc()
+def heartbeat(conn: Connection, job: dict[str, Any]) -> bool:
+    """Extend the lease. False means it was lost (reaped, possibly re-leased by another worker)."""
+    return conn.execute(_HEARTBEAT_SQL, _token(job)).first() is not None
+
+
+def fence(conn: Connection, job: dict[str, Any]) -> None:
+    """Call first inside a transaction that writes a job's results. Row-locks the job so the reaper
+    cannot requeue it mid-commit, and raises LeaseLost (roll back!) if this worker no longer owns it."""
+    if conn.execute(_FENCE_SQL, _token(job)).first() is None:
+        raise LeaseLost(f"job {job['id']} attempt {job['attempts']} is no longer owned by {job['locked_by']}")
+
+
+def complete(conn: Connection, job: dict[str, Any]) -> bool:
+    """False if the lease was lost: the job's terminal state belongs to whoever holds it now."""
+    ok = conn.execute(_COMPLETE_SQL, _token(job)).first() is not None
+    JOBS_TOTAL.labels(type=job["type"], status="succeeded" if ok else "fenced").inc()
+    return ok
 
 
 def backoff_delay(attempts: int, base: float = 5.0, cap: float = 300.0) -> float:
@@ -194,18 +222,20 @@ def backoff_delay(attempts: int, base: float = 5.0, cap: float = 300.0) -> float
 
 
 def fail(conn: Connection, job: dict[str, Any], error: str, *, retryable: bool = True) -> str:
-    """Mark a job failed. Returns the resulting status ('queued' or 'dead')."""
+    """Mark a job failed. Returns the resulting status ('queued', 'dead', or 'fenced' when the lease
+    was already lost and nothing was written)."""
     error = error[:4000]
     if retryable and job["attempts"] < job["max_attempts"]:
         delay = backoff_delay(job["attempts"])
-        conn.execute(
-            _RETRY_SQL,
-            {"id": job["id"], "error": error, "delay": delay},
-        )
+        if conn.execute(_RETRY_SQL, {**_token(job), "error": error, "delay": delay}).first() is None:
+            JOBS_TOTAL.labels(type=job["type"], status="fenced").inc()
+            return "fenced"
         JOB_RETRIES.labels(type=job["type"]).inc()
         JOBS_TOTAL.labels(type=job["type"], status="retried").inc()
         return "queued"
-    conn.execute(_DEAD_SQL, {"id": job["id"], "error": error})
+    if conn.execute(_DEAD_SQL, {**_token(job), "error": error}).first() is None:
+        JOBS_TOTAL.labels(type=job["type"], status="fenced").inc()
+        return "fenced"
     JOBS_TOTAL.labels(type=job["type"], status="dead").inc()
     return "dead"
 

@@ -1,7 +1,7 @@
 import uuid
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import Computed, Float, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import Computed, Float, ForeignKey, Index, Integer, String, Text, UniqueConstraint
 from sqlalchemy.dialects.postgresql import TSVECTOR, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -17,6 +17,8 @@ class Segment(Base):
 
     __tablename__ = "segments"
     __table_args__ = (
+        # one row per (chunk, position): a duplicate index_chunk write fails instead of doubling hits
+        UniqueConstraint("chunk_id", "index", name="uq_segments_chunk_index"),
         Index("ix_segments_video_start", "video_id", "start_s"),
         Index("ix_segments_text_tsv", "text_tsv", postgresql_using="gin"),
         Index("ix_segments_ocr_tsv", "ocr_tsv", postgresql_using="gin"),

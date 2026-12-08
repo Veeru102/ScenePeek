@@ -93,25 +93,31 @@ class Worker:
 
             fail_dead_chunk_jobs(self.engine, reaped)
 
-    def _heartbeat_loop(self, job_id: uuid.UUID, stop: threading.Event):
+    def _heartbeat_loop(self, ctx: JobContext, stop: threading.Event):
         while not stop.wait(self.settings.worker_heartbeat_s):
             try:
                 with self.engine.begin() as conn:
-                    q.heartbeat(conn, job_id)
+                    if not q.heartbeat(conn, ctx.job):
+                        ctx.lease_lost.set()
+                        ctx.log.warning("lease lost; abandoning job at the next checkpoint")
+                        return
             except Exception as e:  # pragma: no cover
                 log.warning("heartbeat failed", error=str(e))
 
     def _run_job(self, job: dict) -> None:
         jlog = log.bind(job=str(job["id"])[:8], type=job["type"], attempt=job["attempts"])
         jlog.info("job start", payload=job["payload"])
+        ctx = JobContext(engine=self.engine, job=job, worker_id=self.worker_id, log=jlog)
         hb_stop = threading.Event()
-        hb = threading.Thread(target=self._heartbeat_loop, args=(job["id"], hb_stop), daemon=True)
+        hb = threading.Thread(target=self._heartbeat_loop, args=(ctx, hb_stop), daemon=True)
         hb.start()
         t0 = time.perf_counter()
         try:
             spec = get_spec(job["type"])
-            ctx = JobContext(engine=self.engine, job=job, worker_id=self.worker_id, log=jlog)
             spec.handler(ctx, job["payload"])
+        except q.LeaseLost as e:
+            hb_stop.set()  # the job belongs to another attempt now: write nothing, not even a failure
+            jlog.warning("job abandoned: lease lost", error=str(e))
         except q.NonRetryableError as e:
             hb_stop.set()
             with self.engine.begin() as conn:
@@ -126,8 +132,11 @@ class Worker:
         else:
             hb_stop.set()
             with self.engine.begin() as conn:
-                q.complete(conn, job)
-            jlog.info("job done", seconds=round(time.perf_counter() - t0, 2))
+                owned = q.complete(conn, job)
+            if owned:
+                jlog.info("job done", seconds=round(time.perf_counter() - t0, 2))
+            else:
+                jlog.warning("job finished after its lease was lost; completion discarded")
         finally:
             hb_stop.set()
             dt = time.perf_counter() - t0

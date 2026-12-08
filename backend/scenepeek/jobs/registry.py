@@ -1,11 +1,14 @@
 """Job handler registry. Handlers are plain functions: handler(ctx, payload)."""
 
+import threading
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from sqlalchemy.engine import Engine
+from sqlalchemy.engine import Connection, Engine
 from sqlalchemy.orm import Session
+
+from scenepeek.jobs import queue as q
 
 
 @dataclass
@@ -15,9 +18,19 @@ class JobContext:
     worker_id: str
     log: Any
     extra: dict[str, Any] = field(default_factory=dict)
+    lease_lost: threading.Event = field(default_factory=threading.Event)  # set by the heartbeat
 
     def session(self) -> Session:
         return Session(self.engine, expire_on_commit=False)
+
+    def fence(self, s: Session | Connection) -> None:
+        """First statement of every transaction that writes this job's results (see queue.fence)."""
+        q.fence(s.connection() if isinstance(s, Session) else s, self.job)
+
+    def check_lease(self) -> None:
+        """Cheap early exit between expensive stages once the heartbeat has noticed the loss."""
+        if self.lease_lost.is_set():
+            raise q.LeaseLost(f"job {self.job['id']} lease lost")
 
 
 Handler = Callable[[JobContext, dict[str, Any]], None]

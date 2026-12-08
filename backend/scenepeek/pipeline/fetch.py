@@ -41,7 +41,10 @@ def fetch_dataset_video(ctx: JobContext, payload: dict) -> None:
         raise q.NonRetryableError(f"unavailable: {str(e)[-200:]}") from e
 
     with ctx.session() as s:
-        dv = s.get(DatasetVideo, payload["dataset_video_id"])
+        ctx.fence(s)
+        dv = s.get(DatasetVideo, payload["dataset_video_id"], with_for_update=True)
+        if dv.video_id is not None:
+            return  # registered by an earlier attempt that finished after this one began
         video = Video(
             title=dv.external_id,
             original_key="",

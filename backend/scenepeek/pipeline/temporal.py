@@ -90,6 +90,7 @@ def encode_temporal(ctx: JobContext, payload: dict) -> None:
             )
         )
     with ctx.session() as s:
+        ctx.fence(s)
         s.execute(
             delete(Embedding).where(
                 Embedding.chunk_id == chunk_id, Embedding.kind == KIND, Embedding.model_key == enc.key

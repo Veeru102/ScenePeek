@@ -1,5 +1,6 @@
 """extract_chunk (cpu queue): sample frames, pick keyframes, upload them + a manifest."""
 
+import shutil
 from datetime import UTC, datetime
 
 from sqlalchemy import select
@@ -43,23 +44,31 @@ def extract_chunk(ctx: JobContext, payload: dict) -> None:
             sampled = [(start + i / settings.frame_sample_fps, p) for i, p in enumerate(sampled_paths)]
             kept = select_keyframes(sampled)
             refs: list[FrameRef] = []
+            # keep each keyframe where index_chunk looks for it (it used to re-download every one)
+            keep_dir = media.workdir(video_id, f"chunk_{idx}", "keyframes")
             for t, p, h in kept:
                 t_ms = int(round(t * 1000))
                 key = storage.frame_key(video_id, idx, t_ms)
                 storage.upload_file(p, key, "image/jpeg")
+                shutil.copyfile(p, keep_dir / f"{t_ms}.jpg")
                 refs.append(FrameRef(t_ms=t_ms, key=key, phash=h))
+            shutil.rmtree(out_dir, ignore_errors=True)  # the other 1 fps samples are not needed again
             storage.upload_bytes(dump_manifest(refs), manifest_key(video_id, idx), "application/json")
             ctx.log.info("keyframes", sampled=len(sampled), kept=len(refs))
             with ctx.session() as s:
+                ctx.fence(s)
                 c = s.get(VideoChunk, chunk_id)
                 c.extracted_at = datetime.now(UTC)
                 c.stage = "queued:index"
                 s.commit()
+    except q.LeaseLost:
+        raise
     except Exception as e:
         _record_chunk_error(ctx, chunk_id, e)
         raise
 
     with ctx.session() as s:
+        ctx.fence(s)
         q.enqueue_sync(
             s.connection(),
             "index_chunk",

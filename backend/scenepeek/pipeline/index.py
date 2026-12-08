@@ -48,12 +48,15 @@ def index_chunk(ctx: JobContext, payload: dict) -> None:
 
     try:
         _index(ctx, video_id, idx, chunk_id, start, end, settings)
+    except q.LeaseLost:
+        raise  # another attempt owns the chunk now: leave its state alone
     except Exception as e:
         record_chunk_error(ctx, chunk_id, e)
         raise
 
 
 def _set_stage(ctx: JobContext, chunk_id, stage: str) -> None:
+    ctx.check_lease()
     with ctx.session() as s:
         s.get(VideoChunk, chunk_id).stage = stage
         s.commit()
@@ -193,6 +196,10 @@ def _index(ctx, video_id: str, idx: int, chunk_id, start: float, end: float, set
     _set_stage(ctx, chunk_id, "write")
     keys = versions.model_keys()
     with ctx.session() as s:
+        # Fenced: the lease check and the writes commit atomically, so a worker that stalled past its
+        # lease (and was reaped while another attempt took over) cannot replace that attempt's rows.
+        ctx.fence(s)
+        s.execute(select(VideoChunk.id).where(VideoChunk.id == chunk_id).with_for_update())
         versions.register(s, keys)
         s.execute(delete(Segment).where(Segment.chunk_id == chunk_id))
         s.execute(delete(Utterance).where(Utterance.chunk_id == chunk_id))
@@ -260,12 +267,13 @@ def _index(ctx, video_id: str, idx: int, chunk_id, start: float, end: float, set
             if video.upload_completed_at:
                 TIME_TO_FIRST_SEARCHABLE.observe((now - video.upload_completed_at).total_seconds())
         INDEXED_VIDEO_SECONDS.inc(end - start)
-        s.commit()
-        finalize_if_complete(s, video)
         if settings.temporal_enabled:
             from scenepeek.pipeline.temporal import enqueue_for_chunk
 
             enqueue_for_chunk(s.connection(), video_id, idx, video.priority_band)
+        s.commit()
+        # separate transaction: it must see chunks other workers committed concurrently
+        finalize_if_complete(s, video)
         s.commit()
     ctx.log.info("chunk indexed", segments=len(drafts), frames=len(flat))
 
@@ -291,7 +299,13 @@ def _merge_ocr(texts: list[str]) -> str:
 
 
 def finalize_if_complete(s: Session, video: Video) -> None:
-    """Once every chunk is terminal, flip the video to ready/failed and queue the timeline."""
+    """Once every chunk is terminal, flip the video to ready/failed and queue the timeline.
+
+    Two workers finishing the last two chunks both get here; the video row lock serialises them and
+    the refreshed status makes the second a no-op (it used to enqueue a second timeline job)."""
+    video = s.execute(
+        select(Video).where(Video.id == video.id).with_for_update().execution_options(populate_existing=True)
+    ).scalar_one()
     counts = dict(
         s.execute(
             select(VideoChunk.status, func.count())
@@ -321,7 +335,7 @@ def finalize_if_complete(s: Session, video: Video) -> None:
             s.connection(),
             "build_timeline",
             {"video_id": str(video.id)},
-            idempotency_key=f"timeline:{video.id}:{int(now.timestamp())}",
+            idempotency_key=f"timeline:{video.id}:{now.isoformat()}",
             queue="ml",
             priority=video.priority_band + 5,
             video_id=video.id,
@@ -343,6 +357,10 @@ def record_chunk_error(ctx: JobContext, chunk_id, e: Exception) -> None:
     job = ctx.job
     final = isinstance(e, q.NonRetryableError) or job["attempts"] >= job["max_attempts"]
     with ctx.session() as s:
+        try:
+            ctx.fence(s)
+        except q.LeaseLost:
+            return  # a newer attempt owns the chunk; its state is not ours to change
         c = s.get(VideoChunk, chunk_id)
         if final:
             fail_chunk(s, c, f"{type(e).__name__}: {e}")

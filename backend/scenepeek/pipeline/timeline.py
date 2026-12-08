@@ -189,6 +189,7 @@ def build_timeline(ctx: JobContext, payload: dict) -> None:
             b.start_s = a.end_s
 
     with ctx.session() as s:
+        ctx.fence(s)
         s.execute(delete(Topic).where(Topic.video_id == video_id))
         s.add_all(topics)
         s.commit()

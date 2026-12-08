@@ -64,6 +64,7 @@ def probe_video(ctx: JobContext, payload: dict) -> None:
 
     windows = plan_chunks(info.duration_s, settings.chunk_seconds)
     with ctx.session() as s:
+        ctx.fence(s)
         video = s.get(Video, video_id)
         video.duration_s = info.duration_s
         video.width, video.height, video.fps, video.codec = info.width, info.height, info.fps, info.vcodec
