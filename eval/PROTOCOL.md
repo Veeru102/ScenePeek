@@ -59,6 +59,37 @@ Every report from 2026-09 is archived in `eval/results/historical/`: a tarball p
 - provenance
 - the index rebuild
 
+## Pre-registrations
+
+The held-out set supports a few pre-registered unsealings, each logged below. It does not support iteration. The analysis code for each is committed together with its entry, and it does not change afterwards.
+
+### Pre-registration 1 (2026-12-07): dense per-second frame localisation
+
+Written before any held-out clip was fetched. Results of the method are known on dev only: dev mAP 0.352 vs 0.054 (`eval/results/phase1/`).
+
+- **Data:**
+  - Every `qvh_val_heldout` query whose clip could be fetched and indexed.
+  - Clips that are unavailable are excluded from both arms, and their count is reported.
+  - Held-out clips are fetched and indexed by the standard pipeline at the commit of this entry (default settings).
+- **Arm A (system):** `scenepeek eval run -c eval/experiments/qvh_val_heldout.yaml --unseal-heldout`, the default `SearchConfig`, video scope.
+- **Arm B (dense peak-span):** `scripts/phase1_dense_siglip.py --subset heldout --unseal-heldout`, method `peak-span/d=0.5`, unchanged from dev:
+  - SigLIP image embeddings of 1 fps frames of the whole clip (480 px), dot product with the SigLIP text embedding of the query;
+  - Gaussian smoothing with σ = 1 s (7 taps);
+  - a span is grown around every local maximum while the curve stays ≥ peak − 0.5·(peak − median);
+  - spans are ranked by mean-inside minus mean-outside similarity, NMS at IoU 0.7, top 10.
+  - δ = 0.5 was the best of three pre-declared values on dev; the other two were within 0.015 R1@0.5.
+- **Analysis:** `scripts/heldout_prereg1.py`, paired by query id.
+  - Primary: Δ mAP (B − A). Secondary: Δ R1@0.5 and Δ R1@0.7.
+  - Paired bootstrap, 10k resamples, seed 0, with Holm over the three.
+- **Success criterion:** Δ mAP > 0 with Holm-adjusted p < 0.05.
+  - If it holds, B's method becomes the within-video localiser of the search pipeline. Its integrated implementation must then reproduce B's dev numbers within ±0.01 mAP before replacing the segment spans.
+  - If it fails, B is not integrated on this evidence.
+- **Descriptive only (no claims):**
+  - the other variants of the dense grid;
+  - the system baselines (random, whole clip, segment oracle, BM25);
+  - the dev → held-out change for B (generalisation gap).
+- **One run.** The results are committed whatever they are.
+
 ## Held-out unsealing log
 
 | date | spec(s) | pre-registered comparison | result file |

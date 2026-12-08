@@ -9,10 +9,12 @@ curve-based span extractor. Zero-shot, no training; every variant in the pre-dec
 reported (no selection on dev), and paired-bootstrap deltas vs the current-layout analogue are
 Holm-corrected.
 
-    backend/.venv/bin/python scripts/phase1_dense_siglip.py
-    -> eval/results/phase1/dense_siglip.json (+ per-clip embeddings cached under the media cache)
+    backend/.venv/bin/python scripts/phase1_dense_siglip.py [--subset heldout --unseal-heldout]
+    -> eval/results/phase1/dense_siglip.json, or eval/results/heldout/dense_siglip_heldout.json
+       (+ per-clip embeddings cached under the media cache)
 """
 
+import argparse
 import json
 import statistics
 import sys
@@ -27,6 +29,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 from PIL import Image
 from scenepeek.core import storage
 from scenepeek.core.config import get_settings
+from scenepeek.eval import provenance
 from scenepeek.eval.metrics import Range, mean_ap, recall_at_iou
 from scenepeek.eval.report import holm, paired_bootstrap_test
 from scenepeek.pipeline import media
@@ -135,22 +138,39 @@ def clip_embeddings(vid: str, video_id: str, cache: Path) -> tuple[np.ndarray, f
     return emb, dt
 
 
+SUBSETS = {
+    "dev": "eval/subsets/qvh_val_150.txt",
+    "heldout": "eval/subsets/qvh_val_heldout_150.txt",
+}
+
+
 def main() -> None:
     from scenepeek.ml import siglip
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--subset", choices=sorted(SUBSETS), default="dev")
+    ap.add_argument(
+        "--unseal-heldout", action="store_true", help="pre-registered runs only"
+    )
+    args = ap.parse_args()
+    if args.subset == "heldout" and not args.unseal_heldout:
+        raise SystemExit(
+            "the held-out subset is sealed: pre-register, then pass --unseal-heldout"
+        )
 
     s = get_settings()
     cache = s.cache_dir / "phase1_siglip"
     cache.mkdir(parents=True, exist_ok=True)
-    dev_ids = set((ROOT / "eval/subsets/qvh_val_150.txt").read_text().split())
-    held = set((ROOT / "eval/subsets/qvh_val_heldout_150.txt").read_text().split())
-    rows = [
-        json.loads(x)
-        for x in (ROOT / "data/qvhighlights/highlight_val_release.jsonl")
+    want = set((ROOT / SUBSETS[args.subset]).read_text().split())
+    other = set(
+        (ROOT / SUBSETS["heldout" if args.subset == "dev" else "dev"])
         .read_text()
-        .splitlines()
-    ]
-    rows = [r for r in rows if r["vid"] in dev_ids]
-    assert not any(r["vid"] in held for r in rows)
+        .split()
+    )
+    val = ROOT / "data/qvhighlights/highlight_val_release.jsonl"
+    rows = [json.loads(x) for x in val.read_text().splitlines()]
+    rows = [r for r in rows if r["vid"] in want]
+    assert not any(r["vid"] in other for r in rows)
     eng = create_engine(s.sync_database_url)
     with eng.connect() as c:
         vid_map = dict(
@@ -170,7 +190,7 @@ def main() -> None:
             ).all()
         )
     rows = [r for r in rows if r["vid"] in vid_map]
-    print(f"{len(rows)} dev queries with an indexed clip")
+    print(f"{len(rows)} {args.subset} queries with an indexed clip")
 
     methods = [f"{lay}/{sc}" for lay in LAYOUTS for sc in SCORERS] + [
         f"peak-span/d={d}" for d in SPAN_DELTAS
@@ -195,6 +215,8 @@ def main() -> None:
             per_q[f"peak-span/d={d}"].append(_metrics(peak_spans(sim, d), gt))
 
     out = {
+        "subset": args.subset,
+        "git": provenance.git_state(),
         "n_queries": len(rows),
         "frames_per_clip_dense": statistics.mean(n_frames),
         "frames_per_clip_indexed": statistics.mean(
@@ -221,7 +243,16 @@ def main() -> None:
         {"method": m, "metric": k, "delta": mean, "ci": [lo, hi], "p": p, "p_holm": pa}
         for (m, k, mean, lo, hi, p), pa in zip(tests, adj, strict=True)
     ]
-    dest = ROOT / "eval/results/phase1/dense_siglip.json"
+    out["per_query"] = {
+        m: {str(r["qid"]): x for r, x in zip(rows, per_q[m], strict=True)}
+        for m in methods
+    }
+    dest = ROOT / (
+        "eval/results/phase1/dense_siglip.json"
+        if args.subset == "dev"
+        else "eval/results/heldout/dense_siglip_heldout.json"
+    )
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=1))
     print(f"\n{'method':<28} R1@0.5  R1@0.7  mAP    mean span (s)")
     for m, a in out["methods"].items():
