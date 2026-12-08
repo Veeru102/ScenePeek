@@ -104,12 +104,12 @@ def _delta(metric: str, base_q: dict, q_rows: list[dict]) -> tuple | None:
     return (*paired_bootstrap_test([a - b for a, b in pairs]), len(pairs))
 
 
-def _delta_line(name: str, metric: str, base_q: dict, q_rows: list[dict]) -> str | None:
+def _delta_line(name: str, metric: str, base_q: dict, q_rows: list[dict], mark: bool = True) -> str | None:
     d = _delta(metric, base_q, q_rows)
     if d is None:
         return None
     mean, lo, hi, _p, n = d
-    sig = " *" if (lo > 0 or hi < 0) else ""
+    sig = " *" if mark and (lo > 0 or hi < 0) else ""
     return f"  {name:>20}  Δ{metric} {mean:+.3f}  [95% CI {lo:+.3f}, {hi:+.3f}]  n={n}{sig}"
 
 
@@ -164,6 +164,8 @@ def compare_reports(paths: list[str], force: bool = False) -> None:
         )
 
     modalities = sorted({m for r in reports for m in r.get("by_modality", {})})
+    if modalities:
+        print("\nPer-group deltas below are exploratory: unadjusted 95% CIs, no significance claimed.")
     for m in modalities:
         print(f"\n### {m}\n")
         print("| config | " + " | ".join(cmp_cols) + " |")
@@ -173,7 +175,7 @@ def compare_reports(paths: list[str], force: bool = False) -> None:
             print(f"| {r['name']} | " + " | ".join(_fmt(agg.get(c, "")) for c in cmp_cols) + " |")
         for r in reports[1:]:
             rows = [q for q in r["queries"] if q["modality"] == m]
-            line = _delta_line(r["name"], "mrr", base_q, rows)
+            line = _delta_line(r["name"], "mrr", base_q, rows, mark=False)
             if line:
                 print(line)
 
