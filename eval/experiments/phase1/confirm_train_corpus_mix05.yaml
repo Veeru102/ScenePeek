@@ -1,0 +1,23 @@
+dataset: qvhighlights
+split: train
+scope: corpus
+limit: 10
+tolerance_s: 3.0
+subset:
+  videos_file: eval/subsets/qvh_train_250.txt
+corpus:
+- dataset: qvhighlights
+  split: train
+- dataset: qvhighlights
+  split: val
+  videos_file: eval/subsets/qvh_val_150.txt
+- dataset: scenepeek_human
+role: train
+name: confirm_train_corpus_mix05
+search:
+  localizer: dense
+  rerank: false
+  lanes:
+    dense: 0.8
+  localize_order: interleave
+  localize_mix: 0.5
