@@ -123,3 +123,33 @@ def test_visual_lane_pools_enough_frames(engine, test_db_url):
     assert len(unfiltered) == 100
     assert len(filtered) == SEGS_PER_VIDEO
     assert len({c.segment_id for c in unfiltered}) == 100
+
+
+def test_ocr_lane_uses_trigram_index_and_matches_noisy_text(engine, test_db_url):
+    vids = _seed(engine)
+    with Session(engine) as s:
+        segs = s.query(Segment).filter(Segment.video_id == vids[0]).order_by(Segment.index).limit(3).all()
+        segs[0].ocr_text = "Gradiant Descnet on convex losses"  # noisy OCR of the target phrase
+        segs[1].ocr_text = "gradient descent"
+        segs[2].ocr_text = "unrelated slide title"
+        s.commit()
+        want = {segs[0].id, segs[1].id}
+
+    async def lane(s):
+        plan = "\n".join(
+            r[0]
+            for r in await s.execute(
+                text("EXPLAIN SELECT id FROM segments s WHERE s.ocr_text <> '' AND :raw <% s.ocr_text"),
+                {"raw": "gradient descent"},
+            )
+        )
+        hits = await cand.by_ocr(s, "gradient descent", ["gradient", "descent"], [], 10, trgm_threshold=0.45)
+        strict = await cand.by_ocr(
+            s, "gradient descent", ["gradient", "descent"], [], 10, trgm_threshold=0.99
+        )
+        return plan, hits, strict
+
+    plan, hits, strict = _run(test_db_url, lane)
+    assert "ix_segments_ocr_trgm" in plan
+    assert {c.segment_id for c in hits} == want  # the noisy line is found by similarity
+    assert {c.segment_id for c in strict} == {segs[1].id}  # threshold is honoured (FTS still matches)

@@ -125,15 +125,23 @@ async def by_ocr(
     video_ids=None,
     trgm_threshold: float | None = None,
 ) -> list[Cand]:
-    """FTS on the 'simple' config plus trigram word-similarity so noisy OCR still matches."""
+    """FTS on the 'simple' config plus trigram word-similarity so noisy OCR still matches.
+
+    The trigram test is the `<%` operator (word_similarity >= pg_trgm.word_similarity_threshold),
+    not `word_similarity(...) > t`: only the operator can use the GIN trigram index, the function
+    call forced a scan of every segment with OCR text."""
     if not ocr_q.strip():
         return []
+    trgm = get_settings().ocr_trgm_threshold if trgm_threshold is None else trgm_threshold
+    await s.execute(
+        text("SELECT set_config('pg_trgm.word_similarity_threshold', :t, true)"), {"t": str(float(trgm))}
+    )
     sql = text(
         f"""
         SELECT s.id,
                GREATEST(ts_rank_cd(s.ocr_tsv, q, 32), word_similarity(:raw, s.ocr_text)) AS score
         FROM segments s, websearch_to_tsquery('simple', :q) q
-        WHERE s.ocr_text <> '' AND (s.ocr_tsv @@ q OR word_similarity(:raw, s.ocr_text) > :trgm)
+        WHERE s.ocr_text <> '' AND (s.ocr_tsv @@ q OR :raw <% s.ocr_text)
               {_filter(video_ids, "s")}
         ORDER BY score DESC
         LIMIT :k
@@ -141,13 +149,7 @@ async def by_ocr(
     )
     rows = await s.execute(
         sql,
-        {
-            "q": _websearch(terms, phrases) or ocr_q,
-            "raw": ocr_q.lower(),
-            "trgm": get_settings().ocr_trgm_threshold if trgm_threshold is None else trgm_threshold,
-            "k": k,
-            "vids": video_ids,
-        },
+        {"q": _websearch(terms, phrases) or ocr_q, "raw": ocr_q.lower(), "k": k, "vids": video_ids},
     )
     return [Cand(r[0], float(r[1])) for r in rows]
 

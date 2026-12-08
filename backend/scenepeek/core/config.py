@@ -56,7 +56,10 @@ class Settings(BaseSettings):
     reranker_model: str = "BAAI/bge-reranker-base"
     ocr_enabled: bool = True
     ocr_min_conf: float = 0.5  # RapidOCR line confidence below which text is dropped at index time
-    captions_enabled: bool = True
+    # BLIP captions and X-CLIP windows both rank at weight 0 (measured non-improving), so they are not
+    # computed at index time by default; `scenepeek reindex-captions` / `scenepeek backfill temporal`
+    # produce them on demand for an experiment that needs them.
+    captions_enabled: bool = False
     caption_model: str = "Salesforce/blip-image-captioning-base"
     caption_max_tokens: int = 30
     caption_in_rerank_passage: bool = False
@@ -81,8 +84,8 @@ class Settings(BaseSettings):
     # captions are indexed (filmstrip / explain panel) but 0 here: BLIP-base captions measured
     # slightly negative for ranking on hand-written queries; raise once a stronger captioner lands
     weight_caption: float = 0.0
-    # temporal (multi-frame) lane: indexed for every chunk, but 0 in ranking until measured
-    temporal_enabled: bool = True
+    # temporal (multi-frame) lane: 0 in ranking (measured null as configured); opt-in indexing
+    temporal_enabled: bool = False
     weight_temporal: float = 0.0
     temporal_model: str = "microsoft/xclip-base-patch32"
     temporal_window_s: float = 8.0
