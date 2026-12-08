@@ -10,6 +10,8 @@ import yaml
 
 from scenepeek.datasets.base import QuerySpec, Unavailable, VideoSpec
 
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 
 class LocalYaml:
     version = "yaml"
@@ -44,7 +46,10 @@ class LocalYaml:
             )
 
     def fetch(self, video: VideoSpec, dest: Path) -> None:
+        # paths in the YAML are repo-relative; workers run from backend/, so resolve explicitly
         src = video.meta.get("file")
+        if src and not Path(src).is_absolute():
+            src = str(REPO_ROOT / src)
         if not src or not Path(src).exists():
             raise Unavailable(f"local file missing: {src}")
         shutil.copyfile(src, dest)
