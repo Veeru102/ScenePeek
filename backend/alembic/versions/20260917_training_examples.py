@@ -1,15 +1,13 @@
-"""hard-negative training examples
+"""hard-negative training examples (folded into the frozen 0001 baseline)
 
 Revision ID: 0006
 Revises: 0005
 Create Date: 2026-09-17
-"""
-from typing import Sequence, Union
 
-from alembic import op
-import sqlalchemy as sa
-from scenepeek.core.db import Base
-import scenepeek.models  # noqa: F401
+Kept as an empty step so databases already stamped at this revision upgrade cleanly.
+"""
+
+from typing import Sequence, Union
 
 revision: str = "0006"
 down_revision: Union[str, None] = "0005"
@@ -18,9 +16,8 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    if "training_examples" not in sa.inspect(op.get_bind()).get_table_names():
-        Base.metadata.create_all(op.get_bind(), tables=[Base.metadata.tables["training_examples"]])
+    pass
 
 
 def downgrade() -> None:
-    op.drop_table("training_examples")
+    pass

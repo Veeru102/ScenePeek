@@ -11,7 +11,10 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-config.set_main_option("sqlalchemy.url", get_settings().sync_database_url)
+# tests (and tooling) can point a migration run at another database via config.attributes
+config.set_main_option(
+    "sqlalchemy.url", config.attributes.get("database_url") or get_settings().sync_database_url
+)
 target_metadata = Base.metadata
 
 
