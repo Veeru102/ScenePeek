@@ -181,10 +181,19 @@ def eval_list(limit: int = typer.Option(20)):
 
 
 @eval_app.command("compare")
-def eval_compare(reports: list[str]):
-    from scenepeek.eval.report import compare_reports
+def eval_compare(
+    reports: list[str],
+    force: bool = typer.Option(False, help="Print deltas even for pairs that are not comparable"),
+):
+    """Paired comparison against the first report. Refuses pairs whose dataset, indexed content or
+    metric definitions differ (or that lack provenance) unless --force."""
+    from scenepeek.eval.report import NotComparable, compare_reports
 
-    compare_reports(reports)
+    try:
+        compare_reports(reports, force=force)
+    except NotComparable as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(2) from e
 
 
 @eval_app.command("real-scan")

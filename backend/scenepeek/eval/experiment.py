@@ -23,6 +23,7 @@ from scenepeek.core.db import get_sessionmaker
 from scenepeek.core.logging import get_logger
 from scenepeek.datasets.importer import get_or_create_dataset
 from scenepeek.datasets.registry import get_adapter
+from scenepeek.eval import provenance
 from scenepeek.eval.metrics import (
     Range,
     hit_at,
@@ -131,13 +132,18 @@ def load_queries(s: Session, spec: ExperimentSpec) -> tuple[list[_Q], list[uuid.
     return qs, vids, ds.id
 
 
+def _key_of(vids: list[uuid.UUID]) -> dict[str, str]:
+    with _sync_session() as s:
+        return {
+            str(dv.video_id): dv.external_id
+            for dv in s.scalars(select(DatasetVideo).where(DatasetVideo.video_id.in_(vids)))
+        }
+
+
 async def _evaluate(
     qs: list[_Q], vids: list[uuid.UUID], spec: ExperimentSpec, cfg: SearchConfig
 ) -> list[dict]:
-    key_of = {}
-    with _sync_session() as s:
-        for dv in s.scalars(select(DatasetVideo).where(DatasetVideo.video_id.in_(vids))):
-            key_of[str(dv.video_id)] = dv.external_id
+    key_of = _key_of(vids)
     rows = []
     async with get_sessionmaker()() as s:
         await search(s, "warm up the models", SearchOptions(limit=1, config=cfg))
@@ -170,6 +176,11 @@ async def _evaluate(
                 "n_relevant": n,
                 "latency_ms": round(ms, 1),
                 "lanes_run": res.lanes_run,
+                # candidates each lane returned (B1: vector lanes used to cap at ef_search=40)
+                "lane_sizes": {
+                    lane: len(hs) for lane, hs in (res.lanes or {}).items() if lane in res.lanes_run
+                },
+                "plan_source": res.plan.source,  # heuristic | llm: who wrote the sub-queries
                 "cues": res.plan.cues,
                 "lanes": attribution["lanes"],
                 "lane_ceiling": attribution["ceiling"],
@@ -257,6 +268,12 @@ def run(spec: ExperimentSpec, output: str | None = None, reports_dir: Path | Non
 
     prev = apply_overrides(spec.settings)
     try:
+        from scenepeek.ml import llm
+
+        effective = {"llm_enabled": llm.enabled()}
+        if effective["llm_enabled"] and not spec.settings.get("ollama_enabled"):
+            # a live Ollama server must never silently rewrite an evaluation's queries
+            raise RuntimeError("LLM query rewriting is active but this spec did not ask for it")
         rows = asyncio.run(_evaluate(qs, vids, spec, cfg))
     except BaseException:
         with _sync_session() as s:
@@ -267,6 +284,12 @@ def run(spec: ExperimentSpec, output: str | None = None, reports_dir: Path | Non
     finally:
         apply_overrides(prev)
 
+    sources = {r["plan_source"] for r in rows}
+    if not effective["llm_enabled"] and sources != {"heuristic"}:
+        raise RuntimeError(f"unexpected plan sources {sources} with the LLM disabled")
+    effective["plan_sources"] = sorted(sources)
+    with _sync_session() as s:
+        prov = provenance.collect(s, qs, vids, _key_of(vids), effective)
     overall = aggregate(rows)
     groups = {
         g: aggregate([r for r in rows if r[spec.group_by] == g])
@@ -279,7 +302,12 @@ def run(spec: ExperimentSpec, output: str | None = None, reports_dir: Path | Non
                 dataset_query_id=uuid.UUID(r["query_id"]),
                 query_key=r["id"],
                 metrics={k: r[k] for k in OVERLAP_KEYS + TEMPORAL_KEYS},
-                lanes={"attribution": r["lanes"], "run": r["lanes_run"], "unique": r["unique_lane"]},
+                lanes={
+                    "attribution": r["lanes"],
+                    "run": r["lanes_run"],
+                    "unique": r["unique_lane"],
+                    "sizes": r["lane_sizes"],
+                },
                 hits=r["hits"],
                 latency_ms=r["latency_ms"],
             )
@@ -287,6 +315,7 @@ def run(spec: ExperimentSpec, output: str | None = None, reports_dir: Path | Non
         )
         e = s.get(Experiment, exp_id)
         e.metrics, e.by_group, e.n_queries = overall, groups, len(rows)
+        e.config = {**e.config, "provenance": prov}
         e.status, e.finished_at = ExperimentStatus.DONE, datetime.now(UTC)
         s.commit()
 
@@ -298,6 +327,7 @@ def run(spec: ExperimentSpec, output: str | None = None, reports_dir: Path | Non
         "scope": spec.scope,
         "code_sha": _code_sha(),
         "ran_at": datetime.now(UTC).isoformat(),
+        "provenance": prov,
         "overall": overall,
         "by_modality": groups,
         "queries": rows,

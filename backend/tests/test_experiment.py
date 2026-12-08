@@ -6,6 +6,7 @@ import uuid
 from contextlib import asynccontextmanager
 from types import SimpleNamespace
 
+import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -57,14 +58,14 @@ def _fake_search(video_ids_by_key):
             hits=hits,
             lanes=lanes,
             lanes_run=["text", "visual"],
-            plan=SimpleNamespace(cues=[]),
+            plan=SimpleNamespace(cues=[], source="heuristic"),
             config=opts.config,
         )
 
     return search
 
 
-def test_run_records_experiment_and_results(engine, tmp_path, monkeypatch):
+def _setup_unit_dataset(engine, tmp_path, monkeypatch):
     (tmp_path / "ds.yaml").write_text(YAML)
     adapter = LocalYaml("unit_yaml", "ds.yaml")
     monkeypatch.setitem(
@@ -88,6 +89,11 @@ def test_run_records_experiment_and_results(engine, tmp_path, monkeypatch):
     monkeypatch.setattr(ex, "get_sessionmaker", lambda: _fake_session)
     monkeypatch.setattr(ex, "search", _fake_search(ids))
 
+    return ids
+
+
+def test_run_records_experiment_and_results(engine, tmp_path, monkeypatch):
+    _setup_unit_dataset(engine, tmp_path, monkeypatch)
     spec = ex.ExperimentSpec(
         name="unit", dataset="unit_yaml", scope="dataset", search={"lanes": {"ocr": 0.0}}
     )
@@ -109,4 +115,24 @@ def test_run_records_experiment_and_results(engine, tmp_path, monkeypatch):
         assert {r.query_key for r in rows} == {"q1", "q2"}
         assert all(r.dataset_query_id is not None for r in rows)
         assert rows[0].lanes["run"] == ["text", "visual"]
+        assert e.config["provenance"] == report["provenance"]
         assert all("segment_id" in h and "score" in h for r in rows for h in r.hits)
+
+    prov = report["provenance"]
+    assert prov["metric_version"] == 2
+    assert prov["effective"] == {"llm_enabled": False, "plan_sources": ["heuristic"]}
+    assert prov["git"]["sha"] and len(prov["dataset_fingerprint"]) == 16 and prov["index"]["videos"] == 0
+    assert prov["database"]["pgvector"]
+    assert all(q["plan_source"] == "heuristic" and q["lane_sizes"]["text"] == 1 for q in report["queries"])
+
+
+def test_run_refuses_unrequested_llm_rewriting(engine, tmp_path, monkeypatch):
+    """A running Ollama server must not silently change what an evaluation measures."""
+    import scenepeek.ml.llm as llm
+
+    _setup_unit_dataset(engine, tmp_path, monkeypatch)
+    monkeypatch.setattr(llm, "enabled", lambda: True)
+    with pytest.raises(RuntimeError, match="did not ask for it"):
+        ex.run(ex.ExperimentSpec(name="llm", dataset="unit_yaml", scope="dataset"), reports_dir=tmp_path)
+    with Session(engine) as s:
+        assert s.scalar(select(Experiment).where(Experiment.name == "llm")).status == "failed"
