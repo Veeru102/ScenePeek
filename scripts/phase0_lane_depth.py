@@ -11,6 +11,7 @@ It reports the rows returned and recall@{10,k} against exact, and saves the plan
 """
 
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -23,6 +24,7 @@ from scenepeek.ml import siglip, text_embed
 from sqlalchemy import text
 
 K = 200
+UNFILTERED = "--unfiltered" in sys.argv
 TEXT = """SELECT s.id FROM segments s WHERE s.text_embedding IS NOT NULL {f}
           ORDER BY s.text_embedding <=> CAST(:q AS vector) LIMIT :k"""
 VISUAL = """SELECT f.segment_id FROM (SELECT segment_id, visual_embedding FROM frames
@@ -55,7 +57,11 @@ def lane(s, sql: str, q, vids, setting: str, rows: int) -> tuple[list, str]:
     plan = "\n".join(r[0] for r in s.execute(text("EXPLAIN " + stmt), params))
     ids = [r[0] for r in s.execute(text(stmt), params)]
     s.rollback()
-    return ids, ("hnsw" if "ix_" in plan and "Index Scan" in plan else "seq")
+    return ids, (
+        "hnsw"
+        if re.search(r"Index Scan using ix_\w+_(text|visual)_embedding", plan)
+        else "exact"
+    )
 
 
 def main(spec_path: str) -> None:
@@ -66,7 +72,12 @@ def main(spec_path: str) -> None:
         by_key = {v: k for k, v in key_of.items()}
         res = {"text": [], "visual": []}
         for q in qs:
-            scope = [by_key[q.video_key]] if spec.scope == "video" else list(vids)
+            if (
+                UNFILTERED
+            ):  # whole-library search: no video filter, the case B1 is about
+                scope = None
+            else:
+                scope = [by_key[q.video_key]] if spec.scope == "video" else list(vids)
             for name, sql, emb, rows in (
                 ("text", TEXT, text_embed.embed_query(q.text), K),
                 ("visual", VISUAL, siglip.embed_text(q.text), K * 3),
@@ -105,7 +116,10 @@ def main(spec_path: str) -> None:
         "summary": summary,
         "per_query": res,
     }
-    dest = ROOT / f"eval/results/phase0/lane_depth_{spec.name}.json"
+    dest = (
+        ROOT
+        / f"eval/results/phase0/lane_depth_{spec.name}{'_unfiltered' if UNFILTERED else ''}.json"
+    )
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=1))
     print(json.dumps(summary, indent=1))
