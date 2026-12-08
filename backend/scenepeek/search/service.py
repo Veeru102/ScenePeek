@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 import numpy as np
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from scenepeek.core.db import get_sessionmaker
@@ -125,7 +125,11 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
     on = {m: p.weights.get(m, 0.0) > 0 for m in ("text", "visual", "lexical", "ocr", "caption", "temporal")}
 
     t0 = time.perf_counter()
-    qv = await _infer(_encode, p, on, cfg.models.get("temporal"))
+    enc = dict(on)
+    if cfg.localizer == "dense":
+        enc["visual"] = True
+        enc["text"] = enc["text"] or cfg.localize_evidence.get("text", 0.0) > 0
+    qv = await _infer(_encode, p, enc, cfg.models.get("temporal"))
     timings["encode"] = (time.perf_counter() - t0) * 1000
 
     k = cfg.candidates
@@ -201,6 +205,12 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
             span = f.spans["temporal"]
         hits.append(Hit(f.segment_id, seg.video_id, span[0], span[1], scored[f.segment_id]))
     hits.sort(key=lambda h: h.score, reverse=True)
+    if cfg.localizer == "dense":
+        t0 = time.perf_counter()
+        out = await _localized(s, hits, seg_rows, videos, qv, cfg, opts, rr)
+        timings["localize"] = (time.perf_counter() - t0) * 1000
+        lanes = await _lane_lists(s, fused, lists.keys()) if opts.debug else None
+        return SearchResult(p, out, _finish(timings, t_all), total, lanes, config=cfg, lanes_run=lanes_run)
     cap = None if (vids and len(vids) == 1) else cfg.max_hits_per_video
     kept = suppress(hits, cfg.dedup_window_s, cap)[: opts.limit]
     timings["dedup"] = (time.perf_counter() - t0) * 1000
@@ -215,6 +225,98 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
         out.append(ResultHit(seg, videos[seg.video_id], h.start_s, h.end_s, round(h.score, 4), signals))
     lanes = await _lane_lists(s, fused, lists.keys()) if opts.debug else None
     return SearchResult(p, out, _finish(timings, t_all), total, lanes, config=cfg, lanes_run=lanes_run)
+
+
+def _vec(v: np.ndarray) -> str:
+    return "[" + ",".join(f"{x:.6f}" for x in v) + "]"
+
+
+def _paint(ts: np.ndarray, spans: list[tuple[float, float, float]], fill: float) -> np.ndarray:
+    """Piecewise-constant per-second curve from (start, end, value) intervals (best value wins)."""
+    out = np.full(ts.size, fill, dtype=np.float32)
+    for a, b, v in spans:
+        m = (ts >= a - 1e-6) & (ts < b)
+        out[m] = np.maximum(out[m], v)
+    return out
+
+
+async def _localized(s, hits, seg_rows, videos, qv, cfg: SearchConfig, opts: SearchOptions, rr) -> list:
+    """Re-localise inside the best videos of the segment ranking (localizer = dense)."""
+    from scenepeek.search.localize import localize
+
+    order: list[uuid.UUID] = []
+    vscore: dict[uuid.UUID, float] = {}
+    for h in hits:
+        if h.video_id not in vscore:
+            order.append(h.video_id)
+            vscore[h.video_id] = h.score
+    order = order[: cfg.localize_videos]
+    if not order:
+        return []
+    rows = (
+        await s.execute(
+            text(
+                "SELECT video_id, t_s, 1 - (embedding <=> CAST(:q AS halfvec)) FROM dense_frames "
+                "WHERE video_id = ANY(:v) ORDER BY video_id, t_s"
+            ),
+            {"q": _vec(qv["visual"]), "v": order},
+        )
+    ).all()
+    curves: dict[uuid.UUID, tuple[list, list]] = {}
+    for vid, t, sim in rows:
+        c = curves.setdefault(vid, ([], []))
+        c[0].append(t)
+        c[1].append(sim)
+    sim_sql = "1 - (text_embedding <=> CAST(:q AS vector))" if "text" in qv else "NULL"
+    segs = (
+        await s.execute(
+            text(f"SELECT id, video_id, start_s, end_s, {sim_sql} FROM segments WHERE video_id = ANY(:v)"),
+            {"q": _vec(qv["text"]), "v": order} if "text" in qv else {"v": order},
+        )
+    ).all()
+    by_video: dict[uuid.UUID, list] = {}
+    for row in segs:
+        by_video.setdefault(row[1], []).append(row)
+
+    single = len(order) == 1
+    per_video = opts.limit if single else cfg.max_hits_per_video
+    vmax, vmin = max(vscore[v] for v in order), min(vscore[v] for v in order)
+    cands = []  # (rank key, video id, start, end, span score)
+    for vid in order:
+        vnorm = 1.0 if vmax - vmin < 1e-9 else (vscore[vid] - vmin) / (vmax - vmin)
+        if vid not in curves:  # not densely indexed: keep its segment hits
+            for h in hits:
+                if h.video_id == vid:
+                    cands.append(((vnorm, h.score), vid, h.start_s, h.end_s, h.score, h.segment_id))
+            continue
+        ts = np.asarray(curves[vid][0], dtype=np.float64)
+        ev = {"visual": np.asarray(curves[vid][1], dtype=np.float32)}
+        vsegs = by_video.get(vid, [])
+        if cfg.localize_evidence.get("text", 0.0) > 0:
+            ev["text"] = _paint(ts, [(a, b, float(v)) for _, _, a, b, v in vsegs if v is not None], 0.0)
+        if cfg.localize_evidence.get("rerank", 0.0) > 0 and rr:
+            vals = [(a, b, rr[i]) for i, _, a, b, _ in vsegs if i in rr]
+            floor = min((v for *_, v in vals), default=0.0)
+            ev["rerank"] = _paint(ts, vals, floor)
+        for sp in localize(ts, ev, cfg.localize_evidence, cfg.span_delta, per_video):
+            cands.append(
+                ((vnorm + cfg.localize_mix * sp.score, sp.score), vid, sp.start_s, sp.end_s, sp.score, None)
+            )
+    cands.sort(key=lambda c: c[0], reverse=True)
+
+    out = []
+    for key, vid, a, b, sc, seg_id in cands[: opts.limit]:
+        if seg_id is None:  # the segment that overlaps the span most carries transcript and thumbnail
+            best = max(by_video.get(vid, []), key=lambda r: min(b, r[3]) - max(a, r[2]), default=None)
+            seg_id = best[0] if best else None
+        seg = seg_rows.get(seg_id) or (await s.get(Segment, seg_id) if seg_id else None)
+        if seg is None:
+            continue
+        video = videos.get(vid) or await s.get(Video, vid)
+        out.append(
+            ResultHit(seg, video, a, b, round(float(key[0]), 4), {"span": round(sc, 4), "video": vscore[vid]})
+        )
+    return out
 
 
 async def _lane_lists(s: AsyncSession, fused: list, lane_names) -> dict[str, list[Hit]]:

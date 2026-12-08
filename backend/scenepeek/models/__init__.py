@@ -1,5 +1,6 @@
 from scenepeek.models.chunk import VideoChunk
 from scenepeek.models.dataset import Dataset, DatasetQuery, DatasetVideo
+from scenepeek.models.dense_frame import DenseFrame
 from scenepeek.models.embedding import Embedding
 from scenepeek.models.experiment import Experiment, ExperimentResult
 from scenepeek.models.frame import Frame
@@ -17,6 +18,7 @@ __all__ = [
     "VideoChunk",
     "Utterance",
     "Segment",
+    "DenseFrame",
     "Frame",
     "Topic",
     "Job",

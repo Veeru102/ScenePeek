@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     frame_sample_fps: float = 1.0
     frame_max_width: int = 480
     keyframes_per_segment: int = 3
+    localizer: str = "segment"  # segment | dense (search/localize.py)
+    dense_frames_enabled: bool = False  # 1 fps SigLIP embeddings for localisation (dense_frames)
 
     # Models
     whisper_model: str = "small.en"

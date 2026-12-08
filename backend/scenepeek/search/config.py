@@ -28,6 +28,13 @@ class SearchConfig:
     dedup_window_s: float = 12.0
     max_hits_per_video: int = 3
     span_mode: str = "segment"  # segment | window (report the temporal lane's best window as the span)
+    # localisation: segment = the retrieved segment is the answer span; dense = re-localise inside
+    # the top videos from per-second evidence curves (search/localize.py, needs dense_frames)
+    localizer: str = "segment"
+    localize_videos: int = 10
+    span_delta: float = 0.5
+    localize_evidence: dict[str, float] = field(default_factory=lambda: {"visual": 1.0})
+    localize_mix: float = 0.0  # cross-video order: video score + mix * span contrast
     models: dict[str, str] = field(default_factory=dict)  # kind -> model key the lanes read
 
     @classmethod
@@ -57,6 +64,7 @@ class SearchConfig:
             dedup_window_s=s.dedup_window_s,
             max_hits_per_video=s.max_hits_per_video,
             span_mode=s.span_mode,
+            localizer=s.localizer,
             models={**model_keys(), "temporal": s.temporal_model},
         )
 

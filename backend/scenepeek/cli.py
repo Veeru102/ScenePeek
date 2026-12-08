@@ -56,6 +56,47 @@ def reindex_captions(
     backfill(video_id=video_id, force=force)
 
 
+@app.command("reindex-dense")
+def reindex_dense(
+    dataset: str = typer.Option(None, help="Only this dataset's indexed videos"),
+    split: str = typer.Option(None, help="...and only this split"),
+    ids_file: str = typer.Option(None, help="...and only these external ids (eval/subsets/*.txt)"),
+    video_id: str = typer.Option(None, help="Only this video"),
+    force: bool = typer.Option(False, help="Re-embed chunks that already have dense rows"),
+):
+    """Backfill per-second SigLIP embeddings (dense_frames) for already-indexed videos, in-process."""
+    import time
+    import uuid as _uuid
+    from pathlib import Path
+
+    from sqlalchemy import select
+
+    from scenepeek.models import Dataset, DatasetVideo, Video
+    from scenepeek.pipeline import dense
+
+    with _sync_session() as s:
+        if video_id:
+            vids = [_uuid.UUID(video_id)]
+        elif dataset:
+            q = (
+                select(DatasetVideo.video_id, DatasetVideo.external_id)
+                .join(Dataset, Dataset.id == DatasetVideo.dataset_id)
+                .where(Dataset.name == dataset, DatasetVideo.video_id.is_not(None))
+            )
+            if split:
+                q = q.where(DatasetVideo.split == split)
+            rows = s.execute(q).all()
+            if ids_file:
+                keep = set(Path(ids_file).read_text().split())
+                rows = [r for r in rows if r[1] in keep]
+            vids = [r[0] for r in rows]
+        else:
+            vids = list(s.scalars(select(Video.id).where(Video.status == "ready")))
+        t0 = time.perf_counter()
+        n = dense.backfill(s, vids, force=force)
+    typer.echo(f"{len(vids)} videos: {n} in {time.perf_counter() - t0:.0f} s")
+
+
 @app.command("backfill")
 def backfill_cmd(
     kind: str = typer.Argument(help="temporal"),

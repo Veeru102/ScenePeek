@@ -22,7 +22,7 @@ from scenepeek.models import DatasetVideo, Frame, Segment, Utterance, Video, Vid
 from scenepeek.models.chunk import ChunkStatus
 from scenepeek.models.dataset import DatasetVideoStatus
 from scenepeek.models.video import VideoStatus
-from scenepeek.pipeline import media
+from scenepeek.pipeline import dense, media
 from scenepeek.pipeline.extract import manifest_key
 from scenepeek.pipeline.frames import FrameRef, load_manifest, pick_distinct
 from scenepeek.pipeline.segment import plan_segments
@@ -153,6 +153,12 @@ def _index(ctx, video_id: str, idx: int, chunk_id, start: float, end: float, set
         images.append(Image.open(p).convert("RGB"))
     vis_vecs = siglip.embed_images(images) if images else []
 
+    # 3a. dense per-second embeddings for localisation
+    dense_ts, dense_vecs = [], None
+    if settings.dense_frames_enabled:
+        _set_stage(ctx, chunk_id, "dense")
+        dense_ts, dense_vecs = dense.embed_span(video_id, idx, start, end)
+
     # 3b. captions: one per distinct keyframe, merged per segment, embedded with bge
     frame_caps: list[str] = [""] * len(flat)
     caption_texts = [""] * len(drafts)
@@ -203,6 +209,8 @@ def _index(ctx, video_id: str, idx: int, chunk_id, start: float, end: float, set
         versions.register(s, keys)
         s.execute(delete(Segment).where(Segment.chunk_id == chunk_id))
         s.execute(delete(Utterance).where(Utterance.chunk_id == chunk_id))
+        if dense_vecs is not None:
+            dense.write(s, video_id, chunk_id, dense_ts, dense_vecs, keys["frame"])
         for u in utterances:
             s.add(
                 Utterance(
