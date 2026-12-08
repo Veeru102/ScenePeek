@@ -1,0 +1,245 @@
+[2m17:14:21[0m [[32m[1minfo     [0m] [1mloading model                 [0m [36mdevice[0m=[35mmps[0m [36mmodel[0m=[35mtext_embed[0m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8155.34it/s]
+[2m17:14:26[0m [[32m[1minfo     [0m] [1mmodel ready                   [0m [36mmodel[0m=[35mtext_embed[0m [36mseconds[0m=[35m5.7[0m
+[2m17:14:27[0m [[32m[1minfo     [0m] [1mloading model                 [0m [36mdevice[0m=[35mmps[0m [36mmodel[0m=[35msiglip_text[0m
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 8318.61it/s]
+[transformers] [1mSiglipTextModel LOAD REPORT[0m from: google/siglip-base-patch16-224
+Key                                                            | Status     |  | 
+---------------------------------------------------------------+------------+--+-
+vision_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+vision_model.head.attention.out_proj.weight                    | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+vision_model.post_layernorm.weight                             | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+logit_bias                                                     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+vision_model.head.attention.in_proj_weight                     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+vision_model.head.mlp.fc2.bias                                 | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+vision_model.head.mlp.fc1.bias                                 | UNEXPECTED |  | 
+vision_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+vision_model.head.mlp.fc1.weight                               | UNEXPECTED |  | 
+vision_model.head.probe                                        | UNEXPECTED |  | 
+vision_model.embeddings.patch_embedding.bias                   | UNEXPECTED |  | 
+vision_model.head.mlp.fc2.weight                               | UNEXPECTED |  | 
+vision_model.head.layernorm.weight                             | UNEXPECTED |  | 
+logit_scale                                                    | UNEXPECTED |  | 
+vision_model.embeddings.patch_embedding.weight                 | UNEXPECTED |  | 
+vision_model.head.layernorm.bias                               | UNEXPECTED |  | 
+vision_model.post_layernorm.bias                               | UNEXPECTED |  | 
+vision_model.head.attention.in_proj_bias                       | UNEXPECTED |  | 
+vision_model.head.attention.out_proj.bias                      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[2m17:14:28[0m [[32m[1minfo     [0m] [1mmodel ready                   [0m [36mmodel[0m=[35msiglip_text[0m [36mseconds[0m=[35m1.2[0m
+[2m17:14:28[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5250[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m241.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:29[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6590[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m334.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:29[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1440[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m149.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:29[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8605[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m139.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:29[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2046[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m157.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:29[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9670[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m176.1[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:30[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5168[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m166.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:30[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1377[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m167.8[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:30[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8927[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m154.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:30[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2411[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m174.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:30[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m532[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m157.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:30[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1555[0m [36mmrr[0m=[35m0.111[0m [36mms[0m=[35m208.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:31[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m10176[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m168.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:31[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4326[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m178.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:31[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7825[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m137.8[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:31[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6083[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m187.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:31[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9660[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m175.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:31[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7578[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m190.6[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:32[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4856[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m179.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:32[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7390[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m270.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:32[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4627[0m [36mmrr[0m=[35m0.143[0m [36mms[0m=[35m158.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:32[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6206[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m211.7[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:32[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5879[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m206.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:33[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2148[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m198.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:33[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6193[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m189.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:33[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8147[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m187.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:33[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4637[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m152.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:33[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9899[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m142.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:34[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9692[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m184.8[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:34[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1859[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m192.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:34[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6065[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m191.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:34[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2202[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m186.7[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:34[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m3100[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m185.1[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:34[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m3992[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m184.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:35[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4985[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m196.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:35[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m918[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m190.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:35[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6418[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m204.1[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:35[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4602[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m301.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:36[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7332[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m154.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:36[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9636[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m175.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:36[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9823[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m200.7[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:36[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4649[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m210.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:36[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1671[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m193.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:37[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5613[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m190.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:37[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5817[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m181.9[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:37[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2988[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m193.5[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:37[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6836[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m189.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:37[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7035[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m176.1[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:37[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m66[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m195.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:38[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9171[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m184.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:38[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7017[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m208.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:38[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m239[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m194.1[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:38[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7835[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m196.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:38[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m3766[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m189.2[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:39[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m237[0m [36mmrr[0m=[35m0.125[0m [36mms[0m=[35m190.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:39[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5266[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m203.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:39[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7691[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m199.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:39[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m722[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m193.7[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:40[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4219[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m316.9[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:40[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8358[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m164.2[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:40[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m3254[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m158.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:40[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2277[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m193.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:40[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8084[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m199.2[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:40[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4673[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m194.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:41[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5286[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m235.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:41[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4066[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m199.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:41[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1689[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m180.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:41[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2257[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m196.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:41[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5709[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m191.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:42[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9266[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m175.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:42[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m510[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m205.4[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:42[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2506[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m201.8[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:42[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9993[0m [36mmrr[0m=[35m0.111[0m [36mms[0m=[35m200.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:43[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5130[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m289.8[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:43[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6807[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m170.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:43[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2589[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m202.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:43[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5838[0m [36mmrr[0m=[35m0.167[0m [36mms[0m=[35m190.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:43[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m3532[0m [36mmrr[0m=[35m0.2[0m [36mms[0m=[35m216.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:44[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m759[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m212.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:44[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m3229[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m207.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:44[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2248[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m218.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:44[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m10117[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m193.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:44[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6815[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m200.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:45[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6700[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m203.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:45[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2205[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m185.9[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:45[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8646[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m191.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:45[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4839[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m200.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:45[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8774[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m198.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:46[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2334[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m192.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:46[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9849[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m208.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:46[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7284[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m200.9[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:46[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4625[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m186.7[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:46[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8663[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m314.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:47[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5802[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m180.3[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:47[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9283[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m186.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:47[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9231[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m192.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:47[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8312[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m193.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:47[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5679[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m202.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:48[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9719[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m200.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:48[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8657[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m189.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:48[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1155[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m204.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:48[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2518[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m213.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:48[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6162[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m197.9[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:49[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8101[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m335.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:49[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8419[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m215.9[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:49[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1436[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m211.3[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:49[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m10082[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m196.4[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:50[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1997[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m209.1[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:50[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4023[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m201.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:50[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m338[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m197.8[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:50[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7451[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m217.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:50[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m934[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m208.4[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:51[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1961[0m [36mmrr[0m=[35m0.2[0m [36mms[0m=[35m308.1[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:51[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m5754[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m177.8[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:51[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8370[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m179.6[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:51[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m3834[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m194.2[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:52[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7836[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m200.2[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:52[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9140[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m195.2[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:52[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m853[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m199.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:52[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7846[0m [36mmrr[0m=[35m0.25[0m [36mms[0m=[35m204.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:52[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6657[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m207.9[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:53[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m6148[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m191.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:53[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8072[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m180.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:53[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m8679[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m201.3[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:53[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9358[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m203.7[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:53[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9820[0m [36mmrr[0m=[35m0.333[0m [36mms[0m=[35m197.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:54[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m2245[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m179.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:54[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m10046[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m193.0[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:54[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m4389[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m199.9[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:54[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m3260[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m188.5[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:54[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m9633[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m377.8[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:55[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m589[0m [36mmrr[0m=[35m1.0[0m [36mms[0m=[35m163.7[0m [36mr1_iou[0m=[35m1.0[0m
+[2m17:14:55[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m7622[0m [36mmrr[0m=[35m0.0[0m [36mms[0m=[35m172.4[0m [36mr1_iou[0m=[35m0.0[0m
+[2m17:14:55[0m [[32m[1minfo     [0m] [1mquery                         [0m [36mid[0m=[35m1875[0m [36mmrr[0m=[35m0.5[0m [36mms[0m=[35m180.2[0m [36mr1_iou[0m=[35m0.0[0m
+
+## heldout_prereg2_b  (134 queries)
+
+| scope | mrr | r1@0.5 | r1@0.7 | r5@0.5 | map@0.5 | map | recall@1 | recall@5 | recall@10 | ndcg@10 | latency_p50_ms | latency_p95_ms | n |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| overall | 0.556 | 0.284 | 0.209 | 0.433 | 0.276 | 0.172 | 0.373 | 0.547 | 0.570 | 0.498 | 194 | 302 | 134 |
+| all | 0.556 | 0.284 | 0.209 | 0.433 | 0.276 | 0.172 | 0.373 | 0.547 | 0.570 | 0.498 | 194 | 302 | 134 |
+
+| lane | hit@10 (alone) | queries only this lane found |
+|---|---|---|
+| caption | 0.000 | 0 |
+| dense | 0.754 | 6 |
+| lexical | 0.104 | 0 |
+| ocr | 0.075 | 0 |
+| temporal | 0.000 | 0 |
+| text | 0.209 | 2 |
+| visual | 0.746 | 5 |
+| any lane (ceiling) | 0.843 | |
+
+Queries with no hit in top 5:
+  - [8605] A lady with white top is talking through the Dior make up she bought.  (first hit: None)  lanes that had it: visual, ocr, dense
+  - [5168] A man in black is speaking to a camera on a moving train.  (first hit: None)  lanes that had it: visual, dense
+  - [2411] A young husky is being brushed then is let outside in the yard to play with ball toys.  (first hit: None)  lanes that had it: visual, dense
+  - [532] Man turns to talk to the camera in a parked car.  (first hit: None)
+  - [1555] The two women are walking outdoors while chatting.  (first hit: 9)  lanes that had it: visual
+  - [10176] A black man in a black top is unloaded a truck and hanging up a banner.  (first hit: None)  lanes that had it: visual, dense
+  - [4326] A girl exploring a hotel room  (first hit: None)  lanes that had it: text, lexical
+  - [4627] Woman in black top stands between a bookcase and a plant.  (first hit: 7)  lanes that had it: visual
+  - [6193] A girl is showing her hotel room  (first hit: None)
+  - [6065] Two guys are competing at table tennis.  (first hit: None)  lanes that had it: visual, ocr, dense
+  - [3992] Hand shows different foods on the table.  (first hit: None)
+  - [4985] A man is describing the gym onboard the cruise ship he is on  (first hit: None)  lanes that had it: text, dense
+  - [1671] A woman sits on a bed and watches videos of herself while making comments.  (first hit: None)
+  - [6836] A couple get enjoy Elegant Night on a cruise ship  (first hit: None)  lanes that had it: text, visual, lexical, ocr, dense
+  - [7835] Woman talks directly to camera on a windy day.  (first hit: None)
+  - [237] Woman is working out to the mirror.  (first hit: 8)  lanes that had it: dense
+  - [7691] Man gets a tattoo on his hand.  (first hit: None)
+  - [4673] Water is running by the pier.  (first hit: None)
+  - [5286] Two men talk whilst sat at a desk with a child.  (first hit: None)
+  - [1689] Girl in blue jacket sits in a white table.  (first hit: None)
+  - [2257] a drone video the beach resort in the phillippines is shown then a man with no shirt and sunglasses is talking in front of camera  (first hit: None)  lanes that had it: visual
+  - [9993] Internal documetns being displayed with bullets  (first hit: 9)
+  - [5838] Two friends eat pasta together.  (first hit: 6)  lanes that had it: visual
+  - [2248] A couple are traveling in the back of a taxi.  (first hit: None)  lanes that had it: text
+  - [6815] The woman is showing off her lunch at an outdoor table.  (first hit: None)
+  - [8646] A woman energises a group of people to excersise and be fitter.  (first hit: None)  lanes that had it: dense
+  - [2334] Three women in a bar/restaurant sing and dance together  (first hit: None)
+  - [8663] a woman drinks a bottle of water  (first hit: None)  lanes that had it: dense
+  - [9283] Weather broadcaster briefing about snowy weather in graph  (first hit: None)  lanes that had it: visual, dense
+  - [9231] A woman in black suit is talking in front of a camera about weather forecast  (first hit: None)
+  - [5679] Scenes of mountains and hills are shown from a car.  (first hit: None)
+  - [9719] A man and a child are picking through the rubble in an area.  (first hit: None)  lanes that had it: visual, dense
+  - [1155] Video of a car in travel.  (first hit: None)
+  - [1436] Man shows off different things in his house.  (first hit: None)
+  - [7836] A girl is showing her adorable hotel room  (first hit: None)
+  - [6148] Group of friends are enjoying their breakfast  (first hit: None)  lanes that had it: text, lexical
+  - [9358] A journalist covers the storm damage to the newsroom itself  (first hit: None)  lanes that had it: text, lexical
+  - [2245] A guy editing his travel video for his blog  (first hit: None)
+  - [3260] Tourist family checking out of airt port  (first hit: None)
+  - [7622] A couple is showing the huge shopping mall  (first hit: None)  lanes that had it: text
+[2m17:14:55[0m [[32m[1minfo     [0m] [1mreport written                [0m [36mexperiment[0m=[35m0fc4c34a-bd1c-4c6c-aaf3-138fe5b085c9[0m [36mpath[0m=[35m../eval/results/heldout/prereg2_b.json[0m

@@ -126,10 +126,11 @@ Written before either arm runs. The held-out queries have been used once, in pre
   - latency p50/p95, measured with the indexing workers stopped;
   - the video@k decomposition (`scripts/phase1_bottlenecks.py`).
 - **One run per arm.** The results are committed whatever they are.
-- **Deviations (logged as they happen):** none yet.
+- **Deviations (logged as they happen):** none.
 
 ## Held-out unsealing log
 
 | date | spec(s) | pre-registered comparison | result file |
 |---|---|---|---|
 | 2026-12-08 | `qvh_val_heldout` (system default) vs `phase1_dense_siglip.py --subset heldout` | Pre-registration 1. **Success.** n=134 paired (130 of 150 clips available). Δ mAP +0.241 [+0.187, +0.295] (0.047 → 0.288); Δ R1@0.5 +0.321 (0.187 → 0.507); Δ R1@0.7 +0.284 (0.045 → 0.328); all Holm p < 0.0001. Dev → held-out for B: mAP 0.352 → 0.288. | `eval/results/heldout/prereg1_result.json` |
+| 2026-12-08 | `heldout_prereg2_a` vs `heldout_prereg2_b` (corpus scope, ~480 videos) | Pre-registration 2. **Success.** n=134 paired. Δ R1@0.5 +0.216 [+0.142, +0.291] (0.067 → 0.284); Δ mAP +0.151 [+0.107, +0.199] (0.021 → 0.172); both Holm p < 0.0001. Δ MRR +0.042 [−0.005, +0.088], p_holm 0.079 (no cost). Descriptive: latency p50 380 → 194 ms, p95 762 → 302 ms; video@1 0.448 → 0.515; R1@0.5 given the right top video 0.150 → 0.551; hit@10 0.784 → 0.739. Dev → held-out for B: R1@0.5 0.356 → 0.284. | `eval/results/heldout/prereg2_result.json` |

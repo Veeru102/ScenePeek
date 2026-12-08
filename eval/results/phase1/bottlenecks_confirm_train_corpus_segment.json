@@ -1,0 +1,60 @@
+{
+ "confirm_train_corpus_segment": {
+  "n": 216,
+  "video@1": 0.4675925925925926,
+  "video@5": 0.7777777777777778,
+  "video@10": 0.8472222222222222,
+  "r1@0.5": 0.0648,
+  "r1@0.7": 0.0185,
+  "map": 0.0183,
+  "r1@0.5|video@1": 0.13861386138613863,
+  "latency_p50_ms": 312.7,
+  "stage_p50_ms": {
+   "candidates": 70.4,
+   "dedup": 0.1,
+   "encode": 13.5,
+   "fuse": 0.9,
+   "plan": 0.2,
+   "rerank": 199.2,
+   "total": 312.0
+  }
+ },
+ "confirm_train_corpus_new_default": {
+  "n": 216,
+  "video@1": 0.5092592592592593,
+  "video@5": 0.7314814814814815,
+  "video@10": 0.7314814814814815,
+  "r1@0.5": 0.3333,
+  "r1@0.7": 0.2593,
+  "map": 0.2227,
+  "r1@0.5|video@1": 0.6545454545454545,
+  "latency_p50_ms": 172.2,
+  "stage_p50_ms": {
+   "candidates": 96.6,
+   "encode": 24.6,
+   "fuse": 3.7,
+   "localize": 19.4,
+   "plan": 0.3,
+   "total": 170.6
+  }
+ },
+ "confirm_train_corpus_interleave": {
+  "n": 216,
+  "video@1": 0.5092592592592593,
+  "video@5": 0.7546296296296297,
+  "video@10": 0.8379629629629629,
+  "r1@0.5": 0.3333,
+  "r1@0.7": 0.2593,
+  "map": 0.2017,
+  "r1@0.5|video@1": 0.6545454545454545,
+  "latency_p50_ms": 175.1,
+  "stage_p50_ms": {
+   "candidates": 99.3,
+   "encode": 24.6,
+   "fuse": 3.2,
+   "localize": 19.1,
+   "plan": 0.3,
+   "total": 173.3
+  }
+ }
+}
