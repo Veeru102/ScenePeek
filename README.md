@@ -18,8 +18,8 @@ with ranked, timestamp-level results you can play instantly.
 
 | | |
 |---|---|
-| **Multimodal indexing** | Whisper transcripts with word timings · SigLIP frame embeddings · **X-CLIP multi-frame (temporal) embeddings** · OCR of slides/on-screen text · BLIP keyframe captions · perceptual-hash keyframe selection |
-| **Routed, multi-stage retrieval** | parse → **router** (fixed / heuristic / **learned**) → up to 6 parallel candidate lanes (dense text, FTS, frame-visual, temporal, OCR FTS + trigram, captions; a lane routed to 0 is skipped) → weighted min-max or RRF fusion → cross-encoder rerank → temporal NMS. Every hit explains itself (per-lane scores in the UI). |
+| **Multimodal indexing** | Whisper transcripts with word timings · SigLIP frame embeddings · **per-second SigLIP embeddings (`dense_frames`) for localisation** · **X-CLIP multi-frame (temporal) embeddings** · OCR of slides/on-screen text · BLIP keyframe captions · perceptual-hash keyframe selection |
+| **Routed, multi-stage retrieval** | parse → **router** (fixed / heuristic / **learned**) → up to 7 parallel candidate lanes (dense text, FTS, keyframe-visual, **every-second visual**, temporal, OCR FTS + trigram, captions; a lane routed to 0 is skipped) → weighted min-max or RRF fusion → **per-second span localisation inside the top videos** (optional cross-encoder rerank, off by default). Held-out QVHighlights, 479-video library: top-1 moment R1@0.5 0.07 → 0.28, p50 380 → 194 ms (pre-registered). Every hit explains itself (per-lane scores in the UI). |
 | **Benchmark-driven evaluation** | Dataset adapters (**QVHighlights**, the hand-written ScenePeek set, the auto-generated set) ingest through the *real* pipeline; every run is a recorded **experiment** (full search config + model versions + per-query rows in Postgres) with IoU metrics (R1@0.5/0.7, mAP) next to MRR/Recall, paired-bootstrap CIs and lane attribution |
 | **Learned retrieval decisions** | A learned router trained from measured lane outcomes (not hand labels); **hard-negative mining** from recorded failures → reranker fine-tuning script; both compared against their baselines through the same experiment harness |
 | **Versioned representations** | Every embedding / transcript / OCR row is tagged with the model that produced it; new encoder versions are backfilled *next to* the old ones (partial HNSW index per version) and A/B'd before anything is retired |
@@ -51,7 +51,7 @@ flowchart LR
 
 **Processing** — `probe_video` (ffprobe, h264 web rendition, poster, audio, chunk plan) → per chunk: `extract_chunk` (1 fps sampling, phash scene-change keyframes, upload) → `index_chunk` (transcribe padded slice, snap ~10 s segments to utterance boundaries, batch-embed text + frames, OCR, caption keyframes, **one atomic commit**; the transcript is checkpointed to storage first) → `encode_temporal` (8 s / stride 4 s multi-frame windows through X-CLIP, stored as versioned `embeddings` rows — after the chunk is already searchable) → `build_timeline` once every chunk is terminal. Jobs carry a **priority band**: interactive uploads (chunk 0 highest) > benchmark imports > model backfills, and an optional offline budget / reserved worker keeps interactive time-to-first-searchable flat under bulk load.
 
-**Search** — `parse` splits a query into speech / visual / on-screen sub-queries (cue heuristics, optional local-LLM decomposition); a **router** turns the configured lane weights into per-query weights — `fixed` (as configured), `heuristic` (cue multipliers), or `learned:<version>` (per-lane logistic regressions over the query embedding, trained on which lanes actually found answers in a recorded experiment). Lanes routed to 0 don't run. Candidates are fused (weighted min-max or RRF), the top 30 are reranked by a cross-encoder (pretrained or a hard-negative-tuned checkpoint), and temporal NMS keeps one hit per moment. The whole ranking configuration is one `SearchConfig`, which is what an experiment records.
+**Search** — `parse` splits a query into speech / visual / on-screen sub-queries (cue heuristics, optional local-LLM decomposition); a **router** turns the configured lane weights into per-query weights — `fixed` (as configured), `heuristic` (cue multipliers), or `learned:<version>` (per-lane logistic regressions over the query embedding, trained on which lanes actually found answers in a recorded experiment). Lanes routed to 0 don't run. Candidates are fused (weighted min-max or RRF). The **dense localiser** (`search/localize.py`) then scores the query against every second of the top 10 videos (1 fps SigLIP, `dense_frames`), smooths the curve, grows a span around each peak, and returns each video's best spans, interleaved so the first page covers more videos. Videos without dense rows keep their segment hits. The cross-encoder reranker (pretrained or hard-negative-tuned) is still available (`RERANK_ENABLED=true`); with dense localisation it changed no span and cost about half of query latency, so it is off ([Phase 1 report](docs/PHASE1_REPORT.md)). The whole ranking configuration is one `SearchConfig`, which is what an experiment records.
 
 **Benchmarks** — `scenepeek dataset import qvhighlights` registers clips + queries + ground-truth windows; `dataset fetch` enqueues `fetch_dataset_video` jobs that download each clip (yt-dlp) and push it through the same probe → extract → index pipeline as an upload, at benchmark priority. `eval run eval/experiments/qvh_val.yaml` scores it (single-video grounding or corpus-level retrieval) and writes an `experiments` row + JSON report.
 
@@ -62,12 +62,12 @@ More detail: [docs/architecture.md](docs/architecture.md).
 | Role | Model | Notes |
 |---|---|---|
 | Speech-to-text | `faster-whisper` small.en (int8) | word timestamps + VAD; `mlx-whisper` backend optional |
-| Vision-language (frames) | `google/siglip-base-patch16-224` | image tower in the worker, text tower in the API |
+| Vision-language (frames) | `google/siglip-base-patch16-224` | image tower in the worker, text tower in the API; keyframes for retrieval and 1 fps frames for localisation (66 s of MPS and 7.6 MB per hour of video) |
 | Vision-language (temporal) | `microsoft/xclip-base-patch32` | 8-frame windows, 512-d joint space; `siglip-meanpool` is the no-new-model control; **w=0 in ranking by default** (measured, see below) |
 | Text embedding | `BAAI/bge-small-en-v1.5` | 384-d, HNSW cosine in pgvector |
 | OCR | RapidOCR (ONNX) | + word re-segmentation for dropped spaces |
 | Keyframe captions | `Salesforce/blip-image-captioning-base` | indexed per keyframe; **off in ranking by default** (measured, see below) |
-| Reranker | `BAAI/bge-reranker-base` | cross-encoder on transcript + OCR; `scripts/train_reranker.py` fine-tunes it on mined hard negatives |
+| Reranker | `BAAI/bge-reranker-base` | cross-encoder on transcript + OCR; `scripts/train_reranker.py` fine-tunes it on mined hard negatives; **off by default since Phase 1** |
 | Router | per-lane logistic regression (scikit-learn) | features: bge query embedding + cue flags; labels: lane attribution from an experiment |
 | Topic labels | slide headings / KeyBERT-style MMR | optional Ollama titles |
 
@@ -119,6 +119,23 @@ Every dataset goes through one abstraction (`scenepeek/datasets/`: videos, queri
 | **QVHighlights** (Lei et al., 2021) | 150 s YouTube clips: a 150-clip dev subset of val and a sealed 150-clip held-out subset | ≈ 1 query / clip, 2 s-granular moment windows | the published benchmark, fetched with yt-dlp and indexed through the real pipeline | **R1@0.5, R1@0.7, mAP** (the literature's) + MRR | large-scale, third-party ground truth; single-video grounding (`scope: video`, comparable to published numbers) and corpus-level retrieval (`scope: dataset`) |
 
 Rules (dev vs sealed held-out partitions, metric definitions, comparability guard, statistics): [`eval/PROTOCOL.md`](eval/PROTOCOL.md). `make bench SET=qvh_val|human` reproduces the tables below at one clean commit into `eval/results/<sha>/`. Both sets are **dev** sets: every default was chosen on them.
+
+### Held-out results (pre-registered, run once)
+
+QVHighlights val held-out subset: 130 of 150 clips are online, 134 queries. The comparison, metrics and success criterion were committed before each run ([`eval/PROTOCOL.md`](eval/PROTOCOL.md)).
+
+| | Phase 0 | Phase 1 (default) | Δ [95 % CI] |
+|---|---|---|---|
+| **within one video**: mAP | 0.047 | **0.288** | +0.241 [+0.187, +0.295] |
+| R1@0.5 / R1@0.7 | 0.187 / 0.045 | **0.507 / 0.328** | +0.321 / +0.284 |
+| **479-video library, end to end**: R1@0.5 | 0.067 | **0.284** | +0.216 [+0.142, +0.291] |
+| mAP | 0.021 | **0.172** | +0.151 [+0.107, +0.199] |
+| MRR | 0.514 | 0.556 | +0.042 [−0.005, +0.088] (n.s.) |
+| latency p50 / p95 | 380 / 762 ms | **194 / 302 ms** | |
+
+Everything is Holm-significant (p < 1e-4) except MRR. The best possible ordering of Phase 0's own segments scores mAP 0.089 on the same clips. Phase 1 is zero-shot: same models, nothing trained.
+
+The dev tables below are the **Phase 0 baseline** (commit `491b5aa`), kept for reference. Phase 1's dev, train and corpus-scope tables are in [`docs/PHASE1_REPORT.md`](docs/PHASE1_REPORT.md).
 
 <!-- eval-tables:begin -->
 **QVHighlights val, dev subset** (130 of 150 clips still online, 132 queries, single-video grounding; commit `491b5aa`; official metric code)
@@ -202,7 +219,8 @@ With ~1 s offline jobs, strict priority ordering alone already keeps the interac
 | metric | value |
 |---|---|
 | Time to first searchable segment | ~20 s after upload for short clips (2026-09); not measured for long videos |
-| Search latency (host, MPS) | p50 ≈ 300 ms with rerank across 14 videos / 3 000 segments, ≈ 30 ms without |
+| Search latency (host, MPS) | Phase 1 default: p50 194 ms / p95 302 ms across 479 videos (27 h, 96.6k dense seconds); candidate lanes 118 ms, localisation 20 ms. Phase 0 with rerank: p50 380 ms |
+| Dense-frame scan | exact top-600 over all 96.6k seconds: 17.5 ms p50, no index; an HNSW index takes 7 ms at recall 0.90 and doubles storage (`scripts/phase1_dense_ann.py`) |
 | Search latency (Docker, CPU) | ≈ 1.2 s with rerank (top-15), ≈ 110 ms without |
 | Crash recovery | worker dies mid-chunk → reaper requeues after lease expiry → retry reuses the checkpointed transcript, no duplicate rows (`tests/test_recovery.py`) |
 
@@ -210,7 +228,8 @@ With ~1 s offline jobs, strict priority ordering alone already keeps the interac
 
 - **Visual retrieval is the weak modality.** Zero-shot SigLIP on homogeneous footage (an animated film, a lecture hall) collapses onto a few "hub" frames — three different Big Buck Bunny queries all returned the end-credits card. Hand-written visual queries score MRR ≈ 0.3. Action queries ("robot unscrews", "dog fetches a branch") are essentially unanswerable with per-frame models.
 - **Routing is the largest measured loss, and the learned router is only as good as its training set.** With 96 training queries it is a wash; the infrastructure to train it on thousands (QVHighlights train + recorded lane attribution) is in place, the number is not yet.
-- **Segments cap IoU.** ~10 s retrieval units against 2 s-granular ground truth put a ceiling on R1@0.7 / mAP; window-level spans from the temporal lane are the first step, a dedicated span-refinement stage would be the next.
+- **Finding the right video is half the remaining loss.** On held-out data the right video ranks first for 52 % of queries (479 videos), and given that, the top span is correct at IoU ≥ 0.5 for 55 %. Both rest on zero-shot similarity plus heuristics.
+- **Localisation is visual-only.** On hand-written speech and OCR queries the dense localiser moves spans off the moment where the words are said or shown (exploratory: speech MRR 0.50 → 0.30, n = 10). Every fixed mix of transcript and frame evidence lost on QVHighlights train ([Phase 1 report §5](docs/PHASE1_REPORT.md)).
 - **OCR is only as good as the slide.** Corrupted OCR ("A marti zed Analysis") defeats both lexical and semantic matching; the OCR lane helps OCR-style queries and is neutral elsewhere.
 - **Chunk boundaries.** Segment context never crosses the 60 s chunk edge, and a word straddling the edge can be dropped.
 - **Single-tenant demo.** No auth, no pagination, no rate limiting; the API returns the whole library.
