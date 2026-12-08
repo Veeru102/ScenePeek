@@ -240,3 +240,58 @@ def test_sharpest_gate_picks_the_curve_with_a_clear_peak():
         ts, {"visual": vis, "text": noisy_txt}, {"visual": 1, "text": 1}, 0.5, 5, gate="sharpest"
     )[0]
     assert abs(best.start_s - 80) <= 2
+
+
+def test_localize_mix_lets_a_sharp_dense_peak_outrank_a_better_text_match(engine, test_db_url, monkeypatch):
+    with Session(engine) as s:
+        ids = {}
+        for name, text_sim, peak in (("flat", 1.0, False), ("sharp", 0.9, True)):
+            v = Video(title=name, original_key="k", status="ready", duration_s=60)
+            s.add(v)
+            s.flush()
+            c = VideoChunk(video_id=v.id, index=0, start_s=0, end_s=60, status="done")
+            s.add(c)
+            s.flush()
+            emb = np.zeros(384, dtype=np.float32)
+            emb[0], emb[1] = text_sim, np.sqrt(1 - text_sim**2)
+            s.add(
+                Segment(
+                    video_id=v.id,
+                    chunk_id=c.id,
+                    index=0,
+                    start_s=0,
+                    end_s=60,
+                    text=name,
+                    text_embedding=emb.tolist(),
+                )
+            )
+            for t in range(60):
+                sim = 0.4 if peak and 20 <= t < 30 else (0.05 if peak else 0.05 + 0.002 * (t % 3))
+                s.add(
+                    DenseFrame(
+                        video_id=v.id,
+                        chunk_id=c.id,
+                        t_s=float(t),
+                        model="m",
+                        embedding=_unit(sim, 0).tolist(),
+                    )
+                )
+            ids[name] = v.id
+        s.commit()
+    q_text = np.zeros(384, dtype=np.float32)
+    q_text[0] = 1.0
+    monkeypatch.setattr(service, "_encode", lambda p, on, tm=None: {"text": q_text, "visual": _unit(1.0, 0)})
+
+    async def top(mix):
+        cfg = SearchConfig(
+            lanes={"text": 1.0}, router="fixed", rerank=False, localizer="dense", localize_mix=mix
+        )
+        aeng = create_async_engine(test_db_url.replace("+psycopg", "+asyncpg"))
+        monkeypatch.setattr(service, "get_sessionmaker", lambda: async_sessionmaker(aeng))
+        async with AsyncSession(aeng) as s:
+            res = await service.search(s, "anything", service.SearchOptions(limit=4, config=cfg))
+        await aeng.dispose()
+        return res.hits[0].video.id
+
+    assert asyncio.run(top(0.0)) == ids["flat"]
+    assert asyncio.run(top(2.0)) == ids["sharp"]

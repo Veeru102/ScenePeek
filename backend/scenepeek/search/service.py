@@ -288,8 +288,9 @@ async def _localized(s, hits, seg_rows, videos, qv, cfg: SearchConfig, opts: Sea
     per_video = opts.limit if single else cfg.max_hits_per_video
     vmax, vmin = max(vscore[v] for v in order), min(vscore[v] for v in order)
     cands = []  # (rank key, video id, start, end, span score)
+    vnorms: dict = {}
     for vid in order:
-        vnorm = 1.0 if vmax - vmin < 1e-9 else (vscore[vid] - vmin) / (vmax - vmin)
+        vnorm = vnorms[vid] = 1.0 if vmax - vmin < 1e-9 else (vscore[vid] - vmin) / (vmax - vmin)
         if vid not in curves:  # not densely indexed: keep its best segment hits
             for h in [h for h in hits if h.video_id == vid][:per_video]:
                 cands.append(((vnorm, h.score), vid, h.start_s, h.end_s, h.score, h.segment_id))
@@ -304,9 +305,16 @@ async def _localized(s, hits, seg_rows, videos, qv, cfg: SearchConfig, opts: Sea
             floor = min((v for *_, v in vals), default=0.0)
             ev["rerank"] = _paint(ts, vals, floor)
         for sp in localize(ts, ev, cfg.localize_evidence, cfg.span_delta, per_video, gate=cfg.localize_gate):
-            cands.append(
-                ((vnorm + cfg.localize_mix * sp.score, sp.score), vid, sp.start_s, sp.end_s, sp.score, None)
-            )
+            cands.append(((vnorm, sp.score), vid, sp.start_s, sp.end_s, sp.score, None))
+    if cfg.localize_mix > 0:  # video order also weighs how sharply its best span stands out
+        peak = {}
+        for c in cands:
+            if c[5] is None:
+                peak[c[1]] = max(peak.get(c[1], -np.inf), c[4])
+        if peak:
+            lo, hi = min(peak.values()), max(peak.values())
+            cn = {v: 0.0 if hi - lo < 1e-9 else (p - lo) / (hi - lo) for v, p in peak.items()}
+            cands = [((vnorms[c[1]] + cfg.localize_mix * cn.get(c[1], 0.0), c[0][1]), *c[1:]) for c in cands]
     cands.sort(key=lambda c: c[0], reverse=True)
     if cfg.localize_order == "interleave":  # each video's best span first, then the second-best, ...
         seen: dict = {}

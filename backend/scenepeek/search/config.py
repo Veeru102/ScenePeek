@@ -34,7 +34,9 @@ class SearchConfig:
     localize_videos: int = 10
     span_delta: float = 0.5
     localize_evidence: dict[str, float] = field(default_factory=lambda: {"visual": 1.0})
-    localize_mix: float = 0.0  # cross-video order: video score + mix * span contrast
+    localize_mix: float = (
+        0.0  # cross-video order: video score + mix * best-span contrast (both min-max over videos)
+    )
     localize_order: str = "interleave"  # best span per video first | video: a video's spans together
     localize_gate: str = "none"  # none: mix all evidence curves | sharpest: use the most peaked one
     models: dict[str, str] = field(default_factory=dict)  # kind -> model key the lanes read
