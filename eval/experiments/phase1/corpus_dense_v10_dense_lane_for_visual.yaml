@@ -1,0 +1,21 @@
+dataset: qvhighlights
+split: val
+scope: corpus
+limit: 10
+tolerance_s: 3.0
+subset:
+  videos_file: eval/subsets/qvh_val_150.txt
+corpus:
+- dataset: qvhighlights
+  split: val
+  videos_file: eval/subsets/qvh_val_150.txt
+- dataset: qvhighlights
+  split: train
+- dataset: scenepeek_human
+role: dev
+name: corpus_dense_v10_dense_lane_for_visual
+search:
+  localizer: dense
+  lanes:
+    dense: 0.8
+    visual: 0.0

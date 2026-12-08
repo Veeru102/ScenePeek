@@ -1,0 +1,11 @@
+dataset: qvhighlights
+split: train
+scope: video
+limit: 10
+tolerance_s: 3.0
+subset:
+  videos_file: eval/subsets/qvh_train_250.txt
+role: train
+name: train_segment
+search:
+  localizer: segment

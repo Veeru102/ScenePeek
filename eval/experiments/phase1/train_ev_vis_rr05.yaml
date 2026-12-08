@@ -1,0 +1,14 @@
+dataset: qvhighlights
+split: train
+scope: video
+limit: 10
+tolerance_s: 3.0
+subset:
+  videos_file: eval/subsets/qvh_train_250.txt
+role: train
+name: train_ev_vis_rr05
+search:
+  localizer: dense
+  localize_evidence:
+    visual: 1.0
+    rerank: 0.5

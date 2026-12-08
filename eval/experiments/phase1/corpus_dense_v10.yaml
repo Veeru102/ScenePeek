@@ -1,0 +1,19 @@
+dataset: qvhighlights
+split: val
+scope: corpus
+limit: 10
+tolerance_s: 3.0
+subset:
+  videos_file: eval/subsets/qvh_val_150.txt
+corpus:
+- dataset: qvhighlights
+  split: val
+  videos_file: eval/subsets/qvh_val_150.txt
+- dataset: qvhighlights
+  split: train
+- dataset: scenepeek_human
+role: dev
+name: corpus_dense_v10
+search:
+  localizer: dense
+  localize_videos: 10
