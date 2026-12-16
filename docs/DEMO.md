@@ -1,6 +1,6 @@
-# ScenePeek in 78 seconds
+# Earlier 78-second walkthrough
 
-The [captioned walkthrough](release-walkthrough.mp4) uses screenshots from the local development demo, saved benchmark measurements, and the output of the two PostgreSQL-backed recovery tests. It is a silent cut. The screenshots show the original local transcript example. Use the OCR query in the public seed collection or substitute a recording you can share for a live speech demonstration. For a live presentation, use the same sequence with the seeded library and the Engineering panel already available.
+For the current interface, use the [three-video demo and retrieval checks](../demo/README.md). The [silent walkthrough](release-walkthrough.mp4) below shows the previous interface, a narrated lecture transcript from a local run, recorded benchmark results and recovery test output. The bundled lecture slides have no narration.
 
 | Time | Show | Say |
 |---|---|---|
