@@ -21,25 +21,28 @@ export function ResultCard({ hit, index, active, onPlay, showVideo = true, frame
 
   return (
     <article className={cn(
-      'group rounded-lg bg-bg-card ring-1 ring-border',
-      featured ? 'overflow-hidden' : 'flex items-center gap-3 p-2.5',
-      active && 'ring-2 ring-accent',
+      'group',
+      featured
+          ? 'overflow-hidden rounded-lg border border-border bg-bg-card shadow-[0_1px_2px_#1f253009]'
+          : 'flex items-center gap-3 border-b border-border px-1 py-2.5 hover:bg-bg-elev/50',
+      featured && (active ? 'border-border-strong' : 'hover:border-border-strong'),
+        !featured && active && 'bg-bg-elev',
     )}>
       <button onClick={() => onPlay(hit)} aria-label={`Play ${title} from ${fmtTime(hit.start_s)}`}
         aria-pressed={active}
-        className={cn('relative block overflow-hidden bg-black text-left', featured ? 'w-full' : 'w-[47%] max-w-52 shrink-0 rounded-md')}>
+        className={cn('relative block overflow-hidden bg-black text-left', featured ? 'w-full' : 'w-[47%] max-w-52 shrink-0 rounded-[4px]')}>
         <span className="block aspect-video">
           {thumbnail && <img src={thumbnail} alt="" className="h-full w-full object-cover" loading={featured ? 'eager' : 'lazy'} />}
         </span>
         <span className="absolute inset-x-2 bottom-2 flex items-center justify-between gap-1">
-          <span className="grid size-7 place-items-center rounded-full bg-black/80 text-white group-hover:bg-accent">
+          <span className="grid size-7 place-items-center rounded-full bg-black/75 text-white group-hover:bg-black">
             <Play size={12} fill="currentColor" />
           </span>
-          <span className="rounded-sm bg-black/85 px-1.5 py-0.5 text-xs font-medium tabular-nums text-white">{time}</span>
+          <span className="rounded-[3px] bg-black/80 px-1.5 py-0.5 text-xs font-medium tabular-nums text-white">{time}</span>
         </span>
       </button>
       <div className={cn('min-w-0', featured && 'px-3.5 py-2.5')}>
-        {!featured && <p className="text-xs tabular-nums text-fg-muted">#{index + 1}</p>}
+        {!featured && <p className="pb-0.5 text-[11px] font-medium tabular-nums text-fg-dim">#{index + 1}</p>}
         {showVideo ? (
           <Link to={`/videos/${hit.video.id}?t=${hit.start_s}`}
             className={cn('block font-semibold leading-snug hover:underline', featured ? 'text-base' : 'text-sm')}>

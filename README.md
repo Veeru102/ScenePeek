@@ -1,12 +1,14 @@
 # ScenePeek
 
-**Search for a moment inside a video library.** ScenePeek combines transcript, on-screen text and visual candidates in PostgreSQL, then uses per-second SigLIP scores to locate and play a matching interval.
+**Describe a scene. Find the moment. Jump straight to it.**
 
-[Run locally](#run-locally) · [Reproduce the demo](demo/field-notes.md) · [Load tests on 974 videos](docs/benchmarks.md#concurrent-search-and-overload-behavior) · [pgvector plans](docs/benchmarks.md#dense-vector-tradeoff) · [Worker recovery](docs/local-setup.md#worker-recovery)
+ScenePeek searches inside a video library using frames, speech and on-screen text. It returns timestamped intervals you can play, inspect or share.
 
-![A steam locomotive result at 1:18, the transcript-only Apollo result for the same query, an interactive relevance timeline, and two different moments in a city timelapse.](docs/screenshots/field-notes.webp)
+[Run locally](#run-locally) · [Exact queries and footage credits](demo/scene-reel.md) · [Benchmarks](#measurements)
 
-“A plume of white steam covers the wheels as people stand by the tracks” finds the locomotive at **1:18–1:31**. Transcript-only search ranks Apollo recovery footage first for the same query. Scrub the frame-score timeline to inspect the interval, then find two distinct scenes in the same 2:20 city timelapse. The result rail keeps lower-ranked candidates visible. [Queries, results and footage credits](demo/field-notes.md)
+![Five real searches jump to lava fountaining at Kīlauea, a night rocket launch, a deep-sea octopus, a robotic arm in orbit, and fountains in Washington, D.C. The reel ends with a scrub through the actual relevance timeline.](docs/screenshots/scene-reel.webp)
+
+The silent reel shows the first result of each search playing from its returned timestamp. The relevance timeline at the end displays the frame scores behind the D.C. result. [Queries and observed spans](demo/scene-reel.md)
 
 ## Engineering decisions
 
@@ -15,6 +17,8 @@
 - **Protect retries from stale workers.** [Workers](backend/scenepeek/jobs/queue.py) upload transcripts under attempt-specific keys. A transaction checks the lease before updating the checkpoint pointer. [Failure tests](backend/tests/test_fencing.py) show that a late upload cannot replace the winning transcript.
 
 ## Measurements
+
+**Transcript-only comparison.** On the separate seven-video Field Notes library, the multimodal configuration found the reviewed moment first on four selected queries. Transcript-only search, using both BGE transcript embeddings and PostgreSQL full-text search, missed all four at rank one. For the locomotive query it ranked Apollo recovery footage first, while multimodal search found the steam at 1:18. [Queries, both sets of ranks and the comparison recording](demo/field-notes.md)
 
 In a historical search comparison across a **479-video library**, adding dense frame retrieval and localization as part of a ranking update raised top-1 recall at temporal IoU ≥ 0.5 from **6.6% to 28.3%** on 106 QVHighlights queries after removing source overlap with development. On the original 134-query run, p95 was **762 → 302 ms** for the full update, which also removed the default cross-encoder reranker. [Methods and source-overlap correction](docs/benchmarks.md#retrieval-and-localization)
 
@@ -40,14 +44,14 @@ docker compose up -d --wait postgres s3
 make migrate
 ```
 
-In separate terminals, run `make api-dev`, `make worker` and `make web-dev`. With an empty local library, download and index the seven clips.
+In separate terminals, run `make api-dev`, `make worker` and `make web-dev`. With an empty local library, download and index the five Scene Reel clips.
 
 ```sh
-python3 scripts/seed_field_notes.py
-python3 scripts/check_field_notes.py
+python3 scripts/seed_field_notes.py --manifest demo/scene-reel.json
+python3 scripts/check_scene_reel.py
 ```
 
-Open [Search](http://localhost:5173/search) and try **streams of headlights curve alongside dark water**. Switch to **Transcript only** to run BGE transcript embeddings and PostgreSQL full-text search without visual or OCR retrieval. The [bundled smoke test](demo/README.md) runs without the footage downloads.
+Open [Search](http://localhost:5173/search) and try **a column of red lava against the black crater wall**. Click the relevance timeline to seek within the result. For the transcript-only comparison, use the [separate Field Notes collection](demo/field-notes.md). The [bundled smoke test](demo/README.md) needs no footage downloads.
 
 **Limitations.** Keep this unauthenticated app on localhost. Timestamp links require the same instance and library. The full Linux ARM64 worker image failed package integrity checks. Native x86-64 remains unverified. [Setup and troubleshooting](docs/local-setup.md)
 

@@ -1,0 +1,67 @@
+[
+  {
+    "author": "USGS video by H. Winslow and M. Patrick",
+    "license": "US public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:April_22%2C_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/62/April_22%2C_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm/April_22%2C_2025_%E2%80%94_K%C4%ABlauea_Episode_18_Lava_Fountaining_Video.webm.480p.vp9.webm",
+    "sha256": "58b76f5b5e93f2d5e3627ecc6b56f90ab46c72d14f2dc2d1cb2800f467050681",
+    "title": "Scene Reel 01",
+    "filename": "reel-01.mp4",
+    "start_s": 3,
+    "duration_s": 49,
+    "crf": 22,
+    "strip_audio": true
+  },
+  {
+    "author": "NASA Headquarters",
+    "license": "US public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Artemis_I_mission_lifted_off_on_Nov_16%2C_2022_from_Kennedy_Space_Center%E2%80%99s_Launch_Complex_39B_%28Artemis_I_Launches_to_the_Moon_%28Official_NASA_Recap%29%29.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/80/NASA%E2%80%99s_Artemis_I_mission_lifted_off_on_Nov_16%2C_2022_from_Kennedy_Space_Center%E2%80%99s_Launch_Complex_39B_%28Artemis_I_Launches_to_the_Moon_%28Official_NASA_Recap%29%29.webm/NASA%E2%80%99s_Artemis_I_mission_lifted_off_on_Nov_16%2C_2022_from_Kennedy_Space_Center%E2%80%99s_Launch_Complex_39B_%28Artemis_I_Launches_to_the_Moon_%28Official_NASA_Recap%29%29.webm.480p.vp9.webm",
+    "sha256": "7da543c8e14f49d9a8866534e6cf1b96a981e474f41d87f1d22fda41a6e6bd62",
+    "title": "Scene Reel 02",
+    "filename": "reel-02.mp4",
+    "start_s": 29,
+    "duration_s": 76,
+    "crf": 22,
+    "strip_audio": true
+  },
+  {
+    "title": "Scene Reel 03",
+    "filename": "reel-03.mp4",
+    "author": "NOAA Ocean Exploration",
+    "license": "US public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Flapjack_octopus_seafloor.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ad/Flapjack_octopus_seafloor.webm/Flapjack_octopus_seafloor.webm.480p.vp9.webm",
+    "sha256": "4c7b0bdf0fb0a04272c5f172b995b6600a9153a61030a62951d66c0366bdf27a",
+    "start_s": 8,
+    "duration_s": 74,
+    "crf": 22,
+    "strip_audio": true
+  },
+  {
+    "author": "NASA TV",
+    "license": "US public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:SpaceX_CRS-13_Dragon_capture%2C_17_December_2017.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/SpaceX_CRS-13_Dragon_capture%2C_17_December_2017.webm/SpaceX_CRS-13_Dragon_capture%2C_17_December_2017.webm.480p.vp9.webm",
+    "sha256": "c39909d57445490b2bce0155da952c183149eba5637e7c76f136b38a284823ab",
+    "title": "Scene Reel 04",
+    "filename": "reel-04.mp4",
+    "start_s": 100,
+    "duration_s": 175,
+    "crf": 22,
+    "strip_audio": true
+  },
+  {
+    "title": "Scene Reel 05",
+    "filename": "reel-05.mp4",
+    "author": "Tellurian Media",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DC_In_Motion_1.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/DC_In_Motion_1.webm/DC_In_Motion_1.webm.480p.vp9.webm",
+    "sha256": "bd948d0b47e41160de9825fa8d1f4f53006b845ea3023bb4a30786922fcfc62b",
+    "start_s": 13,
+    "duration_s": 140,
+    "crf": 22,
+    "strip_audio": true
+  }
+]

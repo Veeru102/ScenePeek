@@ -47,11 +47,11 @@ export function UploadDropzone() {
         }}
         onClick={() => inputRef.current?.click()}
         className={cn(
-          'group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border-strong bg-bg-elev/50 px-6 py-4 sm:flex-row sm:gap-4 text-center transition-colors hover:border-accent/60 hover:bg-accent/5',
+          'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border-strong bg-bg-card px-6 py-4 sm:flex-row sm:gap-4 text-center transition-colors hover:border-border-strong hover:bg-bg-elev/40',
           drag && 'border-accent bg-accent/10',
         )}
       >
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-accent/15 text-accent transition-transform group-hover:scale-110">
+        <span className="grid h-10 w-10 place-items-center rounded-md border border-border bg-bg text-fg-muted">
           <UploadCloud size={20} />
         </span>
         <div className="text-sm font-medium">Drop videos here or browse files</div>

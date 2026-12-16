@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, SlidersHorizontal, Mic, ScanText, Image, Activity } from 'lucide-react'
+import { ChevronDown, SlidersHorizontal, Mic, ScanText, Image } from 'lucide-react'
 import { ApiError } from '@/api/client'
 import { useFrames } from '@/api/videos'
 import { useSearch } from '@/api/search'
@@ -131,8 +131,7 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
           <div className="text-center">
             <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">Find a moment in your videos</h1>
             <p className="mt-2 text-sm text-fg-muted">
-              Search what was <span className="text-speech">said</span>, what was <span className="text-visual">shown</span>, and what was{' '}
-              <span className="text-ocr">on screen</span> — across your whole library.
+              Search your library by scene, transcript or on-screen text.
             </p>
           </div>
         )}
@@ -142,20 +141,20 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
             <h2 className="mb-3 text-sm font-semibold">Try a search from the demo library</h2>
             <div className="grid gap-3 sm:grid-cols-3">
               {EXAMPLES.map(({query, label, icon: Icon}) => (
-                <button key={query} onClick={() => run(query)} className="flex flex-col items-start gap-3 rounded-xl border border-border bg-bg-card p-5 text-left text-sm hover:border-accent">
-                  <span className="flex items-center gap-2 font-semibold text-accent"><Icon size={18} /> {label}</span>
+                <button key={query} onClick={() => run(query)} className="flex flex-col items-start gap-3 rounded-lg border border-border bg-bg-card p-5 text-left text-sm hover:border-border-strong">
+                  <span className="flex items-center gap-2 font-semibold text-fg"><Icon size={18} /> {label}</span>
                   <span className="block">{query}</span>
                 </button>
               ))}
             </div>
           </section>
         )}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-fg-muted">
-          {res && <h1 className="mr-auto text-lg font-semibold text-fg" aria-live="polite">{hits.length} {hits.length === 1 ? 'result' : 'results'}</h1>}
-          {q && <div className="inline-flex rounded-lg border border-border bg-bg-card p-1 text-xs" role="group" aria-label="Search mode">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-fg-muted sm:gap-x-3">
+          {res && <h1 className="mr-auto text-[13px] font-medium tabular-nums text-fg-muted" aria-live="polite">{hits.length} {hits.length === 1 ? 'result' : 'results'}</h1>}
+          {q && <div className="inline-flex items-center gap-0.5 rounded-md border border-border bg-bg-elev p-0.5 text-xs" role="group" aria-label="Search mode">
             {(['multimodal', 'transcript'] as const).map(value => (
               <button key={value} type="button" aria-pressed={mode === value} onClick={() => switchMode(value)}
-                className={cn('rounded-md px-3 py-1.5 font-medium', mode === value && 'bg-fg text-white')}>
+                className={cn('rounded-[4px] px-1.5 py-1.5 font-medium hover:text-fg sm:px-2.5', mode === value && 'bg-bg-card font-semibold text-fg ring-1 ring-inset ring-border')}>
                 {value === 'multimodal' ? 'Multimodal' : 'Transcript only'}
               </button>
             ))}
@@ -167,9 +166,9 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
             <button
               onClick={toggleEngineering}
               aria-expanded={engineering}
-              className="inline-flex items-center gap-1 rounded-lg border border-border bg-bg-card px-3 py-2 text-accent"
+              className="inline-flex items-center gap-0.5 rounded-md px-0.5 py-2 text-xs text-fg-muted hover:text-fg sm:gap-1.5 sm:px-1"
             >
-              <Activity size={16} /> Engineering <ChevronDown size={13} className={cn('transition-transform', engineering && 'rotate-180')} />
+              Engineering <ChevronDown size={13} className={cn('transition-transform', engineering && 'rotate-180')} />
             </button>
           )}
         </div>
@@ -241,7 +240,7 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
       )}
 
       {res && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,3.4fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,3.4fr)] lg:gap-7">
           {engineering && <div className="order-first lg:order-none lg:col-span-2"><SearchDiagnostics result={res} /></div>}
           {selected && (
             <aside ref={preview} className="min-w-0 scroll-mt-20 lg:self-start [@media(min-height:940px)]:lg:sticky [@media(min-height:940px)]:lg:top-20">
@@ -258,12 +257,12 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
               />
             </aside>
           )}
-          <section aria-label="Ranked results" className={cn("min-w-0 space-y-3", !selected && "lg:col-span-2")}>
+          <section aria-label="Ranked results" className={cn("min-w-0", !selected && "lg:col-span-2")}>
             {hits.length === 0 && <div className="rounded-xl border border-border py-12 text-center text-sm text-fg-muted">{mode === 'transcript' ? 'No transcript matches. Switch to Multimodal to search frames and on-screen text.' : 'No matches. Try different wording or index more videos.'}</div>}
             {hits.map((h, i) => (
               <div key={`${h.segment_id}:${h.start_s}:${h.end_s}`}>
                 {i < 2 && (
-                  <h2 className="mb-2 text-sm font-semibold text-fg-muted">
+                  <h2 className={cn("mb-2 text-xs font-semibold text-fg-muted", i === 1 && "mt-5")}>
                     {i === 0 ? 'Top result' : `More results (${hits.length - 1})`}
                   </h2>
                 )}

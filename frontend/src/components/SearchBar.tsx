@@ -29,11 +29,11 @@ export function SearchBar({
         if (q.trim()) onSubmit(q.trim())
       }}
       className={cn(
-        'flex items-center gap-2 rounded-xl border border-border bg-bg-card pr-2 shadow-[0_0_0_1px_transparent] transition-shadow focus-within:border-accent/60 focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--color-accent)_20%,transparent)]',
+        'flex items-center gap-2.5 rounded-[7px] border border-border bg-bg-card pr-1.5 shadow-[0_1px_2px_#1f253009] focus-within:border-accent focus-within:outline focus-within:outline-1 focus-within:outline-accent',
         size === 'lg' ? 'pl-4' : 'pl-3',
       )}
     >
-      {loading ? <Loader2 size={18} className="animate-spin text-accent" /> : <Search size={18} className="text-fg-dim" />}
+      {loading ? <Loader2 size={17} className="animate-spin text-accent" /> : <Search size={17} className="text-fg-dim" />}
       <input
         ref={ref}
         value={q}
@@ -42,13 +42,13 @@ export function SearchBar({
         aria-label="Search query"
         maxLength={500}
         data-search-input=""
-        className={cn('min-w-0 w-full bg-transparent outline-none placeholder:text-fg-dim', size === 'lg' ? 'h-14 text-base' : 'h-9 text-sm')}
+        className={cn('min-w-0 w-full bg-transparent outline-none placeholder:text-fg-dim', size === 'lg' ? 'h-12 text-[15px]' : 'h-9 text-sm')}
       />
       <button
         type="submit"
         className={cn(
-          'rounded-lg bg-accent px-3 font-medium text-white transition-colors hover:bg-accent-strong disabled:opacity-40',
-          size === 'lg' ? 'h-10 px-5 text-sm' : 'h-7 text-xs',
+          'rounded-[5px] bg-fg px-3 font-semibold text-white transition-colors hover:bg-fg-muted disabled:opacity-45',
+          size === 'lg' ? 'h-8 px-4 text-sm' : 'h-7 text-xs',
         )}
         disabled={!q.trim() || loading}
       >

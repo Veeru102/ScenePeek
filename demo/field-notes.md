@@ -19,7 +19,7 @@ The reported video and reference second matched the top multimodal span on all f
 
 The relevance timeline plots actual cosine similarities within the selected video, with a relative vertical scale. Longer videos retain the highest-scoring sample in each bin for display. The shaded interval comes from the serving localizer, which smooths the scores and expands around peaks. Click the curve or use the keyboard slider to seek. The server does no extra embedding or index pass to draw the curve.
 
-[Headlight match](../docs/screenshots/field-notes-lights.jpg) · [Fountain match](../docs/screenshots/field-notes-fountain.jpg) · [Steam match and relevance timeline](../docs/screenshots/field-notes-steam.jpg) · [Transcript-only result](../docs/screenshots/field-notes-baseline.jpg)
+[Field Notes comparison recording](../docs/screenshots/field-notes.webp) · [Headlight match](../docs/screenshots/field-notes-lights.jpg) · [Fountain match](../docs/screenshots/field-notes-fountain.jpg) · [Steam match and relevance timeline](../docs/screenshots/field-notes-steam.jpg) · [Transcript-only result](../docs/screenshots/field-notes-baseline.jpg)
 
 ## Reading the result order
 

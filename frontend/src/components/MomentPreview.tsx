@@ -54,24 +54,24 @@ export function MomentPreview({ hit, player, autoPlay, query, onClose, trace, po
     <div>
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold leading-tight tracking-tight sm:text-[29px]">{mediaTitle(video.title)}</h2>
-          <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-fg-muted">
-            <strong className="tabular-nums text-accent">{span}</strong>
+          <h2 className="text-2xl font-semibold leading-tight tracking-[-0.025em] sm:text-[28px]">{mediaTitle(video.title)}</h2>
+          <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] text-fg-muted">
+            <strong className="tabular-nums font-semibold text-fg">{span}</strong>
             <span aria-hidden="true">·</span> {hasTrace ? 'Estimated moment' : 'Indexed segment'}
           </p>
         </div>
         <button className="rounded-md p-2 text-fg-muted hover:bg-bg-elev" aria-label="Close player" onClick={onClose}><X size={17} /></button>
       </div>
 
-      <div className="overflow-hidden rounded-lg bg-black">
+      <div className="overflow-hidden rounded-lg border border-border bg-bg-card shadow-[0_1px_2px_#1f253009]">
         <VideoPlayer ref={player} src={video.playback_url} poster={poster} preload="auto" startAt={start}
-          autoPlay={autoPlay} onTime={setPlayhead} className="block aspect-video w-full" />
+          autoPlay={autoPlay} onTime={setPlayhead} className="block aspect-video w-full bg-black" />
         {hasTrace && <RelevanceTimeline points={trace} start={start} end={end} duration={duration}
           playhead={playhead ?? start} onSeek={time => player.current?.seek(time, false)} showScores={showScores} />}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-fg">
-        <button className="inline-flex items-center gap-2 rounded-lg bg-fg px-3 py-2 text-white hover:bg-accent"
+      <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] font-medium text-fg-muted">
+        <button className="inline-flex items-center gap-2 rounded-md border border-border bg-bg-card px-3 py-2 text-fg shadow-[0_1px_2px_#1f253009] hover:bg-bg-elev"
           onClick={() => player.current?.seek(start)}>
           <Play size={14} fill="currentColor" /> Play from {fmtTime(start)}
         </button>

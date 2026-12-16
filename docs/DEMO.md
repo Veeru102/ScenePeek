@@ -1,6 +1,6 @@
 # Search and recovery walkthrough
 
-For the current interface, see the [Field Notes animation](screenshots/field-notes.webp) and [the multimodal comparison](../demo/field-notes.md).
+See the [Scene Reel](../demo/scene-reel.md) for the current visual demo and [Field Notes](../demo/field-notes.md) for the transcript-only comparison.
 
 The [78-second recording](release-walkthrough.mp4) shows the earlier interface. It combines a local search session, saved load-test results and PostgreSQL recovery test output. The recording is silent. The lecture transcript came from a narrated version. Use the NASA montage for speech search with the bundled library.
 

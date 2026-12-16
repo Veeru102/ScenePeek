@@ -43,7 +43,7 @@ export function SystemPage() {
   const [win, setWin] = useState(30)
   const { data: m } = useMetrics(win)
   const { data: jobs } = useJobs()
-  if (!m) return <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-24 rounded-xl shimmer" />)}</div>
+  if (!m) return <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="h-24 rounded-xl skeleton" />)}</div>
 
   const js = m.jobs.by_status
   const inference = Object.entries(m.inference).sort((a, b) => (b[1].p50_ms ?? 0) - (a[1].p50_ms ?? 0))
