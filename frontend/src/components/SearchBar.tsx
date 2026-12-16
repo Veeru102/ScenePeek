@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 export function SearchBar({
   initial = '',
-  placeholder = 'Describe a moment… e.g. "where the professor explains B+ tree leaf nodes"',
+  placeholder = 'Describe a scene, quote a speaker or enter text from a frame',
   loading,
   onSubmit,
   autoFocus,
@@ -42,13 +42,13 @@ export function SearchBar({
         aria-label="Search query"
         maxLength={500}
         data-search-input=""
-        className={cn('min-w-0 w-full bg-transparent outline-none placeholder:text-fg-dim', size === 'lg' ? 'h-12 text-base' : 'h-9 text-sm')}
+        className={cn('min-w-0 w-full bg-transparent outline-none placeholder:text-fg-dim', size === 'lg' ? 'h-14 text-base' : 'h-9 text-sm')}
       />
       <button
         type="submit"
         className={cn(
           'rounded-lg bg-accent px-3 font-medium text-white transition-colors hover:bg-accent-strong disabled:opacity-40',
-          size === 'lg' ? 'h-9 text-sm' : 'h-7 text-xs',
+          size === 'lg' ? 'h-10 px-5 text-sm' : 'h-7 text-xs',
         )}
         disabled={!q.trim() || loading}
       >

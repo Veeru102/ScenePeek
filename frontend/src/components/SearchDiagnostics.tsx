@@ -9,7 +9,7 @@ const stages = [
 export function SearchDiagnostics({ result }: { result: SearchResponse }) {
   const times = result.timings_ms
   return (
-    <details className="rounded-xl border border-border bg-bg-card px-4 py-3 text-sm">
+    <details open className="rounded-xl border border-border bg-bg-card px-4 py-3 text-sm">
       <summary className="cursor-pointer font-medium">Retrieval trace</summary>
       <div className="mt-4 grid gap-5 sm:grid-cols-2">
         <div className="space-y-2">

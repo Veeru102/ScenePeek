@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ExternalLink, HelpCircle, Play, ScanText } from 'lucide-react'
-import type { SearchHit } from '@/api/types'
-import { SignalChips } from '@/components/SignalChips'
+import { ChevronDown, Play } from 'lucide-react'
+import type { KeyFrame, SearchHit } from '@/api/types'
 import { WhyPanel } from '@/components/WhyPanel'
 import { cn, fmtTime } from '@/lib/utils'
 
@@ -13,13 +12,18 @@ export function ResultCard({
   active,
   onPlay,
   showVideo = true,
+  frames,
 }: {
   hit: SearchHit
   index: number
   active?: boolean
   onPlay: (hit: SearchHit) => void
   showVideo?: boolean
+  frames?: KeyFrame[]
 }) {
+  // A segment can overlap multiple hits. Prefer a filmstrip frame in this hit.
+  const frame = frames?.find(f => f.t_s >= hit.start_s && f.t_s < hit.end_s)
+  const thumbnail = frame?.url || hit.keyframe_url || hit.video.poster_url
   const [why, setWhy] = useState(false)
   return (
     <motion.article
@@ -27,64 +31,43 @@ export function ResultCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index * 0.03, 0.3) }}
       className={cn(
-        'group flex gap-3 flex-col rounded-xl border border-border bg-bg-card p-3 transition-colors sm:flex-row hover:border-border-strong',
-        active && 'border-accent/70 bg-accent/5',
+        'group rounded-xl border border-border bg-bg-card p-3 transition-colors hover:border-border-strong',
+        active && 'border-accent bg-accent/5 ring-1 ring-accent',
       )}
     >
-      <button
-        onClick={() => onPlay(hit)}
-        className="relative aspect-video w-full sm:w-40 shrink-0 overflow-hidden rounded-lg bg-bg-elev sm:w-48"
-        title="Play from this moment"
-        aria-label={`Play ${hit.video.title} from ${fmtTime(hit.start_s)}`}
-      >
-        {hit.keyframe_url ? (
-          <img src={hit.keyframe_url} alt="" className="h-full w-full object-cover" loading="lazy" />
-        ) : hit.video.poster_url ? (
-          <img src={hit.video.poster_url} alt="" className="h-full w-full object-cover opacity-70" loading="lazy" />
-        ) : null}
-        <span className="absolute inset-0 grid place-items-center bg-black/0 transition-colors group-hover:bg-black/30">
-          <span className="grid h-9 w-9 scale-75 place-items-center rounded-full bg-white/90 text-black opacity-0 transition-all group-hover:scale-100 group-hover:opacity-100">
-            <Play size={16} className="ml-0.5" />
+      <div className="flex items-start gap-3">
+        <button
+          onClick={() => onPlay(hit)}
+          className="relative w-[35%] max-w-44 shrink-0 overflow-hidden rounded-lg bg-black"
+          aria-label={`Play ${hit.video.title} from ${fmtTime(hit.start_s)}`}
+          aria-pressed={active}
+        >
+          <span className="block aspect-video">
+            {thumbnail && (
+              <img src={thumbnail} alt="" className="h-full w-full object-cover" loading="lazy" />
+            )}
           </span>
-        </span>
-        <span className="absolute bottom-1.5 left-1.5 rounded bg-black/75 px-1.5 py-0.5 font-mono text-[11px] text-white">
-          {fmtTime(hit.start_s)}
-        </span>
-      </button>
-      <div className="min-w-0 flex-1 space-y-1.5">
-        {showVideo && (
-          <div className="flex items-center gap-2 text-xs text-fg-muted">
-            <Link to={`/videos/${hit.video.id}?t=${hit.start_s}`} className="truncate font-medium text-fg hover:text-accent">
-              {hit.video.title}
-            </Link>
-            <span className="font-mono">{fmtTime(hit.start_s)}–{fmtTime(hit.end_s)}</span>
-            <Link to={`/videos/${hit.video.id}?t=${hit.start_s}`} className="ml-auto text-fg-dim hover:text-fg" title="Open video" aria-label="Open video page">
-              <ExternalLink size={13} />
-            </Link>
-          </div>
-        )}
-        <p className="line-clamp-3 text-sm leading-relaxed text-fg/90">
-          {hit.text || <span className="text-fg-dim">No nearby transcript</span>}
-        </p>
-        {hit.ocr_text && (
-          <p className="flex items-start gap-1 truncate text-xs text-ocr/90">
-            <ScanText size={12} className="mt-0.5 shrink-0" />
-            <span className="truncate">{hit.ocr_text.replace(/\n/g, ' · ')}</span>
+          <span className="absolute bottom-1.5 left-1.5 rounded-full bg-black/70 p-1.5 text-white group-hover:bg-accent">
+            <Play size={12} fill="currentColor" />
+          </span>
+        </button>
+        <div className="min-w-0 flex-1 space-y-1">
+          <button className="block font-mono text-sm font-bold text-accent hover:underline" onClick={() => onPlay(hit)}>
+            {fmtTime(hit.start_s)} – {fmtTime(hit.end_s)}
+          </button>
+          {showVideo && <Link to={`/videos/${hit.video.id}?t=${hit.start_s}`} className="line-clamp-2 text-sm font-semibold hover:text-accent">
+            {hit.video.title}
+          </Link>}
+          <p className="line-clamp-2 text-xs leading-5 text-fg-muted">
+            {hit.text || hit.ocr_text.split('\n').filter(Boolean).slice(0, 4).join(' · ') || hit.caption_text || (frame ? 'Video frame' : 'Nearby frame')}
           </p>
-        )}
-        <div className="flex items-center gap-2">
-          <SignalChips signals={hit.signals} />
-          <button
-            onClick={() => setWhy((w) => !w)}
-            className="ml-auto inline-flex items-center gap-1 text-[11px] text-fg-dim hover:text-fg"
-            aria-expanded={why}
-            aria-label="Explain why this result ranked here"
-          >
-            <HelpCircle size={12} /> why?
+          <button onClick={() => setWhy(!why)} className="inline-flex items-center gap-1 py-1 text-xs font-medium text-fg-muted hover:text-accent"
+            aria-expanded={why} aria-label="Explain why this result ranked here">
+            Why this match <ChevronDown size={13} className={why ? 'rotate-180' : ''} />
           </button>
         </div>
-        {why && <WhyPanel hit={hit} />}
       </div>
+      {why && <WhyPanel hit={hit} />}
     </motion.article>
   )
 }

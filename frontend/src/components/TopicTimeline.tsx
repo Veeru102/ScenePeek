@@ -44,7 +44,7 @@ export function TopicTimeline({
           onSeek?.(((e.clientX - r.left) / r.width) * duration)
         }}
       >
-        {topics.length === 0 && <div className="absolute inset-0 shimmer opacity-40" />}
+
         {topics.map((t, i) => (
           <div
             key={t.index}
@@ -69,7 +69,7 @@ export function TopicTimeline({
           />
         ))}
         {current != null && (
-          <div className="absolute inset-y-0 w-0.5 bg-white shadow-[0_0_6px_rgba(255,255,255,0.8)]" style={{ left: pct(current) }} />
+          <div className="absolute inset-y-0 w-0.5 bg-accent shadow-[0_0_6px_rgba(255,255,255,0.8)]" style={{ left: pct(current) }} />
         )}
       </div>
       <div className="flex h-4 items-center justify-between text-[11px] text-fg-muted">
@@ -84,7 +84,7 @@ export function TopicTimeline({
               Now: <span className="text-fg">{active.label}</span>
             </>
           ) : topics.length === 0 ? (
-            'Topic timeline will appear once indexing finishes'
+            'No topics available · Seek on the timeline'
           ) : (
             `${topics.length} topics`
           )}
