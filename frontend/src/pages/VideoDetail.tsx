@@ -21,7 +21,7 @@ export function VideoDetailPage() {
   const { data: video, error: videoError } = useVideo(id)
   const processing = video?.status === 'processing' || video?.status === 'uploaded'
   const { data: transcript } = useTranscript(id, true)
-  const { data: topics } = useTimeline(id, processing || (video?.status === 'ready' && video.topic_count === 0))
+  const { data: topics } = useTimeline(id, processing || (video?.status === 'ready' && video.topic_count === 0 && !!transcript?.length))
   const { data: frames } = useFrames(id, processing)
   const retry = useRetryVideo()
   const player = useRef<PlayerHandle>(null)
@@ -71,8 +71,8 @@ export function VideoDetailPage() {
       </div>
       {video.error && <div className="rounded-lg border border-err/30 bg-err/10 px-3 py-2 text-sm text-err">{video.error}</div>}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="space-y-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="min-w-0 space-y-3">
           <div className="overflow-hidden rounded-xl border border-border bg-black">
             <VideoPlayer ref={player} src={video.playback_url} poster={video.poster_url} startAt={startAt} onTime={setCurrent} className="aspect-video w-full" />
           </div>
@@ -88,19 +88,22 @@ export function VideoDetailPage() {
 
           <div className="space-y-3 pt-2">
             <SearchBar size="md" placeholder="Search inside this video…" loading={search.isFetching} onSubmit={setQ} initial={q} />
+            {search.isError && <div role="alert" className="text-sm text-err">
+              Search failed. {search.error.message} <button className="underline" onClick={() => search.refetch()}>Retry</button>
+            </div>}
             {search.data && (
               <div className="space-y-2">
                 <div className="text-xs text-fg-muted">
                   {search.data.hits.length} matches · {search.data.timings_ms.total.toFixed(0)} ms · markers shown on the timeline
                 </div>
                 {search.data.hits.map((h, i) => (
-                  <ResultCard key={`${h.segment_id}:${h.start_s}:${h.end_s}`} hit={h} index={i} showVideo={false} onPlay={(hit) => seek(hit.start_s)} />
+                  <ResultCard key={`${h.segment_id}:${h.start_s}:${h.end_s}`} hit={h} index={i} frames={frames} showVideo={false} onPlay={(hit) => seek(hit.start_s)} />
                 ))}
               </div>
             )}
           </div>
         </div>
-        <TranscriptPanel utterances={transcript ?? []} current={current} onSeek={seek} className="h-[70vh] lg:sticky lg:top-20" />
+        <TranscriptPanel utterances={transcript ?? []} current={current} onSeek={seek} className={transcript?.length ? 'h-[60vh] lg:sticky lg:top-20' : 'self-start'} />
       </div>
     </div>
   )

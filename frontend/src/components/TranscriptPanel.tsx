@@ -28,7 +28,7 @@ export function TranscriptPanel({
     const el = box?.querySelector<HTMLElement>(`[data-idx="${activeIdx}"]`)
     if (!box || !el) return
     // scroll only the panel, never the page
-    box.scrollTo({ top: el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2, behavior: 'smooth' })
+    box.scrollTo({ top: el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }, [activeIdx, follow])
 
   const shown = filter
@@ -41,7 +41,7 @@ export function TranscriptPanel({
         <input
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
-          placeholder="Filter transcript…"
+          aria-label="Filter transcript" placeholder="Filter transcript…"
           className="h-7 min-w-0 flex-1 rounded-md bg-bg-elev px-2 text-xs outline-none placeholder:text-fg-dim"
         />
         <label className="flex items-center gap-1 text-[11px] text-fg-muted">
@@ -49,7 +49,7 @@ export function TranscriptPanel({
         </label>
       </div>
       <div ref={listRef} className="scrollbar-thin min-h-0 flex-1 overflow-y-auto p-2">
-        {utterances.length === 0 && <div className="p-4 text-center text-xs text-fg-muted">Transcript appears as chunks finish indexing.</div>}
+        {utterances.length === 0 && <div className="p-4 text-center text-xs text-fg-muted">No transcript available yet. Silent videos can still match images and on-screen text.</div>}
         {shown.map(([u, i]) => (
           <button
             key={i}

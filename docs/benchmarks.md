@@ -1,8 +1,6 @@
-# Phase 6 systems engineering
+# Search and ingestion benchmarks
 
-The publication snapshot retains the aggregate metrics and SQL plan shapes. Query vectors, evaluation corpora, per-query report excerpts and cached features are held separately. The bundled silent slides support a separate small demo load test.
-
-Two changes are ready for the release branch. The API bounds work admitted into the shared encoder and database. Ingestion publishes transcript checkpoints through the lease fence, so a stale worker cannot overwrite the winning attempt's result. The measurements support keeping the existing retrieval quality and model batch defaults. The next phase can focus on release polish and a reproducible systems demo.
+These measurements cover one machine and one library. [Aggregate results and SQL plans](../eval/results/phase6/) accompany the experiments. The [sample library](../demo/README.md) supports a smaller functional demonstration.
 
 ## Setup and baseline profile
 
@@ -32,13 +30,15 @@ The search router admits up to six HTTP requests per API process, configurable t
 | 15 | Baseline | 120/120 | 10.3–10.9 | 1,692–1,991 ms |
 | 15 | Six slots | 93/120 | 10.6–10.7 | 620–658 ms |
 
-At 15 offered requests/s, rejected p95 was 37–115 ms. The roughly threefold improvement in successful p95 came with an explicit 22.5% rejection rate. At 32 closed-loop clients, each capped run accepted only 10/40 requests. That test stresses burst handling rather than sustained user experience. Health p95 at 15 offered requests/s ranged from 51–64 ms before and 30–55 ms after. A sequential parity check compared ordered segment IDs, spans and scores for 24 queries against the same database. All 24 top-ten lists matched.
+At 15 offered requests/s, rejected p95 was 37–115 ms. The roughly threefold improvement in successful p95 came with an explicit 22.5% rejection rate. At 32 closed-loop clients, each capped run accepted only 10/40 requests. That test stresses burst handling. Health p95 at 15 offered requests/s ranged from 51–64 ms before and 30–55 ms after. A sequential parity check compared ordered segment IDs, spans and scores for 24 queries against the same database. All 24 top-ten lists matched.
 
-Prometheus now exposes `scenepeek_search_active`, `scenepeek_search_rejected_total`, and search-stage `encode_queue` and `encode_compute` latency. At 15 offered requests/s, admitted requests' encoding queue p95 was 43–54 ms, compute p95 was 89–94 ms, and candidate p95 was 473–478 ms. The observed throughput knee guided the default of six. It is a per-process concurrency setting, not a fleet-wide rate limit or a guarantee that the shared database can support six requests per replica as replicas scale.
+Prometheus exposes `scenepeek_search_active`, `scenepeek_search_rejected_total`, and search-stage `encode_queue` and `encode_compute` latency. At 15 offered requests/s, admitted requests' encoding queue p95 was 43–54 ms, compute p95 was 89–94 ms, and candidate p95 was 473–478 ms. The observed throughput knee guided the default of six. The limit applies per process. Adding replicas can still saturate the shared database.
+
+![Successful p95 latency and HTTP 503 share at 15 offered requests per second](screenshots/overload.svg)
 
 ## Dense-vector tradeoff
 
-A PostgreSQL session-local copy of the 267,909 real index rows isolated the HNSW experiment from the serving schema. Twenty-four cached development query embeddings searched the full collection, a 63,604-row scope and a 2,211-row scope. Recall is frame-ID overlap with exact top 600, so identity substitutions at tied distances count as misses. It is not an end-to-end retrieval metric.
+A PostgreSQL session-local copy of the 267,909 real index rows isolated the HNSW experiment from the serving schema. Twenty-four cached development query embeddings searched the full collection, a 63,604-row scope and a 2,211-row scope. Recall is frame-ID overlap with exact top 600, so identity substitutions at tied distances count as misses. This comparison stops before ranking videos or localizing moments.
 
 | Scope | Temp-table exact p50 | HNSW available, ef_search 600 p50 | Top-600 overlap | Observed access path |
 |---|---:|---:|---:|---|
@@ -54,8 +54,15 @@ Whisper writes its checkpoint under the job ID and attempt number. After the obj
 
 The reaper skips locked rows so an unrelated expired lease can be recovered while a worker is committing. A locked expired row can be recovered on a later sweep. In the fault-injection test, the first worker expires during its checkpoint upload. A new worker publishes a different transcript, the first worker's delayed PUT finishes, and a later read still returns the new worker's bytes. The test uses actual lease transactions in PostgreSQL and an injected object store. A separate test verifies that a retry skips Whisper when the checkpoint was published. Migration 0010 is additive and the suite tests the migration from an empty schema and a downgrade/upgrade round trip. All 637 backend tests passed. After applying migration 0010 locally, a 25-second synthetic upload became searchable in 9.96 seconds and ready in 10.01 seconds. Its one committed checkpoint was readable from the object store and contained nine words. This is a live integration check with a cold worker, without a paired ingestion-throughput claim.
 
-## Reproduction
+## Evidence and reproduction
 
-The drivers are `scripts/phase6_search_load.py`, `phase6_search_parity.py`, `phase6_vector_scale.py`, `phase6_dense_parallel.py`, `phase6_image_batches.py`, and `phase6_ingestion_smoke.py`. Raw measurements and SQL plans are in `eval/results/phase6/`. Run HTTP arms sequentially against one local API with admission disabled and one with the default limit. Use `--rates 6 15 --samples 60 --repetitions 2` for fixed-rate traffic, or the defaults for closed-loop clients. Both vector experiments use a local cached development query set. Ingestion history reflects prior runs, while the smoke test uses the synthetic Phase 4 fixture through the running worker. The tests and experiments consumed $0 in paid compute.
+| Experiment | Driver | Recorded output |
+|---|---|---|
+| Fixed arrivals | [Load generator](../scripts/phase6_search_load.py) | [Unbounded](../eval/results/phase6/search_before_open.json) · [Six slots](../eval/results/phase6/search_after_open.json) |
+| Closed-loop clients | [Load generator](../scripts/phase6_search_load.py) | [Unbounded](../eval/results/phase6/search_before.json) · [Six slots](../eval/results/phase6/search_after.json) |
+| Ordered results | [Parity comparison](../scripts/phase6_search_parity.py) | [Counts](../eval/results/phase6/search_parity.json) |
+| Exact and approximate scans | [HNSW sweep](../scripts/phase6_vector_scale.py) · [Parallel scans](../scripts/phase6_dense_parallel.py) | [SQL plans](../eval/results/phase6/vector_scale.json) · [Parallelism](../eval/results/phase6/dense_parallel.json) |
+| Image batches | [Batch sweep](../scripts/phase6_image_batches.py) | [Timing and numerical differences](../eval/results/phase6/image_batches.json) |
+| Ingestion | [Upload check](../scripts/phase6_ingestion_smoke.py) | [Single upload](../eval/results/phase6/ingestion_smoke.json) · [Historical telemetry](../eval/results/phase6/ingestion_history.json) |
 
-For release polish, build the demo around the two measured system behaviors: a repeatable overload run with both rejection rate and successful p95 on screen, and a worker failure during the checkpoint handoff followed by a successful retry. Keep the ANN sweep as an engineering tradeoff with its measured recall and storage cost. Keep compositional search experimental.
+The fixed-rate driver used `--rates 6 15 --samples 60 --repetitions 2`, one warm API at a time and the same query order. Both vector experiments used cached query embeddings. The upload check used a synthetic clip and a running worker. The original library, evaluation queries, cached vectors and learned checkpoints are excluded, so exact replay requires additional data. Use the [local overload and recovery instructions](local-setup.md) to exercise these behaviors on the sample library.

@@ -1,4 +1,4 @@
-"""Upload the bundled synthetic lectures to a running ScenePeek instance."""
+"""Upload the bundled demo videos to a running ScenePeek instance."""
 
 import argparse
 import json
@@ -8,6 +8,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 VIDEOS = {
+    "apollo.mp4": "Moonshot · Kennedy and Apollo 13 (NASA)",
     "indexing.mp4": "ScenePeek Demo · Storage and Indexing",
     "replication.mp4": "ScenePeek Demo · Consensus and Replication",
 }

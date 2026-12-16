@@ -9,11 +9,15 @@ export function Filmstrip({ frames, current, onSeek }: { frames: KeyFrame[]; cur
   for (let i = 0; i < frames.length; i++) if (frames[i].t_s <= current) active = i
   useEffect(() => {
     const el = ref.current?.children[active] as HTMLElement | undefined
-    el?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
+    const strip = ref.current
+    if (el && strip) strip.scrollTo({
+      left: el.offsetLeft - (strip.clientWidth - el.clientWidth) / 2,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
   }, [active])
   if (frames.length === 0) return null
   return (
-    <div ref={ref} className="scrollbar-thin flex gap-1 overflow-x-auto rounded-lg border border-border bg-bg-card p-1" role="list" aria-label="Keyframes">
+    <div ref={ref} className="relative scrollbar-thin flex gap-1 overflow-x-auto rounded-lg border border-border bg-bg-card p-1" role="list" aria-label="Keyframes">
       {frames.map((f, i) => (
         <button
           key={f.t_s}

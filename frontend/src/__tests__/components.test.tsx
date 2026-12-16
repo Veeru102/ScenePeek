@@ -1,8 +1,9 @@
-import { render, screen } from '@testing-library/react'
+import { MomentPreview } from '@/components/MomentPreview'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { ResultCard } from '@/components/ResultCard'
 import { SearchDiagnostics } from '@/components/SearchDiagnostics'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { SignalChips } from '@/components/SignalChips'
 import { WhyPanel } from '@/components/WhyPanel'
 import type { SearchHit } from '@/api/types'
@@ -64,4 +65,43 @@ it('distinguishes encoder queue time from stage wall time', () => {
   expect(screen.getByText('38 fused candidates')).toBeInTheDocument()
   expect(screen.getByText('21')).toBeInTheDocument()
   expect(screen.getByText(/15.0 ms waiting and 25.0 ms computing/)).toBeInTheDocument()
+})
+
+it('prefers a frame inside a localized span over a nearby segment thumbnail', () => {
+  const { container } = render(<MemoryRouter><ResultCard
+    hit={{ ...hit, keyframe_url: '/previous.jpg' }}
+    frames={[{ t_s: 11, url: '/before.jpg', caption: '' }, { t_s: 12, url: '/inside.jpg', caption: '' }]}
+    index={0}
+    onPlay={() => undefined}
+  /></MemoryRouter>)
+  expect(container.querySelector('img')).toHaveAttribute('src', '/inside.jpg')
+})
+
+it('highlights plain text and copies the precise application link without signing parameters', async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined)
+  const original = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+  try {
+    const { container } = render(<MemoryRouter><MomentPreview
+      hit={{ ...hit, start_s: 12.34, text: 'Hello <img src=x>', snippet_html: '<img src=x>' }}
+      player={{ current: null }} query="hello" autoPlay={false} onClose={() => undefined}
+    /></MemoryRouter>)
+    expect(container.querySelector('mark')).toHaveTextContent('Hello')
+    expect(container.querySelector('img')).toBeNull()
+    fireEvent.click(screen.getByText('Copy timestamp'))
+    expect(await screen.findByText('Link copied')).toBeInTheDocument()
+    expect(writeText).toHaveBeenCalledWith(new URL('/videos/v1?t=12.34', location.href).href)
+  } finally {
+    if (original) Object.defineProperty(navigator, 'clipboard', original)
+    else Reflect.deleteProperty(navigator, 'clipboard')
+  }
+})
+
+it('distinguishes a visual result with no nearby text from a missing result', () => {
+  render(<MemoryRouter><MomentPreview
+    hit={{ ...hit, text: '', ocr_text: '' }}
+    player={{ current: null }} query="crater" autoPlay={false} onClose={() => undefined}
+  /></MemoryRouter>)
+  expect(screen.getByText(/No nearby speech/)).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Open video' })).toHaveAttribute('href', '/videos/v1?t=12')
 })

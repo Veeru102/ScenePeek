@@ -1,21 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, SlidersHorizontal, X } from 'lucide-react'
+import { ChevronDown, SlidersHorizontal, Mic, ScanText, Image, Activity } from 'lucide-react'
 import { ApiError } from '@/api/client'
+import { useFrames } from '@/api/videos'
 import { useSearch } from '@/api/search'
 import type { SearchHit, SearchWeights } from '@/api/types'
 import { ResultCard } from '@/components/ResultCard'
 import { SearchDiagnostics } from '@/components/SearchDiagnostics'
 import { SearchBar } from '@/components/SearchBar'
-import { VideoPlayer, type PlayerHandle } from '@/components/VideoPlayer'
+import { MomentPreview } from '@/components/MomentPreview'
+import { type PlayerHandle } from '@/components/VideoPlayer'
 import { Badge } from '@/components/ui/badge'
-import { cn, fmtTime } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 
 const EXAMPLES = [
-  'where the professor explains B+ tree leaf nodes',
-  'why does Raft elect a leader',
-  'the slide that lists the ACID properties',
+  { icon: Image, label: 'Visual', query: 'three parachutes in the sky' },
+  { icon: Mic, label: 'Speech', query: 'organize and measure the best of our energies and skills' },
+  { icon: ScanText, label: 'On-screen text', query: 'slide titled B+ Tree Leaf Nodes' },
 ]
 
 const LANES = ['text', 'lexical', 'visual', 'temporal', 'caption', 'ocr'] as const
@@ -59,7 +61,8 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
   const [weights, setWeights] = useState<SearchWeights>(initial.weights)
   const [rerank, setRerank] = useState(initial.rerank)
   const [fusion, setFusion] = useState<'rrf' | 'weighted'>(initial.fusion)
-  const [playing, setPlaying] = useState<SearchHit | null>(null)
+  // undefined previews the first result paused. null explicitly closes it.
+  const [playing, setPlaying] = useState<SearchHit | null>()
   const player = useRef<PlayerHandle>(null)
   const preview = useRef<HTMLElement>(null)
 
@@ -71,15 +74,20 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
     if (fusion !== 'weighted') next.fusion = fusion
     const nextParams = new URLSearchParams(next)
     if (nextParams.toString() === params.toString()) {
-      setPlaying(null)
+      setPlaying(undefined)
       search.mutate({ q: query, limit: 20, weights, rerank, fusion })
     } else {
       updateParams(nextParams)
     }
   }
   const { mutate } = search
+  const submitted = useRef(false)
   useEffect(() => {
-    if (q) mutate({ q, limit: 20, ...readControls(params) })
+    // SearchView remounts for each URL. StrictMode replays this effect on mount.
+    if (q && !submitted.current) {
+      submitted.current = true
+      mutate({ q, limit: 20, ...readControls(params) })
+    }
   }, [params, q, mutate])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -96,31 +104,38 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
   const res = search.data
   const busy = search.error instanceof ApiError && search.error.status === 503
   const hits = res?.hits ?? []
+  const selected = playing === undefined ? hits[0] : playing
+  const { data: frames } = useFrames(selected?.video.id)
   const plan = res?.plan as { speech_q?: string; visual_q?: string; ocr_q?: string; cues?: string[]; source?: string } | undefined
 
   return (
     <div className="space-y-6">
-      <div className={cn('mx-auto max-w-3xl space-y-4 transition-all', !res && 'pt-16')}>
-        {!res && (
+      <div className={cn('mx-auto space-y-4', !q && 'max-w-4xl sm:pt-16')}>
+        {!q && (
           <div className="text-center">
-            <h1 className="text-3xl font-semibold tracking-tight">Find a moment in your videos</h1>
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight">Find a moment in your videos</h1>
             <p className="mt-2 text-sm text-fg-muted">
               Search what was <span className="text-speech">said</span>, what was <span className="text-visual">shown</span>, and what was{' '}
               <span className="text-ocr">on screen</span> — across your whole library.
             </p>
           </div>
         )}
-        <SearchBar initial={q} onSubmit={run} loading={search.isPending} autoFocus />
-        {!res && (
-          <div className="flex flex-wrap justify-center gap-2">
-            {EXAMPLES.map((e) => (
-              <button key={e} onClick={() => run(e)} className="rounded-full border border-border bg-bg-card px-3 py-1 text-xs text-fg-muted transition-colors hover:border-accent/50 hover:text-fg">
-                {e}
-              </button>
-            ))}
-          </div>
+        <SearchBar initial={q} onSubmit={run} loading={search.isPending} autoFocus={!q} />
+        {!q && (
+          <section className="pt-5">
+            <h2 className="mb-3 text-sm font-semibold">Try a search from the demo library</h2>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {EXAMPLES.map(({query, label, icon: Icon}) => (
+                <button key={query} onClick={() => run(query)} className="flex flex-col items-start gap-3 rounded-xl border border-border bg-bg-card p-5 text-left text-sm hover:border-accent">
+                  <span className="flex items-center gap-2 font-semibold text-accent"><Icon size={18} /> {label}</span>
+                  <span className="block">{query}</span>
+                </button>
+              ))}
+            </div>
+          </section>
         )}
-        <div className="flex items-center justify-between text-xs text-fg-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-fg-muted">
+          {res && <h1 className="mr-auto text-lg font-semibold text-fg" aria-live="polite">{hits.length} {hits.length === 1 ? 'moment' : 'moments'} <span className="ml-2 text-xs font-normal text-fg-muted">{res.timings_ms.total.toFixed(0)} ms server time</span></h1>}
           <button onClick={() => setAdvanced((a) => !a)} className="inline-flex items-center gap-1 hover:text-fg">
             <SlidersHorizontal size={13} /> Ranking controls <ChevronDown size={13} className={cn('transition-transform', advanced && 'rotate-180')} />
           </button>
@@ -128,9 +143,9 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
             <button
               onClick={toggleEngineering}
               aria-expanded={engineering}
-              className="inline-flex items-center gap-1 hover:text-fg"
+              className="inline-flex items-center gap-1 rounded-lg border border-border bg-bg-card px-3 py-2 text-accent"
             >
-              Engineering <ChevronDown size={13} className={cn('transition-transform', engineering && 'rotate-180')} />
+              <Activity size={16} /> Engineering <ChevronDown size={13} className={cn('transition-transform', engineering && 'rotate-180')} />
             </button>
           )}
         </div>
@@ -202,18 +217,20 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
       )}
 
       {res && (
-        <div className={cn('grid gap-6', playing ? 'lg:grid-cols-[minmax(0,1fr)_420px]' : '')}>
-          <div className="min-w-0 space-y-3">
-            {engineering && <SearchDiagnostics result={res} />}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+          {engineering && <div className="order-first lg:order-none lg:col-span-2"><SearchDiagnostics result={res} /></div>}
+          <div className={cn("min-w-0 space-y-3", !selected && "lg:col-span-2")}>
             {hits.length === 0 && <div className="rounded-xl border border-border py-12 text-center text-sm text-fg-muted">No matches. Try different wording or index more videos.</div>}
             {hits.map((h, i) => (
               <ResultCard
                 key={`${h.segment_id}:${h.start_s}:${h.end_s}`}
                 hit={h}
                 index={i}
-                active={playing === h}
+                frames={selected?.video.id === h.video.id ? frames : undefined}
+                active={selected === h}
                 onPlay={(hit) => {
-                  if (playing?.video.id === hit.video.id) player.current?.seek(hit.start_s)
+                  if (selected?.video.id === hit.video.id) player.current?.seek(hit.start_s)
+                  preview.current?.scrollTo({ top: 0 })
                   setPlaying(hit)
                   if (!window.matchMedia('(min-width: 1024px)').matches) {
                     requestAnimationFrame(() => preview.current?.scrollIntoView({ block: 'start' }))
@@ -222,36 +239,11 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
               />
             ))}
           </div>
-          <AnimatePresence>
-            {playing && (
-              <motion.aside
-                initial={{ opacity: 0, x: 16 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 16 }}
-                ref={preview}
-                className="order-first scroll-mt-20 lg:sticky lg:top-20 lg:order-none lg:self-start"
-              >
-                <div className="overflow-hidden rounded-xl border border-border bg-bg-card">
-                  <VideoPlayer ref={player} src={playing.video.playback_url} startAt={playing.start_s} autoPlay className="aspect-video w-full bg-black" />
-                  <div className="space-y-1 p-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="text-sm font-medium leading-snug">{playing.video.title}</div>
-                      <button onClick={() => setPlaying(null)} className="text-fg-dim hover:text-fg" aria-label="Close player"><X size={15} /></button>
-                    </div>
-                    <div className="font-mono text-xs text-fg-muted">
-                      Matched span {fmtTime(playing.start_s)}–{fmtTime(playing.end_s)}
-                    </div>
-                    <div className="flex flex-wrap gap-3 pt-2 text-xs">
-                      <button className="text-accent hover:underline" onClick={() => player.current?.seek(playing.start_s)}>Replay from {fmtTime(playing.start_s)}</button>
-                      <Link className="text-accent hover:underline" to={`/videos/${playing.video.id}?t=${playing.start_s}`}>Open timestamp in video</Link>
-                    </div>
-                    {playing.text && <div className="border-t border-border pt-2 text-xs"><p className="font-medium text-speech">Nearby transcript</p><p className="mt-1 line-clamp-4">{playing.text}</p></div>}
-                    {playing.ocr_text && <div className="border-t border-border pt-2 text-xs"><p className="font-medium text-ocr">Nearby on-screen text</p><p className="mt-1 line-clamp-3">{playing.ocr_text}</p></div>}
-                  </div>
-                </div>
-              </motion.aside>
-            )}
-          </AnimatePresence>
+          {selected && (
+            <aside ref={preview} className="order-first min-w-0 scroll-mt-20 lg:sticky lg:top-20 lg:order-none lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
+              <MomentPreview hit={selected} query={q} player={player} autoPlay={!!playing} onClose={() => setPlaying(null)} />
+            </aside>
+          )}
         </div>
       )}
     </div>

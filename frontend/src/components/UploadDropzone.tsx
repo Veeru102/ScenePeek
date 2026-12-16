@@ -37,17 +37,25 @@ export function UploadDropzone() {
         onDragOver={(e) => { e.preventDefault(); setDrag(true) }}
         onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); start(e.dataTransfer.files) }}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            inputRef.current?.click()
+          }
+        }}
         onClick={() => inputRef.current?.click()}
         className={cn(
-          'group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border-strong bg-bg-elev/50 px-6 py-8 text-center transition-colors hover:border-accent/60 hover:bg-accent/5',
+          'group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border-strong bg-bg-elev/50 px-6 py-4 sm:flex-row sm:gap-4 text-center transition-colors hover:border-accent/60 hover:bg-accent/5',
           drag && 'border-accent bg-accent/10',
         )}
       >
         <span className="grid h-10 w-10 place-items-center rounded-full bg-accent/15 text-accent transition-transform group-hover:scale-110">
           <UploadCloud size={20} />
         </span>
-        <div className="text-sm font-medium">Drop videos here or click to browse</div>
-        <div className="text-xs text-fg-muted">MP4, MOV, MKV, WebM · multiple files welcome · indexing starts automatically</div>
+        <div className="text-sm font-medium">Drop videos here or browse files</div>
+        <div className="text-xs text-fg-muted">MP4, MOV, MKV or WebM · Indexing starts automatically</div>
         <input
           ref={inputRef}
           type="file"
