@@ -8,8 +8,8 @@ export interface PlayerHandle {
 /** Thin wrapper over the native video element that exposes seek() and reports time updates. */
 export const VideoPlayer = forwardRef<
   PlayerHandle,
-  { src: string | null; poster?: string | null; onTime?: (t: number) => void; className?: string; startAt?: number | null; autoPlay?: boolean }
->(function VideoPlayer({ src, poster, onTime, className, startAt, autoPlay }, ref) {
+  { src: string | null; poster?: string | null; onTime?: (t: number) => void; className?: string; startAt?: number | null; autoPlay?: boolean; preload?: "metadata" | "auto" }
+>(function VideoPlayer({ src, poster, onTime, className, startAt, autoPlay, preload = "metadata" }, ref) {
   const vref = useRef<HTMLVideoElement>(null)
   useImperativeHandle(ref, () => ({
     seek: (t, play = true) => {
@@ -38,7 +38,8 @@ export const VideoPlayer = forwardRef<
       controls
       autoPlay={autoPlay}
       playsInline
-      preload="metadata"
+      preload={preload}
+      onSeeked={(e) => onTime?.(e.currentTarget.currentTime)}
       onTimeUpdate={(e) => onTime?.((e.target as HTMLVideoElement).currentTime)}
       className={className}
     />

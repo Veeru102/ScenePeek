@@ -6,6 +6,7 @@ import { ApiError } from '@/api/client'
 import { useFrames } from '@/api/videos'
 import { useSearch } from '@/api/search'
 import type { SearchHit, SearchWeights } from '@/api/types'
+import { spanFrame } from '@/lib/spanFrame'
 import { ResultCard } from '@/components/ResultCard'
 import { SearchDiagnostics } from '@/components/SearchDiagnostics'
 import { SearchBar } from '@/components/SearchBar'
@@ -55,6 +56,13 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
   toggleEngineering: () => void
 }) {
   const q = params.get('q') ?? ''
+  const mode = params.get('mode') === 'transcript' ? 'transcript' : 'multimodal'
+  const switchMode = (mode: 'multimodal' | 'transcript') => {
+    const next = new URLSearchParams(params)
+    if (mode === 'transcript') next.set('mode', mode)
+    else next.delete('mode')
+    updateParams(next)
+  }
   const search = useSearch()
   const initial = readControls(params)
   const [advanced, setAdvanced] = useState(Object.keys(initial.weights).length > 0 || initial.rerank || initial.fusion !== 'weighted')
@@ -72,10 +80,11 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
     for (const k of LANES) if (weights[k] != null) next[`w.${k}`] = String(weights[k])
     if (rerank) next.rerank = '1'
     if (fusion !== 'weighted') next.fusion = fusion
+    if (mode === 'transcript') next.mode = mode
     const nextParams = new URLSearchParams(next)
     if (nextParams.toString() === params.toString()) {
       setPlaying(undefined)
-      search.mutate({ q: query, limit: 20, weights, rerank, fusion })
+      search.mutate({ q: query, limit: 20, weights, rerank, fusion, mode, include_visual_trace: true })
     } else {
       updateParams(nextParams)
     }
@@ -86,9 +95,9 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
     // SearchView remounts for each URL. StrictMode replays this effect on mount.
     if (q && !submitted.current) {
       submitted.current = true
-      mutate({ q, limit: 20, ...readControls(params) })
+      mutate({ q, limit: 20, ...readControls(params), mode, include_visual_trace: true })
     }
-  }, [params, q, mutate])
+  }, [params, q, mutate, mode])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
@@ -106,10 +115,17 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
   const hits = res?.hits ?? []
   const selected = playing === undefined ? hits[0] : playing
   const { data: frames } = useFrames(selected?.video.id)
+  const playResult = (hit: SearchHit) => {
+    if (selected?.video.id === hit.video.id) player.current?.seek(hit.start_s)
+    setPlaying(hit)
+    if (!window.matchMedia('(min-width: 1024px)').matches) {
+      requestAnimationFrame(() => preview.current?.scrollIntoView({ block: 'start' }))
+    }
+  }
   const plan = res?.plan as { speech_q?: string; visual_q?: string; ocr_q?: string; cues?: string[]; source?: string } | undefined
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className={cn('mx-auto space-y-4', !q && 'max-w-4xl sm:pt-16')}>
         {!q && (
           <div className="text-center">
@@ -135,10 +151,18 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
           </section>
         )}
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-fg-muted">
-          {res && <h1 className="mr-auto text-lg font-semibold text-fg" aria-live="polite">{hits.length} {hits.length === 1 ? 'moment' : 'moments'} <span className="ml-2 text-xs font-normal text-fg-muted">{res.timings_ms.total.toFixed(0)} ms server time</span></h1>}
-          <button onClick={() => setAdvanced((a) => !a)} className="inline-flex items-center gap-1 hover:text-fg">
+          {res && <h1 className="mr-auto text-lg font-semibold text-fg" aria-live="polite">{hits.length} {hits.length === 1 ? 'result' : 'results'}</h1>}
+          {q && <div className="inline-flex rounded-lg border border-border bg-bg-card p-1 text-xs" role="group" aria-label="Search mode">
+            {(['multimodal', 'transcript'] as const).map(value => (
+              <button key={value} type="button" aria-pressed={mode === value} onClick={() => switchMode(value)}
+                className={cn('rounded-md px-3 py-1.5 font-medium', mode === value && 'bg-fg text-white')}>
+                {value === 'multimodal' ? 'Multimodal' : 'Transcript only'}
+              </button>
+            ))}
+          </div>}
+          {engineering && mode === 'multimodal' && <button onClick={() => setAdvanced((a) => !a)} className="inline-flex items-center gap-1 hover:text-fg">
             <SlidersHorizontal size={13} /> Ranking controls <ChevronDown size={13} className={cn('transition-transform', advanced && 'rotate-180')} />
-          </button>
+          </button>}
           {res && (
             <button
               onClick={toggleEngineering}
@@ -150,7 +174,7 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
           )}
         </div>
         <AnimatePresence>
-          {advanced && (
+          {engineering && advanced && mode === 'multimodal' && (
             <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
               <div className="grid grid-cols-2 gap-4 rounded-xl border border-border bg-bg-card p-4 text-xs sm:grid-cols-4 lg:grid-cols-6">
                 {LANES.map((k) => (
@@ -217,33 +241,44 @@ function SearchView({ params, updateParams, engineering, toggleEngineering }: {
       )}
 
       {res && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,3.4fr)]">
           {engineering && <div className="order-first lg:order-none lg:col-span-2"><SearchDiagnostics result={res} /></div>}
-          <div className={cn("min-w-0 space-y-3", !selected && "lg:col-span-2")}>
-            {hits.length === 0 && <div className="rounded-xl border border-border py-12 text-center text-sm text-fg-muted">No matches. Try different wording or index more videos.</div>}
-            {hits.map((h, i) => (
-              <ResultCard
-                key={`${h.segment_id}:${h.start_s}:${h.end_s}`}
-                hit={h}
-                index={i}
-                frames={selected?.video.id === h.video.id ? frames : undefined}
-                active={selected === h}
-                onPlay={(hit) => {
-                  if (selected?.video.id === hit.video.id) player.current?.seek(hit.start_s)
-                  preview.current?.scrollTo({ top: 0 })
-                  setPlaying(hit)
-                  if (!window.matchMedia('(min-width: 1024px)').matches) {
-                    requestAnimationFrame(() => preview.current?.scrollIntoView({ block: 'start' }))
-                  }
-                }}
-              />
-            ))}
-          </div>
           {selected && (
-            <aside ref={preview} className="order-first min-w-0 scroll-mt-20 lg:sticky lg:top-20 lg:order-none lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto">
-              <MomentPreview hit={selected} query={q} player={player} autoPlay={!!playing} onClose={() => setPlaying(null)} />
+            <aside ref={preview} className="min-w-0 scroll-mt-20 lg:self-start [@media(min-height:940px)]:lg:sticky [@media(min-height:940px)]:lg:top-20">
+              <MomentPreview
+                key={selected.video.id}
+                hit={selected}
+                poster={spanFrame(selected, frames, mode === 'transcript' ? selected.start_s : undefined)?.url}
+                trace={res.visual_traces?.[selected.video.id]}
+                query={q}
+                showScores={engineering}
+                player={player}
+                autoPlay={!!playing}
+                onClose={() => setPlaying(null)}
+              />
             </aside>
           )}
+          <section aria-label="Ranked results" className={cn("min-w-0 space-y-3", !selected && "lg:col-span-2")}>
+            {hits.length === 0 && <div className="rounded-xl border border-border py-12 text-center text-sm text-fg-muted">{mode === 'transcript' ? 'No transcript matches. Switch to Multimodal to search frames and on-screen text.' : 'No matches. Try different wording or index more videos.'}</div>}
+            {hits.map((h, i) => (
+              <div key={`${h.segment_id}:${h.start_s}:${h.end_s}`}>
+                {i < 2 && (
+                  <h2 className="mb-2 text-sm font-semibold text-fg-muted">
+                    {i === 0 ? 'Top result' : `More results (${hits.length - 1})`}
+                  </h2>
+                )}
+                <ResultCard
+                  featured={i === 0}
+                  thumbnailAt={mode === 'transcript' ? h.start_s : undefined}
+                  hit={h}
+                  index={i}
+                  frames={selected?.video.id === h.video.id ? frames : undefined}
+                  active={selected === h}
+                  onPlay={playResult}
+                />
+              </div>
+            ))}
+          </section>
         </div>
       )}
     </div>

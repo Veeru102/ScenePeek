@@ -1,3 +1,4 @@
+import { mediaTitle } from '@/lib/mediaTitle'
 import { useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Clock, Layers, RotateCcw } from 'lucide-react'
@@ -57,7 +58,7 @@ export function VideoDetailPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         <Link to="/" className="inline-flex items-center gap-1 text-sm text-fg-muted hover:text-fg"><ArrowLeft size={15} /> Library</Link>
-        <h1 className="text-xl font-semibold tracking-tight">{video.title}</h1>
+        <h1 className="text-xl font-semibold tracking-tight">{mediaTitle(video.title)}</h1>
         <StatusBadge video={video} />
         <div className="ml-auto flex items-center gap-3 text-xs text-fg-muted">
           <span className="inline-flex items-center gap-1"><Clock size={12} /> {fmtDuration(video.duration_s)}</span>

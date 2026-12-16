@@ -1,12 +1,12 @@
 # ScenePeek
 
-**Search a video library by what you see, hear or read on screen.** ScenePeek combines transcript, OCR and visual search in PostgreSQL, then scores frames one second apart to find where to start playback.
+**Search for a moment inside a video library.** ScenePeek combines transcript, on-screen text and visual candidates in PostgreSQL, then uses per-second SigLIP scores to locate and play a matching interval.
 
-[Run locally](#run-locally) · [Retrieval examples](demo/README.md) · [Load tests on 974 videos](docs/benchmarks.md#concurrent-search-and-overload-behavior) · [pgvector plans](docs/benchmarks.md#dense-vector-tradeoff) · [Worker recovery](docs/local-setup.md#worker-recovery)
+[Run locally](#run-locally) · [Reproduce the demo](demo/field-notes.md) · [Load tests on 974 videos](docs/benchmarks.md#concurrent-search-and-overload-behavior) · [pgvector plans](docs/benchmarks.md#dense-vector-tradeoff) · [Worker recovery](docs/local-setup.md#worker-recovery)
 
-![Visual search finds a lunar crater at 0:30 and parachutes at 0:40. A phrase from Kennedy’s speech opens the same video at 0:10 and the transcript follows playback.](docs/screenshots/scenepeek.gif)
+![A steam locomotive result at 1:18, the transcript-only Apollo result for the same query, an interactive relevance timeline, and two different moments in a city timelapse.](docs/screenshots/field-notes.webp)
 
-The crater and parachutes appear **after the speech ends**. Searching for words from the speech jumps back to 0:10. This silent screen recording uses a three-video demo library with [NASA photographs and archival audio](demo/README.md#sources-and-edits).
+“A plume of white steam covers the wheels as people stand by the tracks” finds the locomotive at **1:18–1:31**. Transcript-only search ranks Apollo recovery footage first for the same query. Scrub the frame-score timeline to inspect the interval, then find two distinct scenes in the same 2:20 city timelapse. The result rail keeps lower-ranked candidates visible. [Queries, results and footage credits](demo/field-notes.md)
 
 ## Engineering decisions
 
@@ -15,6 +15,8 @@ The crater and parachutes appear **after the speech ends**. Searching for words 
 - **Protect retries from stale workers.** [Workers](backend/scenepeek/jobs/queue.py) upload transcripts under attempt-specific keys. A transaction checks the lease before updating the checkpoint pointer. [Failure tests](backend/tests/test_fencing.py) show that a late upload cannot replace the winning transcript.
 
 ## Measurements
+
+In a historical search comparison across a **479-video library**, adding dense frame retrieval and localization as part of a ranking update raised top-1 recall at temporal IoU ≥ 0.5 from **6.6% to 28.3%** on 106 QVHighlights queries after removing source overlap with development. On the original 134-query run, p95 was **762 → 302 ms** for the full update, which also removed the default cross-encoder reranker. [Methods and source-overlap correction](docs/benchmarks.md#retrieval-and-localization)
 
 The recorded runs used a warm API, idle ingestion workers and a separate library of **974 videos, 26,359 segments and 267,909 frame vectors**. Each load configuration ran twice with 60 requests per run. Latency starts at scheduled arrival and includes only successful requests. Throughput includes drain time.
 
@@ -38,11 +40,14 @@ docker compose up -d --wait postgres s3
 make migrate
 ```
 
-In separate terminals, run `make api-dev`, `make worker`, and `make web-dev`. Then run `make seed-demo` and open **http://localhost:5173/search**.
+In separate terminals, run `make api-dev`, `make worker` and `make web-dev`. With an empty local library, download and index the seven clips.
 
-Try **three parachutes in the sky** and then **organize and measure the best of our energies and skills**. For OCR, try **slide titled B+ Tree Leaf Nodes**. Open **Engineering** to inspect candidate counts, encoder queue time and stage timings.
+```sh
+python3 scripts/seed_field_notes.py
+python3 scripts/check_field_notes.py
+```
 
-Run `python3 scripts/check_demo.py` against a library containing only the three seeded videos. The [four checks](demo/README.md) verify selected examples. They do not estimate accuracy on unseen videos.
+Open [Search](http://localhost:5173/search) and try **streams of headlights curve alongside dark water**. Switch to **Transcript only** to run BGE transcript embeddings and PostgreSQL full-text search without visual or OCR retrieval. The [bundled smoke test](demo/README.md) runs without the footage downloads.
 
 **Limitations.** Keep this unauthenticated app on localhost. Timestamp links require the same instance and library. The full Linux ARM64 worker image failed package integrity checks. Native x86-64 remains unverified. [Setup and troubleshooting](docs/local-setup.md)
 

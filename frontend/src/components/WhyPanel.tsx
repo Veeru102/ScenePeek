@@ -11,7 +11,7 @@ const LANES: { key: string; label: string; hint: string }[] = [
 ]
 
 /** How a hit earned its rank: the per-lane candidate scores, the fused score, and the reranker's say. */
-export function WhyPanel({ hit }: { hit: SearchHit }) {
+export function WhyPanel({ hit, showEvidence = true }: { hit: SearchHit; showEvidence?: boolean }) {
   const s = hit.signals
   const present = LANES.filter((l) => s[l.key] != null)
 
@@ -35,13 +35,13 @@ export function WhyPanel({ hit }: { hit: SearchHit }) {
         {s.rerank != null && <span>cross-encoder {s.rerank.toFixed(3)}</span>}
         <span>final {hit.score.toFixed(3)}</span>
       </div>
-      {hit.caption_text && (
+      {showEvidence && hit.caption_text && (
         <p className="flex items-start gap-1 text-visual/90">
           <Image size={12} className="mt-0.5 shrink-0" />
           <span>{hit.caption_text}</span>
         </p>
       )}
-      {hit.ocr_text && (
+      {showEvidence && hit.ocr_text && (
         <p className="flex items-start gap-1 text-ocr/90">
           <ScanText size={12} className="mt-0.5 shrink-0" />
           <span className="line-clamp-3">{hit.ocr_text.replace(/\n/g, ' · ')}</span>

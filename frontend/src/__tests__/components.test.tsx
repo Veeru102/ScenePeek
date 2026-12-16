@@ -45,7 +45,7 @@ describe('WhyPanel', () => {
   })
 })
 
-it('keeps fractional timestamp links and treats transcript text as text', () => {
+it('keeps fractional timestamp links and leaves evidence to the preview', () => {
   const text = '<img src=x onerror=alert(1)>'
   render(<MemoryRouter><ResultCard
     hit={{ ...hit, start_s: 12.34, text, snippet_html: text }}
@@ -53,7 +53,7 @@ it('keeps fractional timestamp links and treats transcript text as text', () => 
     onPlay={() => undefined}
   /></MemoryRouter>)
   expect(screen.getByRole('link', { name: 'Lecture' })).toHaveAttribute('href', '/videos/v1?t=12.34')
-  expect(screen.getByText(text)).toBeInTheDocument()
+  expect(screen.queryByText(text)).not.toBeInTheDocument()
   expect(screen.queryByRole('img')).not.toBeInTheDocument()
 })
 
@@ -97,11 +97,24 @@ it('highlights plain text and copies the precise application link without signin
   }
 })
 
-it('distinguishes a visual result with no nearby text from a missing result', () => {
-  render(<MemoryRouter><MomentPreview
-    hit={{ ...hit, text: '', ocr_text: '' }}
+it('keeps noisy OCR inspectable without expanding it in the visual preview', () => {
+  const { container } = render(<MemoryRouter><MomentPreview
+    hit={{ ...hit, text: '', ocr_text: '<img src=x> 00L0' }}
     player={{ current: null }} query="crater" autoPlay={false} onClose={() => undefined}
+    trace={[[12, 0.1], [13, 0.2]]}
   /></MemoryRouter>)
-  expect(screen.getByText(/No nearby speech/)).toBeInTheDocument()
+  const disclosure = screen.getByText('Nearby on-screen text').closest('details')
+  expect(disclosure).not.toHaveAttribute('open')
+  expect(disclosure).toHaveTextContent('<img src=x> 00L0')
+  expect(container.querySelector('img')).toBeNull()
   expect(screen.getByRole('link', { name: 'Open video' })).toHaveAttribute('href', '/videos/v1?t=12')
+})
+
+it('shows friendly demo labels without changing the video timestamp URL', () => {
+  render(<MemoryRouter><ResultCard
+    hit={{ ...hit, video: { ...hit.video, title: 'Field Notes 01' } }}
+    index={0} onPlay={() => undefined}
+  /></MemoryRouter>)
+  expect(screen.getByRole('link', { name: 'Steam at Vatican Station' }))
+    .toHaveAttribute('href', '/videos/v1?t=12')
 })

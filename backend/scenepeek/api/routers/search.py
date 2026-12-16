@@ -17,6 +17,7 @@ from scenepeek.api.search_admission import admission
 from scenepeek.core import storage
 from scenepeek.core.db import get_session
 from scenepeek.search.composition import ATOMIC_LIMIT, search_sequence
+from scenepeek.search.config import LANES, SearchConfig
 from scenepeek.search.refinement import RefinementStats
 from scenepeek.search.service import ResultHit, SearchOptions, highlight, search
 
@@ -25,11 +26,19 @@ router = APIRouter(dependencies=[Depends(admission.slot)])
 
 @router.post("", response_model=SearchResponse)
 async def search_endpoint(body: SearchRequest, s: AsyncSession = Depends(get_session)):
+    transcript_only = body.mode == "transcript"
+    weights = body.weights.model_dump() if body.weights else None
+    if transcript_only:
+        weights = {lane: 1.0 if lane in {"text", "lexical"} else 0.0 for lane in LANES}
     opts = SearchOptions(
         video_ids=body.video_ids,
         limit=body.limit,
-        weights=body.weights.model_dump() if body.weights else None,
-        rerank=body.rerank,
+        weights=weights,
+        rerank=False if transcript_only else body.rerank,
+        include_visual_trace=body.include_visual_trace and not transcript_only,
+        config=SearchConfig.from_settings().with_overrides({"localizer": "segment"})
+        if transcript_only
+        else None,
         fusion=body.fusion,
         router=body.router,
     )
@@ -37,6 +46,7 @@ async def search_endpoint(body: SearchRequest, s: AsyncSession = Depends(get_ses
     terms = res.plan.lexical_terms + res.plan.exact_phrases
     return SearchResponse(
         query=body.q,
+        visual_traces=res.visual_traces,
         plan=res.plan.to_dict(),
         hits=[_search_hit(h, terms) for h in res.hits],
         timings_ms=res.timings_ms,

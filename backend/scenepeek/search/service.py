@@ -32,6 +32,7 @@ class SearchOptions:
     candidates: int | None = None
     router: str | None = None
     debug: bool = False  # also return each lane's ranked list (used by the eval harness)
+    include_visual_trace: bool = False
     config: SearchConfig | None = None  # full ranking configuration (experiments); settings otherwise
 
     def resolve(self) -> SearchConfig:
@@ -75,6 +76,7 @@ class SearchResult:
     total_candidates: int
     lanes: dict[str, list[Hit]] | None = None  # per-lane ranked candidates, only when debug=True
     config: SearchConfig | None = None
+    visual_traces: dict[uuid.UUID, list[tuple[float, float]]] = field(default_factory=dict)
     lanes_run: list[str] = field(default_factory=list)
     lane_sizes: dict[str, int] = field(default_factory=dict)
 
@@ -261,7 +263,10 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
         )
     if cfg.localizer == "dense":
         t0 = time.perf_counter()
-        out = await _localized(s, hits, seg_rows, videos, qv, cfg, opts, rr)
+        traces: dict[uuid.UUID, list[tuple[float, float]]] = {}
+        out = await _localized(
+            s, hits, seg_rows, videos, qv, cfg, opts, rr, traces=traces if opts.include_visual_trace else None
+        )
         timings["localize"] = (time.perf_counter() - t0) * 1000
         lanes = await _lane_lists(s, fused, lists.keys()) if opts.debug else None
         return SearchResult(
@@ -271,6 +276,7 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
             total,
             lanes,
             config=cfg,
+            visual_traces=traces,
             lanes_run=lanes_run,
             lane_sizes=lane_sizes,
         )
@@ -305,7 +311,9 @@ def _paint(ts: np.ndarray, spans: list[tuple[float, float, float]], fill: float)
     return out
 
 
-async def _localized(s, hits, seg_rows, videos, qv, cfg: SearchConfig, opts: SearchOptions, rr) -> list:
+async def _localized(
+    s, hits, seg_rows, videos, qv, cfg: SearchConfig, opts: SearchOptions, rr, *, traces=None
+) -> list:
     """Re-localise inside the best videos of the segment ranking (localizer = dense)."""
     from scenepeek.search.localize import localize
 
@@ -392,6 +400,16 @@ async def _localized(s, hits, seg_rows, videos, qv, cfg: SearchConfig, opts: Sea
         out.append(
             ResultHit(seg, video, a, b, round(float(key[0]), 4), {"span": round(sc, 4), "video": vscore[vid]})
         )
+    if traces is not None:
+        for vid in {hit.video.id for hit in out} & curves.keys():
+            times, scores = curves[vid]
+            # Keep response size bounded for long videos. Retain each bin's true max sample.
+            stride = max(1, (len(times) + 599) // 600)
+            indices = [
+                max(range(i, min(i + stride, len(times))), key=scores.__getitem__)
+                for i in range(0, len(times), stride)
+            ]
+            traces[vid] = [(times[i], round(scores[i], 5)) for i in indices]
     return out
 
 

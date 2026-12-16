@@ -84,6 +84,8 @@ class SearchWeights(BaseModel):
 
 
 class SearchRequest(BaseModel):
+    mode: Literal["multimodal", "transcript"] = "multimodal"
+    include_visual_trace: bool = False
     q: str = Field(min_length=1, max_length=500)
     video_ids: list[uuid.UUID] | None = None
     limit: int = Field(default=20, ge=1, le=100)
@@ -116,6 +118,7 @@ class SearchHit(BaseModel):
 
 
 class SearchResponse(BaseModel):
+    visual_traces: dict[uuid.UUID, list[tuple[float, float]]] = Field(default_factory=dict)
     lane_sizes: dict[str, int] = Field(default_factory=dict)
     query: str
     plan: dict

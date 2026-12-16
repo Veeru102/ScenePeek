@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Field Notes 01",
+    "filename": "sample-01.mp4",
+    "author": "Giuseppe Cocco",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2015-09-11-steam-locomotive-FS-625-017-at-Vatican-Railway-station.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/2015-09-11-steam-locomotive-FS-625-017-at-Vatican-Railway-station.webm/2015-09-11-steam-locomotive-FS-625-017-at-Vatican-Railway-station.webm.480p.vp9.webm",
+    "sha256": "fb66ef307afe8c274ddbdc29e2c991d5b7414d60bb1b8e2a77cde6dff542ced9",
+    "start_s": 70,
+    "duration_s": 150,
+    "crf": 22
+  },
+  {
+    "title": "Field Notes 02",
+    "filename": "sample-02.mp4",
+    "author": "Tellurian Media",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:DC_In_Motion_1.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7a/DC_In_Motion_1.webm/DC_In_Motion_1.webm.480p.vp9.webm",
+    "sha256": "bd948d0b47e41160de9825fa8d1f4f53006b845ea3023bb4a30786922fcfc62b",
+    "start_s": 13,
+    "duration_s": 140,
+    "crf": 22
+  },
+  {
+    "title": "Field Notes 03",
+    "filename": "sample-03.mp4",
+    "author": "NOAA Ocean Exploration",
+    "license": "US public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Flapjack_octopus_seafloor.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ad/Flapjack_octopus_seafloor.webm/Flapjack_octopus_seafloor.webm.480p.vp9.webm",
+    "sha256": "4c7b0bdf0fb0a04272c5f172b995b6600a9153a61030a62951d66c0366bdf27a",
+    "start_s": 0,
+    "duration_s": null,
+    "crf": 22
+  },
+  {
+    "title": "Field Notes 04",
+    "filename": "sample-04.mp4",
+    "author": "Christoph Strässler",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Flowing_Lava_at_Kilauea,_Hawaii.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f3/Flowing_Lava_at_Kilauea%2C_Hawaii.webm/Flowing_Lava_at_Kilauea%2C_Hawaii.webm.480p.vp9.webm",
+    "sha256": "f6d6c4d131f4e30aa0835dc8d0ba4ef6ce72f0dad8694b3cba764b758bbd0d58",
+    "start_s": 0,
+    "duration_s": null,
+    "crf": 22
+  },
+  {
+    "title": "Field Notes 05",
+    "filename": "sample-05.mp4",
+    "author": "TheContreOfficial",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shove_it.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ef/Shove_it.webm/Shove_it.webm.480p.vp9.webm",
+    "sha256": "6e367a05d52d6fd15fbf9cb7040db2a978a44523cf3089e1ab6d80d47200d854",
+    "start_s": 0,
+    "duration_s": null,
+    "crf": 22
+  },
+  {
+    "title": "Field Notes 06",
+    "filename": "sample-06.mp4",
+    "author": "Axel Tschentscher",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:African_Elephant_Movie_2019-07-28.webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b7/African_Elephant_Movie_2019-07-28.webm/African_Elephant_Movie_2019-07-28.webm.480p.vp9.webm",
+    "sha256": "6b3ea71e5e967e88db618ff6d9fd7d286d6c3514a5d1f1fbb2c35a709644f94a",
+    "start_s": 0,
+    "duration_s": null,
+    "crf": 22
+  },
+  {
+    "title": "Field Notes 07",
+    "filename": "sample-07.mp4",
+    "author": "NASA Kennedy Space Center",
+    "license": "US public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Apollo_13_Splashdown_and_Recovery_(KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373).webm",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bf/Apollo_13_Splashdown_and_Recovery_%28KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373%29.webm/Apollo_13_Splashdown_and_Recovery_%28KSC-19700417-MH-NAS01-0001-Apollo_13_Splashdown_and_Recovery_B_1373%29.webm.480p.vp9.webm",
+    "sha256": "b4deb642db0b4bdc8152ae65967640d788e3ad48eb8a95ec39838ccc9c7628ef",
+    "start_s": 2980,
+    "duration_s": 185,
+    "crf": 23
+  }
+]

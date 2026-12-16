@@ -1,0 +1,54 @@
+{
+  "scope": "479-video library including indexed QVHighlights clips and human-set distractors",
+  "arm_a": {
+    "dense_weight": 0.0,
+    "localizer": "segment",
+    "cross_encoder": true,
+    "fusion": "weighted"
+  },
+  "arm_b": {
+    "dense_weight": 0.8,
+    "localizer": "dense",
+    "cross_encoder": false,
+    "fusion": "weighted"
+  },
+  "original": {
+    "queries": 134,
+    "r1_temporal_iou_0_5": {
+      "a": 0.06716417910447761,
+      "b": 0.2835820895522388
+    },
+    "mean_average_precision": {
+      "a": 0.02064202795546079,
+      "b": 0.17173481550580433
+    },
+    "latency_p50_ms": {
+      "a": 379.8,
+      "b": 193.9
+    },
+    "latency_p95_ms": {
+      "a": 761.7,
+      "b": 301.9
+    }
+  },
+  "source_disjoint_post_hoc": {
+    "queries": 106,
+    "excluded_queries": 28,
+    "r1_temporal_iou_0_5": {
+      "a": 0.0660377358490566,
+      "b": 0.2830188679245283
+    },
+    "mean_average_precision": {
+      "a": 0.021168763102725367,
+      "b": 0.16780627620545072
+    }
+  },
+  "provenance": {
+    "paired_summary_sha256": "0ac1c635e9508ac2a72c95b75396c769a5bb483a25ca96fa9486f60125334c26",
+    "source_overlap_reanalysis_sha256": "e1ca1036a58fbaeda083117a912d4e398f5bee2b4670e8eb0bfe2a68c9420e33",
+    "raw_report_sha256": {
+      "a": "b2e791d18b843fa911b4abd1b503b20d8f019ae16282bb458a7aadece22eeeeb",
+      "b": "11ced862438802c37d7573c10fad460d2e3a47d48478bcf086c2fafe459fc6ff"
+    }
+  }
+}

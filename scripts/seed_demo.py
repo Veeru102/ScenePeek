@@ -21,11 +21,7 @@ def request(url, method="GET", payload=None, content_type="application/json"):
         timeout=60,
     ) as res:
         body = res.read()
-        return (
-            json.loads(body)
-            if res.headers.get_content_type() == "application/json"
-            else None
-        )
+        return json.loads(body) if res.headers.get_content_type() == "application/json" else None
 
 
 def main():
@@ -38,18 +34,18 @@ def main():
         help="Seconds to wait for indexing. Zero enqueues only.",
     )
     args = parser.parse_args()
-    videos = f"{args.url.rstrip('/')}/api/videos"
-    existing = {
-        v["title"]: v
-        for v in request(videos)
-        if v["status"] in ("uploaded", "processing", "ready")
-    }
+    seed(args.url, args.wait, ROOT / "demo" / "media", VIDEOS)
+
+
+def seed(url: str, wait: int, media: Path, collection: dict[str, str]):
+    videos = f"{url.rstrip('/')}/api/videos"
+    existing = {v["title"]: v for v in request(videos) if v["status"] in ("uploaded", "processing", "ready")}
     pending = {}
-    for filename, title in VIDEOS.items():
+    for filename, title in collection.items():
         if title in existing:
             video_id = existing[title]["id"]
         else:
-            path = ROOT / "demo" / "media" / filename
+            path = media / filename
             upload = request(
                 videos,
                 "POST",
@@ -65,16 +61,14 @@ def main():
         pending[video_id] = title
         print(f"{title} [{video_id}]", flush=True)
 
-    if not args.wait:
+    if not wait:
         return
-    deadline = time.monotonic() + args.wait
+    deadline = time.monotonic() + wait
     while pending and time.monotonic() < deadline:
         for video_id, title in list(pending.items()):
             status = request(f"{videos}/{video_id}")
             if status["status"] == "failed" or status["chunks_failed"]:
-                raise SystemExit(
-                    f"{title} failed to index. Check the System page and worker logs."
-                )
+                raise SystemExit(f"{title} failed to index. Check the System page and worker logs.")
             if status["status"] == "ready":
                 print(f"Ready: {title}", flush=True)
                 del pending[video_id]

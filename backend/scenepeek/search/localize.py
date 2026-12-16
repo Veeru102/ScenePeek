@@ -46,11 +46,17 @@ def nms(cands: list[tuple[float, int, int]], k: int = 10, thr: float = 0.7) -> l
     return kept
 
 
+def _smooth(sim: np.ndarray) -> np.ndarray:
+    # mode="same" uses the longer input length. Crop the full convolution to the clock.
+    pad = len(_KERNEL) // 2
+    return np.convolve(sim, _KERNEL, mode="full")[pad : pad + sim.size]
+
+
 def peak_spans(sim: np.ndarray, delta: float = 0.5, k: int = 10) -> list[tuple[float, int, int]]:
     """[(contrast, a, b)] in index units (b exclusive), best first."""
     if sim.size == 0:
         return []
-    s = np.convolve(sim, _KERNEL, mode="same")
+    s = _smooth(sim)
     med = float(np.median(s))
     n = len(s)
     peaks = [i for i in range(n) if s[i] >= s[max(0, i - 1)] and s[i] >= s[min(n - 1, i + 1)]]
@@ -75,7 +81,7 @@ def zscore(x: np.ndarray) -> np.ndarray:
 def sharpness(c: np.ndarray) -> float:
     """How much one moment stands out: (smoothed peak - median) / std. A transcript that matches
     the query in one place scores high; an unrelated one (most QVHighlights vlogs) stays flat."""
-    s = np.convolve(c, _KERNEL, mode="same")
+    s = _smooth(c)
     sd = float(c.std())
     return float((s.max() - np.median(s)) / sd) if sd > 1e-9 else 0.0
 
