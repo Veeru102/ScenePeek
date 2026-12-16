@@ -1,7 +1,6 @@
 """Multi-stage search: plan -> encode -> candidates (parallel) -> fuse -> rerank -> dedup."""
 
 import asyncio
-import functools
 import html
 import re
 import time
@@ -49,6 +48,14 @@ class SearchOptions:
         return cfg.with_overrides(over)
 
 
+@dataclass(frozen=True)
+class Observation:
+    kind: str
+    start_s: float
+    end_s: float
+    sample_times_s: tuple[float, ...] = ()
+
+
 @dataclass
 class ResultHit:
     segment: Segment
@@ -57,6 +64,7 @@ class ResultHit:
     end_s: float
     score: float
     signals: dict[str, float] = field(default_factory=dict)
+    observation: Observation | None = None
 
 
 @dataclass
@@ -68,6 +76,7 @@ class SearchResult:
     lanes: dict[str, list[Hit]] | None = None  # per-lane ranked candidates, only when debug=True
     config: SearchConfig | None = None
     lanes_run: list[str] = field(default_factory=list)
+    lane_sizes: dict[str, int] = field(default_factory=dict)
 
 
 # Model inference (query encoders, cross-encoder) runs on one dedicated thread: never on the event
@@ -77,8 +86,19 @@ class SearchResult:
 _INFER = ThreadPoolExecutor(max_workers=1, thread_name_prefix="inference")
 
 
-async def _infer(fn, *args):
-    return await asyncio.get_running_loop().run_in_executor(_INFER, functools.partial(fn, *args))
+async def _infer(fn, *args, timings=None, stage=None):
+    submitted = time.perf_counter()
+
+    def run():
+        started = time.perf_counter()
+        result = fn(*args)
+        return result, (started - submitted) * 1000, (time.perf_counter() - started) * 1000
+
+    result, queue_ms, compute_ms = await asyncio.get_running_loop().run_in_executor(_INFER, run)
+    if timings is not None:
+        timings[f"{stage}_queue"] = queue_ms
+        timings[f"{stage}_compute"] = compute_ms
+    return result
 
 
 async def _own(fn, *args):
@@ -111,6 +131,13 @@ async def _empty():
     return []
 
 
+async def _join_lanes(*operations):
+    # An admitted request owns its lane sessions until all children have exited.
+    async with asyncio.TaskGroup() as group:
+        tasks = [group.create_task(operation) for operation in operations]
+    return [task.result() for task in tasks]
+
+
 async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None) -> SearchResult:
     opts = opts or SearchOptions()
     cfg = opts.resolve()
@@ -133,7 +160,9 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
     if cfg.localizer == "dense":
         enc["visual"] = True
         enc["text"] = enc["text"] or cfg.localize_evidence.get("text", 0.0) > 0
-    qv = await _infer(_encode, p, enc, cfg.models.get("temporal"))
+    if cfg.localizer == "tempo":  # the learned stage reads frames and transcripts for every query
+        enc["visual"] = enc["text"] = True
+    qv = await _infer(_encode, p, enc, cfg.models.get("temporal"), timings=timings, stage="encode")
     timings["encode"] = (time.perf_counter() - t0) * 1000
 
     k = cfg.candidates
@@ -143,7 +172,7 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
     from scenepeek.ml.versions import short
 
     temporal_key = short(cfg.models.get("temporal", ""))
-    text_c, vis_c, lex_c, ocr_c, cap_c, tmp_c, dense_c = await asyncio.gather(
+    text_c, vis_c, lex_c, ocr_c, cap_c, tmp_c, dense_c = await _join_lanes(
         _own(cand.by_text_vector, qv["text"], k, vids) if on["text"] else _empty(),
         _own(cand.by_visual_vector, qv["visual"], k, vids) if on["visual"] else _empty(),
         _own(cand.by_lexical, p.lexical_terms, p.exact_phrases, k, vids) if on["lexical"] else _empty(),
@@ -165,13 +194,16 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
         "dense": dense_c,
     }
     lanes_run = [m for m, flag in on.items() if flag]
+    lane_sizes = {lane: len(lists[lane]) for lane in lanes_run}
 
     t0 = time.perf_counter()
     fused = fuse(lists, p.weights, cfg.fusion, cfg.rrf_k)
     timings["fuse"] = (time.perf_counter() - t0) * 1000
     total = len(fused)
     if not fused:
-        return SearchResult(p, [], _finish(timings, t_all), 0, config=cfg, lanes_run=lanes_run)
+        return SearchResult(
+            p, [], _finish(timings, t_all), 0, config=cfg, lanes_run=lanes_run, lane_sizes=lane_sizes
+        )
 
     # hydrate top candidates (enough for rerank + dedup headroom)
     top_n = max(cfg.rerank_top_k, opts.limit * 4)
@@ -211,12 +243,37 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
             span = f.spans["temporal"]
         hits.append(Hit(f.segment_id, seg.video_id, span[0], span[1], scored[f.segment_id]))
     hits.sort(key=lambda h: h.score, reverse=True)
+    if cfg.localizer == "tempo":
+        t0 = time.perf_counter()
+        order_hits = await _phase1_order(s, fused[:200], p, cfg, rr)
+        out = await _tempo_localized(s, query, order_hits, seg_rows, videos, qv, cfg, opts, dense_c)
+        timings["localize"] = (time.perf_counter() - t0) * 1000
+        lanes = await _lane_lists(s, fused, lists.keys()) if opts.debug else None
+        return SearchResult(
+            p,
+            out,
+            _finish(timings, t_all),
+            total,
+            lanes,
+            config=cfg,
+            lanes_run=lanes_run,
+            lane_sizes=lane_sizes,
+        )
     if cfg.localizer == "dense":
         t0 = time.perf_counter()
         out = await _localized(s, hits, seg_rows, videos, qv, cfg, opts, rr)
         timings["localize"] = (time.perf_counter() - t0) * 1000
         lanes = await _lane_lists(s, fused, lists.keys()) if opts.debug else None
-        return SearchResult(p, out, _finish(timings, t_all), total, lanes, config=cfg, lanes_run=lanes_run)
+        return SearchResult(
+            p,
+            out,
+            _finish(timings, t_all),
+            total,
+            lanes,
+            config=cfg,
+            lanes_run=lanes_run,
+            lane_sizes=lane_sizes,
+        )
     cap = None if (vids and len(vids) == 1) else cfg.max_hits_per_video
     kept = suppress(hits, cfg.dedup_window_s, cap)[: opts.limit]
     timings["dedup"] = (time.perf_counter() - t0) * 1000
@@ -230,7 +287,9 @@ async def search(s: AsyncSession, query: str, opts: SearchOptions | None = None)
         signals["fused"] = round(f.fused, 4)
         out.append(ResultHit(seg, videos[seg.video_id], h.start_s, h.end_s, round(h.score, 4), signals))
     lanes = await _lane_lists(s, fused, lists.keys()) if opts.debug else None
-    return SearchResult(p, out, _finish(timings, t_all), total, lanes, config=cfg, lanes_run=lanes_run)
+    return SearchResult(
+        p, out, _finish(timings, t_all), total, lanes, config=cfg, lanes_run=lanes_run, lane_sizes=lane_sizes
+    )
 
 
 def _vec(v: np.ndarray) -> str:
@@ -336,6 +395,139 @@ async def _localized(s, hits, seg_rows, videos, qv, cfg: SearchConfig, opts: Sea
     return out
 
 
+async def _phase1_order(s, head200: list, p, cfg: SearchConfig, rr) -> list[Hit]:
+    """The Phase 1 segment ranking over the first 200 fused segments (the order the learned stage
+    takes its candidate videos from), read with a light query instead of hydrating segments."""
+    rows = await s.execute(
+        text("SELECT id, video_id, start_s, end_s FROM segments WHERE id = ANY(:ids)"),
+        {"ids": [f.segment_id for f in head200]},
+    )
+    where = {r[0]: r[1:] for r in rows}
+    scored = _final_scores(head200, p, cfg, rr)
+    hits = [
+        Hit(f.segment_id, *where[f.segment_id], scored[f.segment_id])
+        for f in head200
+        if f.segment_id in where
+    ]
+    hits.sort(key=lambda h: h.score, reverse=True)
+    return hits
+
+
+async def _frame_curves(s, videos: list, q_sig, P: np.ndarray, visual: bool = True) -> dict:
+    """Per-video dense-frame curves as arrays (one row per video, aggregated in SQL): the visual
+    cosine with the query and the K projection terms P (K, 768)."""
+    exprs = ["array_agg(t_s ORDER BY t_s)"]
+    if visual:
+        exprs.append("array_agg(-(embedding <#> CAST(:q AS halfvec)) ORDER BY t_s)")
+    exprs += [f"array_agg(-(embedding <#> CAST(:p{k} AS halfvec)) ORDER BY t_s)" for k in range(len(P))]
+    params = {"v": videos, **{f"p{k}": _vec(P[k]) for k in range(len(P))}}
+    if visual:
+        params["q"] = _vec(q_sig)
+    rows = (
+        await s.execute(
+            text(
+                f"SELECT video_id, {', '.join(exprs)} FROM dense_frames "
+                "WHERE video_id = ANY(:v) GROUP BY video_id"
+            ),
+            params,
+        )
+    ).all()
+    from scenepeek.search import rescore
+
+    out = {}
+    for vid, ts, *cols in rows:
+        t = np.asarray(ts, dtype=np.float64)
+        vis = np.asarray(cols[0], dtype=np.float32) if visual else np.zeros(len(t), dtype=np.float32)
+        pc = cols[1:] if visual else cols
+        proj = np.asarray(pc, dtype=np.float32).T.reshape(len(t), len(P))
+        out[vid] = rescore.VideoEvidence(t, vis, proj, [])
+    return out
+
+
+async def _tempo_localized(
+    s, query: str, hits, seg_rows, videos, qv, cfg: SearchConfig, opts, dense_c
+) -> list:
+    """localizer = "tempo": learned re-ranking of candidate videos + learned localisation
+    (search/rescore.py). Per-second terms are inner products computed in SQL, so the 768-d frame
+    embeddings never leave the database."""
+    from scenepeek.search import rescore, tempo, vscore
+    from scenepeek.search.localize import Span
+
+    tm = tempo.Tempo.load(cfg.tempo_model) if cfg.tempo_model else None  # None: peak-span rule
+    vs = vscore.load(cfg.vscore_model) if cfg.vscore_model else None
+    seg_vid: dict = {}
+    if dense_c:
+        rows = await s.execute(
+            text("SELECT id, video_id FROM segments WHERE id = ANY(:ids)"),
+            {"ids": [c.segment_id for c in dense_c]},
+        )
+        seg_vid = dict(rows.all())
+    order_dense = [seg_vid[c.segment_id] for c in dense_c if c.segment_id in seg_vid]
+    cands, rd, rn = rescore.candidates([h.video_id for h in hits], order_dense, cfg.rescore_videos)
+    if not cands:
+        return []
+    q_sig, q_bge = qv["visual"], qv.get("text")
+    K = tm.k if tm is not None else 0
+    P = tm.proj_vectors(q_sig) if K else np.zeros((0, len(q_sig)), dtype=np.float32)
+    # Two stages when the video order cannot depend on the temporal model (the scorer ignores its
+    # features): rank on the plain visual curve, then fetch the K projection terms and run the
+    # model only for the videos that will be shown. Same results, a fraction of the SQL.
+    two_stage = K > 0 and vs is not None and not vs.uses(vscore.TEMPO)
+    k_first = 0 if two_stage else K
+    ev = await _frame_curves(s, cands, q_sig, P[:k_first])
+    sim_sql = "-(text_embedding <#> CAST(:t AS vector))" if q_bge is not None else "NULL"
+    seg_rows_all = (
+        await s.execute(
+            text(
+                f"SELECT id, video_id, start_s, end_s, text, ocr_text, {sim_sql} FROM segments "
+                "WHERE video_id = ANY(:v)"
+            ),
+            {"v": cands, **({"t": _vec(q_bge)} if q_bge is not None else {})},
+        )
+    ).all()
+    by_video: dict = {}
+    for row in seg_rows_all:
+        by_video.setdefault(row[1], []).append(row)
+    for vid, e in ev.items():
+        e.segs = [
+            {"start_s": a, "end_s": b, "text": tx or "", "ocr_text": oc or "", "text_sim": sim}
+            for _, _, a, b, tx, oc, sim in by_video.get(vid, [])
+        ]
+    single = bool(opts.video_ids) and len(opts.video_ids) == 1
+    per_video = opts.limit if single else cfg.max_hits_per_video
+    ranked = rescore.rescore(
+        query, q_sig, q_bge, cands, ev, rd, rn, None if two_stage else tm, vs, per_video,
+        with_spans=not two_stage,
+    )  # fmt: skip
+    for r in ranked:  # not densely indexed: keep its best segment hits
+        if r.video not in ev:
+            r.spans = [Span(h.start_s, h.end_s, h.score) for h in hits if h.video_id == r.video][:per_video]
+    if two_stage:  # the first opts.limit videos with spans are all interleave can show
+        shown = [r for r in ranked if r.spans or r.video in ev][: opts.limit]
+        need = [r.video for r in shown if r.video in ev]
+        proj = await _frame_curves(s, need, q_sig, P, visual=False) if need else {}
+        for r in shown:
+            if r.video in ev:
+                e = ev[r.video]
+                e.proj = proj[r.video].proj
+                r.spans = rescore.tempo_spans(query, q_sig, q_bge, e, tm, per_video)
+    out = []
+    for r, sp in rescore.interleave(ranked, opts.limit):
+        a, b = sp.start_s, sp.end_s
+        best = max(by_video.get(r.video, []), key=lambda x: min(b, x[3]) - max(a, x[2]), default=None)
+        seg_id = best[0] if best else None
+        seg = seg_rows.get(seg_id) or (await s.get(Segment, seg_id) if seg_id else None)
+        if seg is None:
+            continue
+        video = videos.get(r.video) or await s.get(Video, r.video)
+        out.append(
+            ResultHit(
+                seg, video, a, b, round(r.score, 4), {"span": round(sp.score, 4), "video": round(r.score, 4)}
+            )
+        )
+    return out
+
+
 async def _lane_lists(s: AsyncSession, fused: list, lane_names) -> dict[str, list[Hit]]:
     """Per-lane ranked Hit lists rebuilt from the ranks fusion already recorded (no lane re-runs)."""
     ids = [f.segment_id for f in fused]
@@ -364,10 +556,10 @@ def _final_scores(head: list[Fused], p: QueryPlan, cfg: SearchConfig, rr: dict[u
     """
     mix = cfg.final_mix
     max_f = max(f.fused for f in head) or 1.0
-    w_vis = max(p.weights.get("visual", 0.0), p.weights.get("temporal", 0.0))
+    w_vis = max(p.weights.get(lane, 0.0) for lane in cfg.visual_term_lanes)
     vis_coef = mix["visual"] * min(1.0, max(0.0, w_vis))
     norms = {}
-    for lane in ("visual", "temporal"):
+    for lane in cfg.visual_term_lanes:
         if p.weights.get(lane, 0.0) <= 0:
             continue
         vals = [f.signals[lane] for f in head if lane in f.signals]

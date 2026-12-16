@@ -19,7 +19,6 @@ export function SearchBar({
 }) {
   const [q, setQ] = useState(initial)
   const ref = useRef<HTMLInputElement>(null)
-  useEffect(() => setQ(initial), [initial])
   useEffect(() => {
     if (autoFocus) ref.current?.focus()
   }, [autoFocus])
@@ -41,8 +40,9 @@ export function SearchBar({
         onChange={(e) => setQ(e.target.value)}
         placeholder={placeholder}
         aria-label="Search query"
+        maxLength={500}
         data-search-input=""
-        className={cn('w-full bg-transparent outline-none placeholder:text-fg-dim', size === 'lg' ? 'h-12 text-base' : 'h-9 text-sm')}
+        className={cn('min-w-0 w-full bg-transparent outline-none placeholder:text-fg-dim', size === 'lg' ? 'h-12 text-base' : 'h-9 text-sm')}
       />
       <button
         type="submit"

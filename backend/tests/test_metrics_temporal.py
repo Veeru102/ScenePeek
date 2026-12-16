@@ -47,5 +47,5 @@ def test_mean_ap_averages_thresholds():
 
 def test_temporal_metrics_keys():
     m = temporal_metrics([r(0, 10)], [r(0, 10)])
-    assert set(m) == {"r1@0.5", "r1@0.7", "r5@0.5", "r5@0.7", "map@0.5", "map@0.75", "map"}
+    assert set(m) == {"r1@0.5", "r1@0.7", "r5@0.5", "r5@0.7", "map@0.5", "map@0.75", "map", "c@1", "cmrr"}
     assert all(v == 1.0 for v in m.values())

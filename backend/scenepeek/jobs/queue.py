@@ -91,10 +91,15 @@ _DEAD_SQL = text(
 
 _REAP_SQL = text(
     """
+    WITH expired AS (
+        SELECT id FROM jobs
+        WHERE status = 'running' AND heartbeat_at < now() - make_interval(secs => :timeout)
+        FOR UPDATE SKIP LOCKED
+    )
     UPDATE jobs SET status = CASE WHEN attempts >= max_attempts THEN 'dead' ELSE 'queued' END,
                     last_error = 'lease expired: worker ' || COALESCE(locked_by, '?') || ' went silent',
                     locked_by = NULL, locked_at = NULL, heartbeat_at = NULL
-    WHERE status = 'running' AND heartbeat_at < now() - make_interval(secs => :timeout)
+    WHERE id IN (SELECT id FROM expired)
     RETURNING id, type, status, payload, video_id, last_error
     """
 )

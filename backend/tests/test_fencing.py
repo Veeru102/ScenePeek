@@ -7,7 +7,7 @@ import uuid
 
 import pytest
 from sqlalchemy import text
-from sqlalchemy.exc import IntegrityError, OperationalError
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from scenepeek.jobs import queue as q
@@ -108,24 +108,23 @@ def test_late_completion_cannot_resurrect_a_dead_job(engine):
     assert _job_row(engine, jid).status == "dead"
 
 
-def test_fence_blocks_the_reaper_until_the_write_commits(engine):
-    """The lease check and the result writes are atomic: the reaper cannot requeue mid-commit."""
-    jid = _enqueue(engine)
+def test_reaper_skips_a_fenced_row_and_recovers_other_jobs(engine):
+    _enqueue(engine)
+    _enqueue(engine)
     with engine.begin() as conn:
-        j = q.lease(conn, "w1", ["cpu"])
-        conn.execute(
-            text("UPDATE jobs SET heartbeat_at = now() - interval '1 hour' WHERE id = :id"), {"id": jid}
-        )
-    writer = engine.connect()
-    tx = writer.begin()
-    q.fence(writer, j)
-    with engine.connect() as reaper:
-        reaper.execute(text("SET lock_timeout = '200ms'"))
-        with pytest.raises(OperationalError):  # blocked on the fenced row lock
-            q.reap(reaper, 90)
-        reaper.rollback()
-    tx.commit()
-    writer.close()
+        first = q.lease(conn, "w1", ["cpu"])
+        second = q.lease(conn, "w2", ["cpu"])
+        conn.execute(text("UPDATE jobs SET heartbeat_at = now() - interval '1 hour'"))
+    fenced = first["id"]
+    other = second["id"]
+    with engine.begin() as writer:
+        q.fence(writer, first)
+        with engine.begin() as reaper:
+            reaper.execute(text("SET LOCAL lock_timeout = '200ms'"))
+            assert [r["id"] for r in q.reap(reaper, 90)] == [other]
+        assert _job_row(engine, fenced).status == "running"
+    with engine.begin() as reaper:
+        assert [r["id"] for r in q.reap(reaper, 90)] == [fenced]
 
 
 def test_stalled_worker_end_to_end_writes_nothing(engine):
@@ -178,3 +177,59 @@ def test_segments_are_unique_per_chunk_position(engine):
         s.add(Segment(video_id=vid, chunk_id=cid, index=0, start_s=0, end_s=10))
         with pytest.raises(IntegrityError):
             s.commit()
+
+
+def test_expired_checkpoint_upload_cannot_replace_new_owner_pointer(engine, monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    from scenepeek.ml.whisper import UtteranceOut, Word
+    from scenepeek.pipeline import index as indexing
+
+    video, chunk = _seed(engine)
+    job_id = _enqueue(engine, queue="ml")
+    with engine.begin() as conn:
+        old = q.lease(conn, "old", ["ml"])
+    objects = {}
+    calls = []
+    fresh_ctx = None
+
+    def transcribe(*args, **kwargs):
+        text = "old transcript" if not calls else "new transcript"
+        calls.append(text)
+        return [UtteranceOut(1.0, 2.0, text, [Word(text, 1.0, 2.0)])]
+
+    def upload(data, key, content_type):
+        nonlocal fresh_ctx
+        if key.endswith("-1.json"):
+            _stall_and_reap(engine, job_id)
+            with engine.begin() as conn:
+                fresh = q.lease(conn, "new", ["ml"])
+            fresh_ctx = JobContext(engine, fresh, "new", log)
+            indexing._transcribe_chunk(fresh_ctx, str(video), 0, chunk, 0, 60)
+        objects[key] = data
+
+    log = SimpleNamespace(info=lambda *args, **kwargs: None)
+    storage = SimpleNamespace(
+        object_exists=lambda key: (key in objects, len(objects.get(key, b""))),
+        upload_bytes=upload,
+        internal_client=lambda: SimpleNamespace(
+            get_object=lambda Bucket, Key: {"Body": SimpleNamespace(read=lambda: objects[Key])}
+        ),
+        bucket=lambda: "fixture",
+        audio_key=lambda video_id: "audio.wav",
+    )
+    monkeypatch.setattr(indexing, "storage", storage)
+    monkeypatch.setattr(indexing.whisper, "transcribe", transcribe)
+    monkeypatch.setattr(indexing.media, "cached", lambda *a: tmp_path / "source.wav")
+    monkeypatch.setattr(indexing.media, "workdir", lambda *a: tmp_path)
+    monkeypatch.setattr(indexing.media, "slice_audio", lambda *a: None)
+
+    with pytest.raises(q.LeaseLost):
+        indexing._transcribe_chunk(JobContext(engine, old, "old", log), str(video), 0, chunk, 0, 60)
+    with Session(engine) as session:
+        key = session.get(VideoChunk, chunk).transcript_checkpoint_key
+    assert key.endswith("-2.json")
+    assert len(objects) == 2
+    result = indexing._transcribe_chunk(fresh_ctx, str(video), 0, chunk, 0, 60)
+    assert result[0].text == "new transcript"
+    assert len(calls) == 2

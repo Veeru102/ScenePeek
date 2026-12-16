@@ -1,10 +1,10 @@
-.PHONY: up down logs migrate api-dev worker web-dev install test lint eval eval-real seed eval-suite bench qvh-import observability
+.PHONY: up down logs migrate api-dev worker web-dev install test lint observability seed-demo demo-overload demo-recovery
 
 N ?= 1
 
 install:
-	cd backend && uv sync --extra ml --extra dev --extra bench
-	cd frontend && npm install
+	cd backend && uv sync --locked --extra ml --extra dev --extra bench
+	cd frontend && npm ci
 
 up:
 	docker compose up -d postgres s3 api web
@@ -16,13 +16,13 @@ logs:
 	docker compose logs -f api web
 
 migrate:
-	cd backend && uv run scenepeek migrate
+	cd backend && uv run --locked --env-file ../.env scenepeek migrate
 
 api-dev:
-	cd backend && uv run scenepeek api --reload
+	cd backend && uv run --locked --env-file ../.env scenepeek api --reload
 
 worker:
-	cd backend && for i in $$(seq 1 $(N)); do uv run scenepeek worker & done; wait
+	cd backend && for i in $$(seq 1 $(N)); do uv run --locked --env-file ../.env scenepeek worker & done; wait
 
 web-dev:
 	cd frontend && npm run dev
@@ -33,34 +33,18 @@ test:
 lint:
 	cd backend && uv run ruff check scenepeek tests
 
-eval:
-	cd backend && uv run scenepeek eval run -c ../eval/experiments/synthetic.yaml
-
-# Ablation suite for one dataset (SET = human | auto | qvh_val): lane on/off + rerank + fusion method,
-# then a paired-bootstrap comparison. Specs live in eval/experiments/<SET>_<variant>.yaml; the variant
-# list is per set because not every set has every variant (captions/temporal need opt-in indexing).
-SET ?= human
-VARIANTS_human = text_only siglip_only no_visual no_ocr no_lexical no_rerank rrf ocr_damped visual_damped
-VARIANTS_auto = text_only no_visual no_ocr no_lexical no_rerank rrf ocr_damped visual_damped
-VARIANTS_qvh_val = text_only siglip_only no_visual no_rerank rrf router_fixed
-VARIANTS ?= $(VARIANTS_$(SET))
-eval-suite:
-	cd backend && uv run scenepeek eval run -c ../eval/experiments/$(SET).yaml
-	cd backend && for v in $(VARIANTS); do uv run scenepeek eval run -c ../eval/experiments/$(SET)_$$v.yaml; done
-	cd backend && uv run scenepeek eval compare ../eval/reports/$(SET).json $(foreach v,$(VARIANTS),../eval/reports/$(SET)_$(v).json)
-
-# QVHighlights: annotations go in data/qvhighlights/ (moment_detr release), videos come via yt-dlp.
-# The subsets are fixed and persisted (eval/subsets/*.txt) so every experiment sees the same clips.
-qvh-import:
-	cd backend && uv run scenepeek dataset import qvhighlights --dir ../data/qvhighlights --split val --ids-file ../eval/subsets/qvh_val_150.txt
-	cd backend && uv run scenepeek dataset import qvhighlights --dir ../data/qvhighlights --split train --ids-file ../eval/subsets/qvh_train_250.txt
-	cd backend && uv run scenepeek dataset fetch qvhighlights --split val
-	cd backend && uv run scenepeek dataset fetch qvhighlights --split train
-
-# The reproducible suite: fixed specs + model-free baselines at one clean commit, into
-# eval/results/<sha>/<SET>/ (committed). See eval/PROTOCOL.md.
-bench:
-	./scripts/bench.sh $(SET)
-
 observability:
 	docker compose --profile observability up -d prometheus grafana
+
+DEMO_URL ?= http://localhost:8000
+DEMO_RATES ?= 6 15
+DEMO_OUT ?= /tmp/scenepeek-overload.json
+
+seed-demo:
+	python3 scripts/seed_demo.py --url "$(DEMO_URL)"
+
+demo-overload:
+	backend/.venv/bin/python scripts/phase6_search_load.py "$(DEMO_OUT)" --label local-demo --url "$(DEMO_URL)" --query-file demo/queries.json --rates $(DEMO_RATES) --samples 60 --repetitions 1
+
+demo-recovery:
+	cd backend && uv run --locked pytest -v tests/test_fencing.py::test_expired_checkpoint_upload_cannot_replace_new_owner_pointer tests/test_fencing.py::test_reaper_skips_a_fenced_row_and_recovers_other_jobs

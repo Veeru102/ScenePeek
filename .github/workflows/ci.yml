@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: pgvector/pgvector:pg16
+        image: pgvector/pgvector:0.8.1-pg16
         env:
           POSTGRES_USER: scenepeek
           POSTGRES_PASSWORD: scenepeek
@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
           enable-cache: true
-      - run: uv sync --extra dev
+      - run: uv sync --locked --extra dev
       - run: uv run ruff check scenepeek tests
       - run: uv run ruff format --check scenepeek tests
       - run: uv run pytest -q

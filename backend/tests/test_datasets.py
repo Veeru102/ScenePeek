@@ -154,3 +154,24 @@ def test_random_import_never_samples_sealed_clips(engine, tmp_path):
         # an explicit id list is a deliberate choice (e.g. a pre-registered unsealing)
         import_split(s, QVHighlights(), root, "val", ids=["zzz9_0.0_150.0"], exclude=sealed)
         assert "zzz9_0.0_150.0" in {v.external_id for v in s.scalars(select(DatasetVideo))}
+
+
+def test_vidchapters_adapter_reads_built_rows(tmp_path):
+    import json
+
+    from scenepeek.datasets.vidchapters import VidChapters
+
+    def row(qid, query, a, b):
+        return {"qid": qid, "vid": "abc", "query": query, "duration": 600.0, "relevant_windows": [[a, b]]}
+
+    rows = [row("abc#0", "Wiring the relay", 30.0, 95.0), row("abc#3", "Testing the circuit", 400.0, 520.0)]
+    (tmp_path / "dev.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    a = VidChapters()
+    vids = list(a.iter_videos(tmp_path, "dev"))
+    qs = list(a.iter_queries(tmp_path, "dev"))
+    assert [v.external_id for v in vids] == ["abc"] and vids[0].duration_s == 600.0
+    assert vids[0].source_url.endswith("v=abc")
+    assert [(q.external_id, q.relevant) for q in qs] == [
+        ("abc#0", [(30.0, 95.0)]),
+        ("abc#3", [(400.0, 520.0)]),
+    ]

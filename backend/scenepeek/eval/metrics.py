@@ -131,8 +131,21 @@ def mean_ap(hits: list[Range], relevant: list[Range], thresholds: tuple[float, .
     return sum(average_precision_at_iou(hits, relevant, t) for t in thresholds) / len(thresholds)
 
 
+def center_in(hit: Range, rel: Range) -> bool:
+    """The hit's midpoint lies inside the relevant window (chapter grounding: a long span cannot
+    game it, since a whole-video span's midpoint falls in exactly one chapter)."""
+    mid = (hit.start_s + hit.end_s) / 2
+    return hit.video == rel.video and rel.start_s <= mid < rel.end_s
+
+
+def center_metrics(hits: list[Range], relevant: list[Range], k: int = 10) -> dict[str, float]:
+    ranks = [i for i, h in enumerate(hits[:k], 1) if any(center_in(h, r) for r in relevant)]
+    return {"c@1": 1.0 if ranks and ranks[0] == 1 else 0.0, "cmrr": 1.0 / ranks[0] if ranks else 0.0}
+
+
 def temporal_metrics(hits: list[Range], relevant: list[Range]) -> dict[str, float]:
     return {
+        **center_metrics(hits, relevant),
         "r1@0.5": recall_at_iou(hits, relevant, 1, 0.5),
         "r1@0.7": recall_at_iou(hits, relevant, 1, 0.7),
         "r5@0.5": recall_at_iou(hits, relevant, 5, 0.5),

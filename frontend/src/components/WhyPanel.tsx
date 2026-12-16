@@ -27,9 +27,11 @@ export function WhyPanel({ hit }: { hit: SearchHit }) {
             <span className="text-right font-mono text-fg-muted">{s[l.key].toFixed(2)}</span>
           </div>
         ))}
-        {present.length === 0 && <div className="text-fg-dim">no lane scores recorded</div>}
+        {present.length === 0 && s.span == null && s.video == null && <div className="text-fg-dim">No per-lane scores recorded</div>}
       </div>
       <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-2 font-mono text-fg-muted">
+        {s.span != null && <span>span contrast {s.span.toFixed(3)}</span>}
+        {s.video != null && <span>video rank signal {s.video.toFixed(3)}</span>}
         {s.fused != null && <span>fused {s.fused.toFixed(4)}</span>}
         {s.rerank != null && <span>cross-encoder {s.rerank.toFixed(3)}</span>}
         <span>final {hit.score.toFixed(3)}</span>

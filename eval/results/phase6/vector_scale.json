@@ -1,0 +1,582 @@
+{
+  "postgres": "16.12 (Debian 16.12-1.pgdg12+1)",
+  "pgvector": "0.8.1",
+  "query_count": 24,
+  "k": 600,
+  "scope": {
+    "library": {
+      "rows": 267909,
+      "exact_ms": {
+        "p50": 220.825,
+        "p95": 237.621,
+        "p99": 239.159,
+        "n": 24
+      },
+      "exact_plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 84059.27,
+        "Total Cost": 84060.77,
+        "Plan Rows": 600,
+        "Plan Width": 32,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 84059.27,
+            "Total Cost": 84729.06,
+            "Plan Rows": 267916,
+            "Plan Width": 32,
+            "Sort Key": [
+              "((embedding <=> '[query vector omitted]'::halfvec))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "phase6_dense",
+                "Alias": "phase6_dense",
+                "Startup Cost": 0.0,
+                "Total Cost": 70356.95,
+                "Plan Rows": 267916,
+                "Plan Width": 32
+              }
+            ]
+          }
+        ]
+      },
+      "ann": {
+        "80": {
+          "ms": {
+            "p50": 16.756,
+            "p95": 21.733,
+            "p99": 22.684,
+            "n": 24
+          },
+          "mean_recall": 0.6903472222222222,
+          "min_returned": 600,
+          "plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 1236.75,
+            "Total Cost": 2438.6,
+            "Plan Rows": 600,
+            "Plan Width": 32,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "phase6_dense_hnsw",
+                "Relation Name": "phase6_dense",
+                "Alias": "phase6_dense",
+                "Startup Cost": 1236.75,
+                "Total Cost": 537878.18,
+                "Plan Rows": 267909,
+                "Plan Width": 32,
+                "Order By": "(embedding <=> '[query vector omitted]'::halfvec)"
+              }
+            ]
+          }
+        },
+        "240": {
+          "ms": {
+            "p50": 14.14,
+            "p95": 19.956,
+            "p99": 51.199,
+            "n": 24
+          },
+          "mean_recall": 0.7408333333333333,
+          "min_returned": 600,
+          "plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 2986.34,
+            "Total Cost": 4184.26,
+            "Plan Rows": 600,
+            "Plan Width": 32,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "phase6_dense_hnsw",
+                "Relation Name": "phase6_dense",
+                "Alias": "phase6_dense",
+                "Startup Cost": 2986.34,
+                "Total Cost": 537878.18,
+                "Plan Rows": 267909,
+                "Plan Width": 32,
+                "Order By": "(embedding <=> '[query vector omitted]'::halfvec)"
+              }
+            ]
+          }
+        },
+        "600": {
+          "ms": {
+            "p50": 11.768,
+            "p95": 15.971,
+            "p99": 16.365,
+            "n": 24
+          },
+          "mean_recall": 0.8697222222222222,
+          "min_returned": 600,
+          "plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 6465.24,
+            "Total Cost": 7655.38,
+            "Plan Rows": 600,
+            "Plan Width": 32,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "phase6_dense_hnsw",
+                "Relation Name": "phase6_dense",
+                "Alias": "phase6_dense",
+                "Startup Cost": 6465.24,
+                "Total Cost": 537878.18,
+                "Plan Rows": 267909,
+                "Plan Width": 32,
+                "Order By": "(embedding <=> '[query vector omitted]'::halfvec)"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "quarter": {
+      "rows": 63604,
+      "exact_ms": {
+        "p50": 66.435,
+        "p95": 214.604,
+        "p99": 219.511,
+        "n": 24
+      },
+      "exact_plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 74658.52,
+        "Total Cost": 74660.02,
+        "Plan Rows": 600,
+        "Plan Width": 32,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 74658.52,
+            "Total Cost": 74827.74,
+            "Plan Rows": 67690,
+            "Plan Width": 32,
+            "Sort Key": [
+              "((embedding <=> '[query vector omitted]'::halfvec))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Seq Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "phase6_dense",
+                "Alias": "phase6_dense",
+                "Startup Cost": 0.61,
+                "Total Cost": 71196.57,
+                "Plan Rows": 67690,
+                "Plan Width": 32,
+                "Filter": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607,b5f57969-e5d6-442f-9fbd-cc9fcf54d495,dcab5ff8-862f-49ee-8342-3d3e2b22bf1f,e6089f4a-331f-44ee-861b-8458dcd7b973,2bdce34a-fc80-4f76-8d5e-45d15eaf89a2,6d729a23-a6f7-4f09-89bc-6240fdbdb804,6dac0451-f01f-495b-a570-54b444619a7b,ead57813-2eb3-431f-9046-ad9c5c44dd10,e50a1837-d1cf-4084-9ac1-103bdd828454,a5c3e8f7-9f1d-4e8c-8ac9-cef8687cd0be,913d0a4f-a2e2-4348-879f-49c82bb03ae7,e1298528-f7a3-4333-90b3-12208d37f997,ca3648e7-4959-4e38-8481-05cb5b3abdbd,3ba89998-27b1-4290-a22f-6f9fd4d5eb7b,0830a4e9-387f-40b5-8fda-07e700742c29,7b94c3fb-74a1-4b0a-b7cf-66585548ce77,0460c42f-f4a5-4422-9cb0-c5100308637d,02b05d70-862e-4787-b4a7-8a0c7107af63,96b39335-51a4-4cae-9f6f-80b3863c21ca,cdd38556-e003-4a9f-8bf3-45aea141310f,9388e6da-cedd-4401-9c92-06b03f4dd469,ca764e9f-e537-4209-9894-423c15eaae4e,c6a7987c-4851-4c73-b38d-55cb9625fc79,9616043c-43dc-48ea-9f97-b3d3c4096618,11bf8bc6-ea47-4a29-9378-bc9552a0f994,c1050817-ede6-4b22-958a-b250977b0b5d,8b57ec3f-bf93-46fd-aef0-58345e02654a,384cbd0d-430f-4cd9-998b-897363ce00a6,dc8296c7-a5fb-40a9-9c55-0ec1d9a119da,6f146e86-f439-494c-acd9-a235637fedc8,b49e6bcc-12ab-4e38-96d4-a4bcabaebc5e,7b14fc13-2e2f-4977-8f93-98771be9ef9a,bfbd047c-3400-4aa2-88d4-dab7b938fad5,c1c06b4e-78a1-454c-9bc5-d637d39b3f11,0eb30544-280a-4402-af63-0ecce481fd8e,d7d45c9e-878d-4068-8a3b-7ae4b58b032a,fcef8393-3aa5-4e64-9136-c5c9c3a3f1a4,2fdf9064-0a20-4ac1-9aad-aae9ded08162,f4afa48f-21f6-4287-b1dc-6c87133d4f24,4963cb61-1e8f-4b44-bf34-7e2e421121ff,16de2ddf-4069-40fc-8be8-2e4689228ebc,77075c35-a4ce-48b8-a9e6-465fd000d982,2be94f63-b808-422f-a1c7-5b9d41e8d57e,a35325d3-5c6f-4d8b-839e-82870d193462,d43a5088-c779-4c74-8939-1f5b1af2d50c,4efaff6e-bbb5-4815-aef8-cac24fb97b0b,72515b9d-9587-40a6-9da9-68025509843c,a5979a9c-8bb9-4c99-9169-5191ccbdecb2,60c45dc5-009c-47c0-abcf-f1464815c048,b7913b5f-a014-4b09-a6c2-fdbbd64e2a7c,2f5c69ab-d958-4057-bc17-e956af52a28b,984bd637-aca4-4bf6-95f1-c66b132e29ca,ea583abf-30a4-4df0-afb7-990e8e723b64,7ae1bf3d-780e-4691-907e-0a519a030a32,ae910562-2d19-47e2-ac4a-bb8272af8e97,09e9a0b7-a3ad-4114-8a6f-cb5f5e77d6bf,7b548212-8d73-43e2-aa4b-603bd916eae5,8aeb0121-b332-4bcd-88cc-270d5dcdceef,111f8080-56bf-4a49-ba14-bf36fd764a09,5b1b2c01-b610-4e36-b522-bb29ee0db914,71e8205c-2b7d-4403-8755-af2f3d47e23f,d4d9add6-0d76-4fe1-b075-82e35eb67cc6,facdfcb7-1db7-48b0-8c21-aeb9a0647dfc,98f6a43d-0982-4fd7-947f-f896033b2821,ec3f6ad6-7aed-4bd9-9db1-72faf013194f,67e8371c-4abf-4b13-bcb7-72ec038942dc,176f2ba6-cf25-47c5-ba2d-d90b2157f141,e18710e3-abf7-4bb2-8854-c06e6772493c,ac767a9b-c198-4346-8170-c179b1a69ebc,7cf2367f-4cde-4b1c-a3b3-c950fc406d60,c8a6ddde-c364-41eb-8e6d-c3761732fceb,305ded0e-600b-4188-b515-18a74601e499,f3e25ed6-4806-4a5b-b0c6-e6781c9db6ed,bff4ebe0-c079-426f-aab3-6dbd7d603c61,bf505b79-6a8b-44aa-96de-803153c12753,638b50d0-5aeb-4eeb-a41c-a59b496e3459,ddee0716-41c4-4e75-ab5d-935a96cf5fea,b3c4620b-7def-47f2-b974-4639f0395a02,aeee9edd-030b-4de2-bf85-79fa488326d5,40facfbf-a30b-4df8-a809-ffdbead099d1,5d33b9f8-0df6-41d1-b89d-03468a6bc852,8b29dce0-c08c-4193-8691-f3775600ef2f,0fbe360b-7b1f-4cbf-977d-46fb428c99c0,2128e60a-f067-4977-8f2b-019d3cf876d1,f01922e0-8500-43cd-9ee8-5ac5eb106ebb,9574eeb2-e6ca-422b-85d9-cb352ed27d10,7657263b-f095-4b5d-99ed-680805a2172a,ce788b95-37fd-4dac-8def-1993443deac2,41beb1b3-b1fc-4832-8055-4dd0c2e2a8de,2272b74b-66b2-4d37-9d66-d5633bd175fd,4d054807-51ab-42d1-925d-14f5f8bf26c3,c4967817-694f-4e27-bb2d-5a6f80fc31b4,f783476f-42c1-4018-b57f-5266c820d400,f09112f1-e7b7-4838-bb66-4d3c54fa3a4f,9456e46c-b3b6-45c9-8e92-d0e3ebd84949,66e07bdc-0084-4623-97a3-e27b6bbd773b,64064f4b-5f2d-419c-9dc5-97374be5aefc,4499e19d-f941-477d-9c6e-9f7b0fac6d8f,385bd8b6-4dd1-4c20-818a-0e3e2eae8138,d7647a83-ebec-454a-9a0f-e0664a5ba294,b98b5dd9-1301-44f6-ad8e-2c77d8971177,37397376-5b5f-4bf6-b62a-89554e6bc22e,391c0ede-caa7-4bca-84ce-8436526711ca,ee19b56e-093f-4811-a42f-3a28f6fbc473,6452124d-2c2c-4e96-8325-776ddfdbe1d6,86772f2f-f77d-4323-92b9-a17068d3e9f2,aee4e7cd-26c1-4570-a9fd-5399a1715d83,1bb7190f-06aa-4ce3-b046-cdca9a9b8931,d3696c24-9226-40ea-84f2-ffd30225d683,baa0e845-572c-43ff-b6f5-8e55e440d3ac,36e6638a-05e2-4521-a9ba-f0c372e2fee4,6fa27657-6149-4321-af04-33f23f87a45e,f2be017a-e48c-41e8-affe-94fcddd19ade,5627af99-6f93-4208-a267-483d7a068144,41fe5c67-bfa0-4683-ad65-2a1bb0e1b74b,fdebd6d5-0e9a-4a82-94fa-a0f4cc563465,3bf834d3-e655-47b8-9c70-053b131f1446,e277fe8f-e1a8-4abc-86ae-9d835e9f7cdd,c4a8c06b-52a3-4523-84b8-b5c4e1f643fd,38567ccd-9ab9-4d79-9ba4-4893a0ff3261,31d99aea-afeb-4305-a1ed-b559f4187827,70a594a4-be28-4752-ae1b-c96a5d4e6cf0,52a42dbf-a9b8-410e-a220-d1cefa1b816a,a051f923-d245-48b5-af2c-2eb6f403c974,c18c8be1-79d4-4fb6-a7ad-5347995d3991,f9f54e55-fc4e-4523-bb36-d8b86d5a1ed1,1c5253c7-caa4-4e09-8094-b51b811e34c6,ebc7f625-749c-4099-bfe3-f29e33ead951,079c07d8-2e63-4c19-ad8e-77643f894da3,9d692012-fcef-4af0-bfcc-47137b976bac,0494a1a1-82a4-4cec-814b-0fc5dc99d8ef,3cb5fc5d-8de8-4741-98de-f130c0bc1a72,207bf68d-55d9-43be-97b0-a0bb73fa0d10,7b08f70e-449e-4c1f-910d-2a2407c29901,573e6c95-5132-414e-9edb-204f5109aa25,d3e52296-203f-4ad0-a335-e64de255b177,1bb38d0f-a9be-4715-8921-f053bd32c3db,02059f36-2a21-4dc7-979f-dd0c45c13e2e,93c8af30-f5c9-48bc-83a9-40476436fb03,60abbf08-c73c-4cb0-9f50-92ceb67ffc47,18c7aa78-8483-40de-8bcc-5bdbbbbff82d,63c2cb50-0750-4826-9fa5-c894a2dbd635,f2d2a12f-43cb-4bd0-9740-1876e567b1c1,55bfcc48-0419-4027-aea3-14f445e876c0,c38e270d-3054-4e2c-a076-7f04aa3ca6d8,fc2e1e66-ff18-4b7b-bc7e-a3a0c53f65bc,9a196daf-9740-4619-9d1d-bf1f2aa8c282,163c66fa-3652-4e24-818d-755aa61da69d,00f0774d-943f-44c9-913a-7b0a75457555,f595e6a3-5609-4aa4-94b3-106a595ebb9f,bf9e9c5a-5e11-41f5-a71e-ef430e8309b2,5ea00174-9ba3-4c7c-8a45-7418b868aec8,9703b37d-1bde-4661-9189-39dfa8c380c5,4f2a7fb7-0f82-4e99-865d-b57c79d5ad11,69f72295-a29e-4eb0-bf6a-6824b044879b,2f492b02-472f-4a78-b90a-da91c4fa4d5a,cfac66b3-409b-4b10-992c-18733ad12393,5535b525-9808-4a04-b329-7a3355471640,7a755f12-b22b-49e7-9f35-0be8a731221c,8c62e9cb-6fb9-4012-b2a5-67d40fb74733,f9567006-465f-46be-98be-afc423a29836,2cbfd930-c2a5-4454-93e3-e871a158514e,26abe150-97eb-40fe-9955-02c8e00f94d3,9b85cf0d-27a6-49ed-8702-4ad75c850841,fe52fe06-a9df-4809-9849-390fad5ec74a,941999a6-ac4d-4d0f-bd1f-ab40f6b05e41,488b4f37-9551-4931-aaee-2c2898db5785,771091cb-a429-4a9e-aca8-01fc96b07660,060c2dde-15f6-4538-977a-00377e46cdcc,2dd79471-6fda-4815-baa1-1804fd2bd6e6,3933a3a7-0c77-4a1b-9226-359839f44791,594b1a8a-668c-446c-9c86-aaf1fdaf0614,cf06d48b-7483-4717-8cea-b0464ec7ac68,7a9063cc-152c-461e-8084-e3cc38ce9bf4,0a4d5be9-6ccf-46ec-a6bc-abc36c5fac28,ae82773f-57b8-4cec-9570-6ea862ba2c8a,2b3c1b58-da57-40dd-a17d-cd382dec3a1b,ff4bcc38-5b69-418a-af00-e1b05afe23bf,ae5348ae-1af0-4241-8a47-be94e8715603,21304866-67e4-4a00-aa97-7463188bbd31,9dbebc7e-9368-4f4c-834e-d37f7dcf0504,e09df941-0fff-4ff8-a8fe-20ce04cdc4d6,2087cd27-70f2-4dca-977c-d446099403d6,75aa336a-9ed0-4adf-8084-9e8ddabd179e,6f9a6d34-5cde-45d8-8aaf-8b7bbe06d36b,63c391b4-a80b-4d7f-8144-015baf25626e,9f29f938-6d8b-4d41-8f23-cd070bcc9c6e,de907ffc-348d-4be9-a2e4-f4e63ba05909,623ad9a5-c579-4470-8efc-e72c5e2d1d7e,dbe40532-77d6-4f2f-9850-384e31e4a5c8,3b25936a-9b52-4c8f-bbcc-12df9889f7e4,4b027b05-ef34-41ec-a9cd-5dab197b58dc,5a8faae9-923e-40cf-989c-3ffae7750696,33208b2e-19d8-404f-ab7a-8b270d276899,e4fab90c-e416-4a13-99b6-c009defcbda9,4068a7d2-c8d8-438f-801f-0bc1b35238b7,e351eb67-c135-43ad-bf19-8254cec91cb7,0ce0ad79-4deb-4f19-ae3e-a1a5fd1aceeb,6f6ac608-42a2-46fd-8aa5-695e20df2a1f,8e66e878-02a9-4259-a17c-a12ea5a2a6c6,9d02d3fb-ab1c-44b8-9ec1-912c00dc9b13,71ce8a5e-f92f-44e6-8af3-efe94aa815c1,c8ce90cf-fa02-446f-ada5-7139cdf945ef,264c0e5c-d2eb-48b6-a93a-43a4d98ef000,db4d9c02-730f-4b03-811b-f34ed3c427fb,e9556258-e864-4cf0-b901-8beb4e485ee0,74938c31-e7f7-47aa-8671-cc3ed9ac420a,4f452fa4-b84d-47f6-938c-145aeb49f6d4,ff9e5713-5565-4f47-a903-a83e0177c89a,e91e8fd8-1b90-4fe7-a4f3-28b46182414c,cd59486a-e538-480b-acf4-4d1c0f9a5f34,872af0fa-6c08-4b56-a345-f5330c907003,65352da8-fb45-499c-abb3-27431af74a9f,e76db95f-f450-48ac-a62e-7fd45a17c55a,87d97be6-97f6-43fd-be23-ab41721f56a1,072fe060-5546-49dd-845a-58474ec346db,573e7bb7-a88b-4c4d-a486-c5998ee036d5,395f3416-8404-4064-ac97-d53dc325a928,b95b2968-5cf6-4e43-988d-a7c716af406d,f92c1a28-04e9-475e-917a-932e248487ef,b9c74492-9fe9-4ce0-befa-0f4a662465de,a1646462-0ae5-4c47-afdc-1cddd82161e9,0024d0da-8bd9-457c-a871-b710bea6f328,f065c0f2-3bac-4e4c-8bc3-68f2471140f8,f8b2aaf6-db00-45b1-8131-27fef4f9896d,43ff8aa1-998e-4e40-9dfa-4aa0ba9a6eb2,bafa5513-8c5d-4dfb-8b73-eaa38ce33cfc,f1ff0205-ccae-4eba-9877-68b561c2be93,cc4c564f-222b-4d82-bc06-18b01261e3ca,7cfbda28-e04c-43ea-9538-2b683f29efa0,d6e0108a-cfa7-4544-ac3d-70095b2faca0,f086b873-a9c5-45e8-99eb-b47d7c953fdc,d81a6b86-8e96-4728-b82f-b61085b9808e,547d0632-54df-4d93-ae13-d6f9d3eced0d,c49edb6a-f141-41a5-9bd9-a40aeb95d9f7}'::uuid[]))"
+              }
+            ]
+          }
+        ]
+      },
+      "ann": {
+        "80": {
+          "ms": {
+            "p50": 55.681,
+            "p95": 66.296,
+            "p99": 77.179,
+            "n": 24
+          },
+          "mean_recall": 1.0,
+          "min_returned": 600,
+          "plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 1237.36,
+            "Total Cost": 6001.69,
+            "Plan Rows": 600,
+            "Plan Width": 32,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "phase6_dense_hnsw",
+                "Relation Name": "phase6_dense",
+                "Alias": "phase6_dense",
+                "Startup Cost": 1237.36,
+                "Total Cost": 538717.78,
+                "Plan Rows": 67688,
+                "Plan Width": 32,
+                "Order By": "(embedding <=> '[query vector omitted]'::halfvec)",
+                "Filter": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607,b5f57969-e5d6-442f-9fbd-cc9fcf54d495,dcab5ff8-862f-49ee-8342-3d3e2b22bf1f,e6089f4a-331f-44ee-861b-8458dcd7b973,2bdce34a-fc80-4f76-8d5e-45d15eaf89a2,6d729a23-a6f7-4f09-89bc-6240fdbdb804,6dac0451-f01f-495b-a570-54b444619a7b,ead57813-2eb3-431f-9046-ad9c5c44dd10,e50a1837-d1cf-4084-9ac1-103bdd828454,a5c3e8f7-9f1d-4e8c-8ac9-cef8687cd0be,913d0a4f-a2e2-4348-879f-49c82bb03ae7,e1298528-f7a3-4333-90b3-12208d37f997,ca3648e7-4959-4e38-8481-05cb5b3abdbd,3ba89998-27b1-4290-a22f-6f9fd4d5eb7b,0830a4e9-387f-40b5-8fda-07e700742c29,7b94c3fb-74a1-4b0a-b7cf-66585548ce77,0460c42f-f4a5-4422-9cb0-c5100308637d,02b05d70-862e-4787-b4a7-8a0c7107af63,96b39335-51a4-4cae-9f6f-80b3863c21ca,cdd38556-e003-4a9f-8bf3-45aea141310f,9388e6da-cedd-4401-9c92-06b03f4dd469,ca764e9f-e537-4209-9894-423c15eaae4e,c6a7987c-4851-4c73-b38d-55cb9625fc79,9616043c-43dc-48ea-9f97-b3d3c4096618,11bf8bc6-ea47-4a29-9378-bc9552a0f994,c1050817-ede6-4b22-958a-b250977b0b5d,8b57ec3f-bf93-46fd-aef0-58345e02654a,384cbd0d-430f-4cd9-998b-897363ce00a6,dc8296c7-a5fb-40a9-9c55-0ec1d9a119da,6f146e86-f439-494c-acd9-a235637fedc8,b49e6bcc-12ab-4e38-96d4-a4bcabaebc5e,7b14fc13-2e2f-4977-8f93-98771be9ef9a,bfbd047c-3400-4aa2-88d4-dab7b938fad5,c1c06b4e-78a1-454c-9bc5-d637d39b3f11,0eb30544-280a-4402-af63-0ecce481fd8e,d7d45c9e-878d-4068-8a3b-7ae4b58b032a,fcef8393-3aa5-4e64-9136-c5c9c3a3f1a4,2fdf9064-0a20-4ac1-9aad-aae9ded08162,f4afa48f-21f6-4287-b1dc-6c87133d4f24,4963cb61-1e8f-4b44-bf34-7e2e421121ff,16de2ddf-4069-40fc-8be8-2e4689228ebc,77075c35-a4ce-48b8-a9e6-465fd000d982,2be94f63-b808-422f-a1c7-5b9d41e8d57e,a35325d3-5c6f-4d8b-839e-82870d193462,d43a5088-c779-4c74-8939-1f5b1af2d50c,4efaff6e-bbb5-4815-aef8-cac24fb97b0b,72515b9d-9587-40a6-9da9-68025509843c,a5979a9c-8bb9-4c99-9169-5191ccbdecb2,60c45dc5-009c-47c0-abcf-f1464815c048,b7913b5f-a014-4b09-a6c2-fdbbd64e2a7c,2f5c69ab-d958-4057-bc17-e956af52a28b,984bd637-aca4-4bf6-95f1-c66b132e29ca,ea583abf-30a4-4df0-afb7-990e8e723b64,7ae1bf3d-780e-4691-907e-0a519a030a32,ae910562-2d19-47e2-ac4a-bb8272af8e97,09e9a0b7-a3ad-4114-8a6f-cb5f5e77d6bf,7b548212-8d73-43e2-aa4b-603bd916eae5,8aeb0121-b332-4bcd-88cc-270d5dcdceef,111f8080-56bf-4a49-ba14-bf36fd764a09,5b1b2c01-b610-4e36-b522-bb29ee0db914,71e8205c-2b7d-4403-8755-af2f3d47e23f,d4d9add6-0d76-4fe1-b075-82e35eb67cc6,facdfcb7-1db7-48b0-8c21-aeb9a0647dfc,98f6a43d-0982-4fd7-947f-f896033b2821,ec3f6ad6-7aed-4bd9-9db1-72faf013194f,67e8371c-4abf-4b13-bcb7-72ec038942dc,176f2ba6-cf25-47c5-ba2d-d90b2157f141,e18710e3-abf7-4bb2-8854-c06e6772493c,ac767a9b-c198-4346-8170-c179b1a69ebc,7cf2367f-4cde-4b1c-a3b3-c950fc406d60,c8a6ddde-c364-41eb-8e6d-c3761732fceb,305ded0e-600b-4188-b515-18a74601e499,f3e25ed6-4806-4a5b-b0c6-e6781c9db6ed,bff4ebe0-c079-426f-aab3-6dbd7d603c61,bf505b79-6a8b-44aa-96de-803153c12753,638b50d0-5aeb-4eeb-a41c-a59b496e3459,ddee0716-41c4-4e75-ab5d-935a96cf5fea,b3c4620b-7def-47f2-b974-4639f0395a02,aeee9edd-030b-4de2-bf85-79fa488326d5,40facfbf-a30b-4df8-a809-ffdbead099d1,5d33b9f8-0df6-41d1-b89d-03468a6bc852,8b29dce0-c08c-4193-8691-f3775600ef2f,0fbe360b-7b1f-4cbf-977d-46fb428c99c0,2128e60a-f067-4977-8f2b-019d3cf876d1,f01922e0-8500-43cd-9ee8-5ac5eb106ebb,9574eeb2-e6ca-422b-85d9-cb352ed27d10,7657263b-f095-4b5d-99ed-680805a2172a,ce788b95-37fd-4dac-8def-1993443deac2,41beb1b3-b1fc-4832-8055-4dd0c2e2a8de,2272b74b-66b2-4d37-9d66-d5633bd175fd,4d054807-51ab-42d1-925d-14f5f8bf26c3,c4967817-694f-4e27-bb2d-5a6f80fc31b4,f783476f-42c1-4018-b57f-5266c820d400,f09112f1-e7b7-4838-bb66-4d3c54fa3a4f,9456e46c-b3b6-45c9-8e92-d0e3ebd84949,66e07bdc-0084-4623-97a3-e27b6bbd773b,64064f4b-5f2d-419c-9dc5-97374be5aefc,4499e19d-f941-477d-9c6e-9f7b0fac6d8f,385bd8b6-4dd1-4c20-818a-0e3e2eae8138,d7647a83-ebec-454a-9a0f-e0664a5ba294,b98b5dd9-1301-44f6-ad8e-2c77d8971177,37397376-5b5f-4bf6-b62a-89554e6bc22e,391c0ede-caa7-4bca-84ce-8436526711ca,ee19b56e-093f-4811-a42f-3a28f6fbc473,6452124d-2c2c-4e96-8325-776ddfdbe1d6,86772f2f-f77d-4323-92b9-a17068d3e9f2,aee4e7cd-26c1-4570-a9fd-5399a1715d83,1bb7190f-06aa-4ce3-b046-cdca9a9b8931,d3696c24-9226-40ea-84f2-ffd30225d683,baa0e845-572c-43ff-b6f5-8e55e440d3ac,36e6638a-05e2-4521-a9ba-f0c372e2fee4,6fa27657-6149-4321-af04-33f23f87a45e,f2be017a-e48c-41e8-affe-94fcddd19ade,5627af99-6f93-4208-a267-483d7a068144,41fe5c67-bfa0-4683-ad65-2a1bb0e1b74b,fdebd6d5-0e9a-4a82-94fa-a0f4cc563465,3bf834d3-e655-47b8-9c70-053b131f1446,e277fe8f-e1a8-4abc-86ae-9d835e9f7cdd,c4a8c06b-52a3-4523-84b8-b5c4e1f643fd,38567ccd-9ab9-4d79-9ba4-4893a0ff3261,31d99aea-afeb-4305-a1ed-b559f4187827,70a594a4-be28-4752-ae1b-c96a5d4e6cf0,52a42dbf-a9b8-410e-a220-d1cefa1b816a,a051f923-d245-48b5-af2c-2eb6f403c974,c18c8be1-79d4-4fb6-a7ad-5347995d3991,f9f54e55-fc4e-4523-bb36-d8b86d5a1ed1,1c5253c7-caa4-4e09-8094-b51b811e34c6,ebc7f625-749c-4099-bfe3-f29e33ead951,079c07d8-2e63-4c19-ad8e-77643f894da3,9d692012-fcef-4af0-bfcc-47137b976bac,0494a1a1-82a4-4cec-814b-0fc5dc99d8ef,3cb5fc5d-8de8-4741-98de-f130c0bc1a72,207bf68d-55d9-43be-97b0-a0bb73fa0d10,7b08f70e-449e-4c1f-910d-2a2407c29901,573e6c95-5132-414e-9edb-204f5109aa25,d3e52296-203f-4ad0-a335-e64de255b177,1bb38d0f-a9be-4715-8921-f053bd32c3db,02059f36-2a21-4dc7-979f-dd0c45c13e2e,93c8af30-f5c9-48bc-83a9-40476436fb03,60abbf08-c73c-4cb0-9f50-92ceb67ffc47,18c7aa78-8483-40de-8bcc-5bdbbbbff82d,63c2cb50-0750-4826-9fa5-c894a2dbd635,f2d2a12f-43cb-4bd0-9740-1876e567b1c1,55bfcc48-0419-4027-aea3-14f445e876c0,c38e270d-3054-4e2c-a076-7f04aa3ca6d8,fc2e1e66-ff18-4b7b-bc7e-a3a0c53f65bc,9a196daf-9740-4619-9d1d-bf1f2aa8c282,163c66fa-3652-4e24-818d-755aa61da69d,00f0774d-943f-44c9-913a-7b0a75457555,f595e6a3-5609-4aa4-94b3-106a595ebb9f,bf9e9c5a-5e11-41f5-a71e-ef430e8309b2,5ea00174-9ba3-4c7c-8a45-7418b868aec8,9703b37d-1bde-4661-9189-39dfa8c380c5,4f2a7fb7-0f82-4e99-865d-b57c79d5ad11,69f72295-a29e-4eb0-bf6a-6824b044879b,2f492b02-472f-4a78-b90a-da91c4fa4d5a,cfac66b3-409b-4b10-992c-18733ad12393,5535b525-9808-4a04-b329-7a3355471640,7a755f12-b22b-49e7-9f35-0be8a731221c,8c62e9cb-6fb9-4012-b2a5-67d40fb74733,f9567006-465f-46be-98be-afc423a29836,2cbfd930-c2a5-4454-93e3-e871a158514e,26abe150-97eb-40fe-9955-02c8e00f94d3,9b85cf0d-27a6-49ed-8702-4ad75c850841,fe52fe06-a9df-4809-9849-390fad5ec74a,941999a6-ac4d-4d0f-bd1f-ab40f6b05e41,488b4f37-9551-4931-aaee-2c2898db5785,771091cb-a429-4a9e-aca8-01fc96b07660,060c2dde-15f6-4538-977a-00377e46cdcc,2dd79471-6fda-4815-baa1-1804fd2bd6e6,3933a3a7-0c77-4a1b-9226-359839f44791,594b1a8a-668c-446c-9c86-aaf1fdaf0614,cf06d48b-7483-4717-8cea-b0464ec7ac68,7a9063cc-152c-461e-8084-e3cc38ce9bf4,0a4d5be9-6ccf-46ec-a6bc-abc36c5fac28,ae82773f-57b8-4cec-9570-6ea862ba2c8a,2b3c1b58-da57-40dd-a17d-cd382dec3a1b,ff4bcc38-5b69-418a-af00-e1b05afe23bf,ae5348ae-1af0-4241-8a47-be94e8715603,21304866-67e4-4a00-aa97-7463188bbd31,9dbebc7e-9368-4f4c-834e-d37f7dcf0504,e09df941-0fff-4ff8-a8fe-20ce04cdc4d6,2087cd27-70f2-4dca-977c-d446099403d6,75aa336a-9ed0-4adf-8084-9e8ddabd179e,6f9a6d34-5cde-45d8-8aaf-8b7bbe06d36b,63c391b4-a80b-4d7f-8144-015baf25626e,9f29f938-6d8b-4d41-8f23-cd070bcc9c6e,de907ffc-348d-4be9-a2e4-f4e63ba05909,623ad9a5-c579-4470-8efc-e72c5e2d1d7e,dbe40532-77d6-4f2f-9850-384e31e4a5c8,3b25936a-9b52-4c8f-bbcc-12df9889f7e4,4b027b05-ef34-41ec-a9cd-5dab197b58dc,5a8faae9-923e-40cf-989c-3ffae7750696,33208b2e-19d8-404f-ab7a-8b270d276899,e4fab90c-e416-4a13-99b6-c009defcbda9,4068a7d2-c8d8-438f-801f-0bc1b35238b7,e351eb67-c135-43ad-bf19-8254cec91cb7,0ce0ad79-4deb-4f19-ae3e-a1a5fd1aceeb,6f6ac608-42a2-46fd-8aa5-695e20df2a1f,8e66e878-02a9-4259-a17c-a12ea5a2a6c6,9d02d3fb-ab1c-44b8-9ec1-912c00dc9b13,71ce8a5e-f92f-44e6-8af3-efe94aa815c1,c8ce90cf-fa02-446f-ada5-7139cdf945ef,264c0e5c-d2eb-48b6-a93a-43a4d98ef000,db4d9c02-730f-4b03-811b-f34ed3c427fb,e9556258-e864-4cf0-b901-8beb4e485ee0,74938c31-e7f7-47aa-8671-cc3ed9ac420a,4f452fa4-b84d-47f6-938c-145aeb49f6d4,ff9e5713-5565-4f47-a903-a83e0177c89a,e91e8fd8-1b90-4fe7-a4f3-28b46182414c,cd59486a-e538-480b-acf4-4d1c0f9a5f34,872af0fa-6c08-4b56-a345-f5330c907003,65352da8-fb45-499c-abb3-27431af74a9f,e76db95f-f450-48ac-a62e-7fd45a17c55a,87d97be6-97f6-43fd-be23-ab41721f56a1,072fe060-5546-49dd-845a-58474ec346db,573e7bb7-a88b-4c4d-a486-c5998ee036d5,395f3416-8404-4064-ac97-d53dc325a928,b95b2968-5cf6-4e43-988d-a7c716af406d,f92c1a28-04e9-475e-917a-932e248487ef,b9c74492-9fe9-4ce0-befa-0f4a662465de,a1646462-0ae5-4c47-afdc-1cddd82161e9,0024d0da-8bd9-457c-a871-b710bea6f328,f065c0f2-3bac-4e4c-8bc3-68f2471140f8,f8b2aaf6-db00-45b1-8131-27fef4f9896d,43ff8aa1-998e-4e40-9dfa-4aa0ba9a6eb2,bafa5513-8c5d-4dfb-8b73-eaa38ce33cfc,f1ff0205-ccae-4eba-9877-68b561c2be93,cc4c564f-222b-4d82-bc06-18b01261e3ca,7cfbda28-e04c-43ea-9538-2b683f29efa0,d6e0108a-cfa7-4544-ac3d-70095b2faca0,f086b873-a9c5-45e8-99eb-b47d7c953fdc,d81a6b86-8e96-4728-b82f-b61085b9808e,547d0632-54df-4d93-ae13-d6f9d3eced0d,c49edb6a-f141-41a5-9bd9-a40aeb95d9f7}'::uuid[]))"
+              }
+            ]
+          }
+        },
+        "240": {
+          "ms": {
+            "p50": 54.95,
+            "p95": 58.939,
+            "p99": 59.802,
+            "n": 24
+          },
+          "mean_recall": 1.0,
+          "min_returned": 600,
+          "plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 2986.95,
+            "Total Cost": 7735.77,
+            "Plan Rows": 600,
+            "Plan Width": 32,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "phase6_dense_hnsw",
+                "Relation Name": "phase6_dense",
+                "Alias": "phase6_dense",
+                "Startup Cost": 2986.95,
+                "Total Cost": 538717.78,
+                "Plan Rows": 67688,
+                "Plan Width": 32,
+                "Order By": "(embedding <=> '[query vector omitted]'::halfvec)",
+                "Filter": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607,b5f57969-e5d6-442f-9fbd-cc9fcf54d495,dcab5ff8-862f-49ee-8342-3d3e2b22bf1f,e6089f4a-331f-44ee-861b-8458dcd7b973,2bdce34a-fc80-4f76-8d5e-45d15eaf89a2,6d729a23-a6f7-4f09-89bc-6240fdbdb804,6dac0451-f01f-495b-a570-54b444619a7b,ead57813-2eb3-431f-9046-ad9c5c44dd10,e50a1837-d1cf-4084-9ac1-103bdd828454,a5c3e8f7-9f1d-4e8c-8ac9-cef8687cd0be,913d0a4f-a2e2-4348-879f-49c82bb03ae7,e1298528-f7a3-4333-90b3-12208d37f997,ca3648e7-4959-4e38-8481-05cb5b3abdbd,3ba89998-27b1-4290-a22f-6f9fd4d5eb7b,0830a4e9-387f-40b5-8fda-07e700742c29,7b94c3fb-74a1-4b0a-b7cf-66585548ce77,0460c42f-f4a5-4422-9cb0-c5100308637d,02b05d70-862e-4787-b4a7-8a0c7107af63,96b39335-51a4-4cae-9f6f-80b3863c21ca,cdd38556-e003-4a9f-8bf3-45aea141310f,9388e6da-cedd-4401-9c92-06b03f4dd469,ca764e9f-e537-4209-9894-423c15eaae4e,c6a7987c-4851-4c73-b38d-55cb9625fc79,9616043c-43dc-48ea-9f97-b3d3c4096618,11bf8bc6-ea47-4a29-9378-bc9552a0f994,c1050817-ede6-4b22-958a-b250977b0b5d,8b57ec3f-bf93-46fd-aef0-58345e02654a,384cbd0d-430f-4cd9-998b-897363ce00a6,dc8296c7-a5fb-40a9-9c55-0ec1d9a119da,6f146e86-f439-494c-acd9-a235637fedc8,b49e6bcc-12ab-4e38-96d4-a4bcabaebc5e,7b14fc13-2e2f-4977-8f93-98771be9ef9a,bfbd047c-3400-4aa2-88d4-dab7b938fad5,c1c06b4e-78a1-454c-9bc5-d637d39b3f11,0eb30544-280a-4402-af63-0ecce481fd8e,d7d45c9e-878d-4068-8a3b-7ae4b58b032a,fcef8393-3aa5-4e64-9136-c5c9c3a3f1a4,2fdf9064-0a20-4ac1-9aad-aae9ded08162,f4afa48f-21f6-4287-b1dc-6c87133d4f24,4963cb61-1e8f-4b44-bf34-7e2e421121ff,16de2ddf-4069-40fc-8be8-2e4689228ebc,77075c35-a4ce-48b8-a9e6-465fd000d982,2be94f63-b808-422f-a1c7-5b9d41e8d57e,a35325d3-5c6f-4d8b-839e-82870d193462,d43a5088-c779-4c74-8939-1f5b1af2d50c,4efaff6e-bbb5-4815-aef8-cac24fb97b0b,72515b9d-9587-40a6-9da9-68025509843c,a5979a9c-8bb9-4c99-9169-5191ccbdecb2,60c45dc5-009c-47c0-abcf-f1464815c048,b7913b5f-a014-4b09-a6c2-fdbbd64e2a7c,2f5c69ab-d958-4057-bc17-e956af52a28b,984bd637-aca4-4bf6-95f1-c66b132e29ca,ea583abf-30a4-4df0-afb7-990e8e723b64,7ae1bf3d-780e-4691-907e-0a519a030a32,ae910562-2d19-47e2-ac4a-bb8272af8e97,09e9a0b7-a3ad-4114-8a6f-cb5f5e77d6bf,7b548212-8d73-43e2-aa4b-603bd916eae5,8aeb0121-b332-4bcd-88cc-270d5dcdceef,111f8080-56bf-4a49-ba14-bf36fd764a09,5b1b2c01-b610-4e36-b522-bb29ee0db914,71e8205c-2b7d-4403-8755-af2f3d47e23f,d4d9add6-0d76-4fe1-b075-82e35eb67cc6,facdfcb7-1db7-48b0-8c21-aeb9a0647dfc,98f6a43d-0982-4fd7-947f-f896033b2821,ec3f6ad6-7aed-4bd9-9db1-72faf013194f,67e8371c-4abf-4b13-bcb7-72ec038942dc,176f2ba6-cf25-47c5-ba2d-d90b2157f141,e18710e3-abf7-4bb2-8854-c06e6772493c,ac767a9b-c198-4346-8170-c179b1a69ebc,7cf2367f-4cde-4b1c-a3b3-c950fc406d60,c8a6ddde-c364-41eb-8e6d-c3761732fceb,305ded0e-600b-4188-b515-18a74601e499,f3e25ed6-4806-4a5b-b0c6-e6781c9db6ed,bff4ebe0-c079-426f-aab3-6dbd7d603c61,bf505b79-6a8b-44aa-96de-803153c12753,638b50d0-5aeb-4eeb-a41c-a59b496e3459,ddee0716-41c4-4e75-ab5d-935a96cf5fea,b3c4620b-7def-47f2-b974-4639f0395a02,aeee9edd-030b-4de2-bf85-79fa488326d5,40facfbf-a30b-4df8-a809-ffdbead099d1,5d33b9f8-0df6-41d1-b89d-03468a6bc852,8b29dce0-c08c-4193-8691-f3775600ef2f,0fbe360b-7b1f-4cbf-977d-46fb428c99c0,2128e60a-f067-4977-8f2b-019d3cf876d1,f01922e0-8500-43cd-9ee8-5ac5eb106ebb,9574eeb2-e6ca-422b-85d9-cb352ed27d10,7657263b-f095-4b5d-99ed-680805a2172a,ce788b95-37fd-4dac-8def-1993443deac2,41beb1b3-b1fc-4832-8055-4dd0c2e2a8de,2272b74b-66b2-4d37-9d66-d5633bd175fd,4d054807-51ab-42d1-925d-14f5f8bf26c3,c4967817-694f-4e27-bb2d-5a6f80fc31b4,f783476f-42c1-4018-b57f-5266c820d400,f09112f1-e7b7-4838-bb66-4d3c54fa3a4f,9456e46c-b3b6-45c9-8e92-d0e3ebd84949,66e07bdc-0084-4623-97a3-e27b6bbd773b,64064f4b-5f2d-419c-9dc5-97374be5aefc,4499e19d-f941-477d-9c6e-9f7b0fac6d8f,385bd8b6-4dd1-4c20-818a-0e3e2eae8138,d7647a83-ebec-454a-9a0f-e0664a5ba294,b98b5dd9-1301-44f6-ad8e-2c77d8971177,37397376-5b5f-4bf6-b62a-89554e6bc22e,391c0ede-caa7-4bca-84ce-8436526711ca,ee19b56e-093f-4811-a42f-3a28f6fbc473,6452124d-2c2c-4e96-8325-776ddfdbe1d6,86772f2f-f77d-4323-92b9-a17068d3e9f2,aee4e7cd-26c1-4570-a9fd-5399a1715d83,1bb7190f-06aa-4ce3-b046-cdca9a9b8931,d3696c24-9226-40ea-84f2-ffd30225d683,baa0e845-572c-43ff-b6f5-8e55e440d3ac,36e6638a-05e2-4521-a9ba-f0c372e2fee4,6fa27657-6149-4321-af04-33f23f87a45e,f2be017a-e48c-41e8-affe-94fcddd19ade,5627af99-6f93-4208-a267-483d7a068144,41fe5c67-bfa0-4683-ad65-2a1bb0e1b74b,fdebd6d5-0e9a-4a82-94fa-a0f4cc563465,3bf834d3-e655-47b8-9c70-053b131f1446,e277fe8f-e1a8-4abc-86ae-9d835e9f7cdd,c4a8c06b-52a3-4523-84b8-b5c4e1f643fd,38567ccd-9ab9-4d79-9ba4-4893a0ff3261,31d99aea-afeb-4305-a1ed-b559f4187827,70a594a4-be28-4752-ae1b-c96a5d4e6cf0,52a42dbf-a9b8-410e-a220-d1cefa1b816a,a051f923-d245-48b5-af2c-2eb6f403c974,c18c8be1-79d4-4fb6-a7ad-5347995d3991,f9f54e55-fc4e-4523-bb36-d8b86d5a1ed1,1c5253c7-caa4-4e09-8094-b51b811e34c6,ebc7f625-749c-4099-bfe3-f29e33ead951,079c07d8-2e63-4c19-ad8e-77643f894da3,9d692012-fcef-4af0-bfcc-47137b976bac,0494a1a1-82a4-4cec-814b-0fc5dc99d8ef,3cb5fc5d-8de8-4741-98de-f130c0bc1a72,207bf68d-55d9-43be-97b0-a0bb73fa0d10,7b08f70e-449e-4c1f-910d-2a2407c29901,573e6c95-5132-414e-9edb-204f5109aa25,d3e52296-203f-4ad0-a335-e64de255b177,1bb38d0f-a9be-4715-8921-f053bd32c3db,02059f36-2a21-4dc7-979f-dd0c45c13e2e,93c8af30-f5c9-48bc-83a9-40476436fb03,60abbf08-c73c-4cb0-9f50-92ceb67ffc47,18c7aa78-8483-40de-8bcc-5bdbbbbff82d,63c2cb50-0750-4826-9fa5-c894a2dbd635,f2d2a12f-43cb-4bd0-9740-1876e567b1c1,55bfcc48-0419-4027-aea3-14f445e876c0,c38e270d-3054-4e2c-a076-7f04aa3ca6d8,fc2e1e66-ff18-4b7b-bc7e-a3a0c53f65bc,9a196daf-9740-4619-9d1d-bf1f2aa8c282,163c66fa-3652-4e24-818d-755aa61da69d,00f0774d-943f-44c9-913a-7b0a75457555,f595e6a3-5609-4aa4-94b3-106a595ebb9f,bf9e9c5a-5e11-41f5-a71e-ef430e8309b2,5ea00174-9ba3-4c7c-8a45-7418b868aec8,9703b37d-1bde-4661-9189-39dfa8c380c5,4f2a7fb7-0f82-4e99-865d-b57c79d5ad11,69f72295-a29e-4eb0-bf6a-6824b044879b,2f492b02-472f-4a78-b90a-da91c4fa4d5a,cfac66b3-409b-4b10-992c-18733ad12393,5535b525-9808-4a04-b329-7a3355471640,7a755f12-b22b-49e7-9f35-0be8a731221c,8c62e9cb-6fb9-4012-b2a5-67d40fb74733,f9567006-465f-46be-98be-afc423a29836,2cbfd930-c2a5-4454-93e3-e871a158514e,26abe150-97eb-40fe-9955-02c8e00f94d3,9b85cf0d-27a6-49ed-8702-4ad75c850841,fe52fe06-a9df-4809-9849-390fad5ec74a,941999a6-ac4d-4d0f-bd1f-ab40f6b05e41,488b4f37-9551-4931-aaee-2c2898db5785,771091cb-a429-4a9e-aca8-01fc96b07660,060c2dde-15f6-4538-977a-00377e46cdcc,2dd79471-6fda-4815-baa1-1804fd2bd6e6,3933a3a7-0c77-4a1b-9226-359839f44791,594b1a8a-668c-446c-9c86-aaf1fdaf0614,cf06d48b-7483-4717-8cea-b0464ec7ac68,7a9063cc-152c-461e-8084-e3cc38ce9bf4,0a4d5be9-6ccf-46ec-a6bc-abc36c5fac28,ae82773f-57b8-4cec-9570-6ea862ba2c8a,2b3c1b58-da57-40dd-a17d-cd382dec3a1b,ff4bcc38-5b69-418a-af00-e1b05afe23bf,ae5348ae-1af0-4241-8a47-be94e8715603,21304866-67e4-4a00-aa97-7463188bbd31,9dbebc7e-9368-4f4c-834e-d37f7dcf0504,e09df941-0fff-4ff8-a8fe-20ce04cdc4d6,2087cd27-70f2-4dca-977c-d446099403d6,75aa336a-9ed0-4adf-8084-9e8ddabd179e,6f9a6d34-5cde-45d8-8aaf-8b7bbe06d36b,63c391b4-a80b-4d7f-8144-015baf25626e,9f29f938-6d8b-4d41-8f23-cd070bcc9c6e,de907ffc-348d-4be9-a2e4-f4e63ba05909,623ad9a5-c579-4470-8efc-e72c5e2d1d7e,dbe40532-77d6-4f2f-9850-384e31e4a5c8,3b25936a-9b52-4c8f-bbcc-12df9889f7e4,4b027b05-ef34-41ec-a9cd-5dab197b58dc,5a8faae9-923e-40cf-989c-3ffae7750696,33208b2e-19d8-404f-ab7a-8b270d276899,e4fab90c-e416-4a13-99b6-c009defcbda9,4068a7d2-c8d8-438f-801f-0bc1b35238b7,e351eb67-c135-43ad-bf19-8254cec91cb7,0ce0ad79-4deb-4f19-ae3e-a1a5fd1aceeb,6f6ac608-42a2-46fd-8aa5-695e20df2a1f,8e66e878-02a9-4259-a17c-a12ea5a2a6c6,9d02d3fb-ab1c-44b8-9ec1-912c00dc9b13,71ce8a5e-f92f-44e6-8af3-efe94aa815c1,c8ce90cf-fa02-446f-ada5-7139cdf945ef,264c0e5c-d2eb-48b6-a93a-43a4d98ef000,db4d9c02-730f-4b03-811b-f34ed3c427fb,e9556258-e864-4cf0-b901-8beb4e485ee0,74938c31-e7f7-47aa-8671-cc3ed9ac420a,4f452fa4-b84d-47f6-938c-145aeb49f6d4,ff9e5713-5565-4f47-a903-a83e0177c89a,e91e8fd8-1b90-4fe7-a4f3-28b46182414c,cd59486a-e538-480b-acf4-4d1c0f9a5f34,872af0fa-6c08-4b56-a345-f5330c907003,65352da8-fb45-499c-abb3-27431af74a9f,e76db95f-f450-48ac-a62e-7fd45a17c55a,87d97be6-97f6-43fd-be23-ab41721f56a1,072fe060-5546-49dd-845a-58474ec346db,573e7bb7-a88b-4c4d-a486-c5998ee036d5,395f3416-8404-4064-ac97-d53dc325a928,b95b2968-5cf6-4e43-988d-a7c716af406d,f92c1a28-04e9-475e-917a-932e248487ef,b9c74492-9fe9-4ce0-befa-0f4a662465de,a1646462-0ae5-4c47-afdc-1cddd82161e9,0024d0da-8bd9-457c-a871-b710bea6f328,f065c0f2-3bac-4e4c-8bc3-68f2471140f8,f8b2aaf6-db00-45b1-8131-27fef4f9896d,43ff8aa1-998e-4e40-9dfa-4aa0ba9a6eb2,bafa5513-8c5d-4dfb-8b73-eaa38ce33cfc,f1ff0205-ccae-4eba-9877-68b561c2be93,cc4c564f-222b-4d82-bc06-18b01261e3ca,7cfbda28-e04c-43ea-9538-2b683f29efa0,d6e0108a-cfa7-4544-ac3d-70095b2faca0,f086b873-a9c5-45e8-99eb-b47d7c953fdc,d81a6b86-8e96-4728-b82f-b61085b9808e,547d0632-54df-4d93-ae13-d6f9d3eced0d,c49edb6a-f141-41a5-9bd9-a40aeb95d9f7}'::uuid[]))"
+              }
+            ]
+          }
+        },
+        "600": {
+          "ms": {
+            "p50": 55.594,
+            "p95": 59.832,
+            "p99": 64.253,
+            "n": 24
+          },
+          "mean_recall": 1.0,
+          "min_returned": 600,
+          "plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 6465.85,
+            "Total Cost": 11183.84,
+            "Plan Rows": 600,
+            "Plan Width": 32,
+            "Plans": [
+              {
+                "Node Type": "Index Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Scan Direction": "Forward",
+                "Index Name": "phase6_dense_hnsw",
+                "Relation Name": "phase6_dense",
+                "Alias": "phase6_dense",
+                "Startup Cost": 6465.85,
+                "Total Cost": 538717.78,
+                "Plan Rows": 67688,
+                "Plan Width": 32,
+                "Order By": "(embedding <=> '[query vector omitted]'::halfvec)",
+                "Filter": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607,b5f57969-e5d6-442f-9fbd-cc9fcf54d495,dcab5ff8-862f-49ee-8342-3d3e2b22bf1f,e6089f4a-331f-44ee-861b-8458dcd7b973,2bdce34a-fc80-4f76-8d5e-45d15eaf89a2,6d729a23-a6f7-4f09-89bc-6240fdbdb804,6dac0451-f01f-495b-a570-54b444619a7b,ead57813-2eb3-431f-9046-ad9c5c44dd10,e50a1837-d1cf-4084-9ac1-103bdd828454,a5c3e8f7-9f1d-4e8c-8ac9-cef8687cd0be,913d0a4f-a2e2-4348-879f-49c82bb03ae7,e1298528-f7a3-4333-90b3-12208d37f997,ca3648e7-4959-4e38-8481-05cb5b3abdbd,3ba89998-27b1-4290-a22f-6f9fd4d5eb7b,0830a4e9-387f-40b5-8fda-07e700742c29,7b94c3fb-74a1-4b0a-b7cf-66585548ce77,0460c42f-f4a5-4422-9cb0-c5100308637d,02b05d70-862e-4787-b4a7-8a0c7107af63,96b39335-51a4-4cae-9f6f-80b3863c21ca,cdd38556-e003-4a9f-8bf3-45aea141310f,9388e6da-cedd-4401-9c92-06b03f4dd469,ca764e9f-e537-4209-9894-423c15eaae4e,c6a7987c-4851-4c73-b38d-55cb9625fc79,9616043c-43dc-48ea-9f97-b3d3c4096618,11bf8bc6-ea47-4a29-9378-bc9552a0f994,c1050817-ede6-4b22-958a-b250977b0b5d,8b57ec3f-bf93-46fd-aef0-58345e02654a,384cbd0d-430f-4cd9-998b-897363ce00a6,dc8296c7-a5fb-40a9-9c55-0ec1d9a119da,6f146e86-f439-494c-acd9-a235637fedc8,b49e6bcc-12ab-4e38-96d4-a4bcabaebc5e,7b14fc13-2e2f-4977-8f93-98771be9ef9a,bfbd047c-3400-4aa2-88d4-dab7b938fad5,c1c06b4e-78a1-454c-9bc5-d637d39b3f11,0eb30544-280a-4402-af63-0ecce481fd8e,d7d45c9e-878d-4068-8a3b-7ae4b58b032a,fcef8393-3aa5-4e64-9136-c5c9c3a3f1a4,2fdf9064-0a20-4ac1-9aad-aae9ded08162,f4afa48f-21f6-4287-b1dc-6c87133d4f24,4963cb61-1e8f-4b44-bf34-7e2e421121ff,16de2ddf-4069-40fc-8be8-2e4689228ebc,77075c35-a4ce-48b8-a9e6-465fd000d982,2be94f63-b808-422f-a1c7-5b9d41e8d57e,a35325d3-5c6f-4d8b-839e-82870d193462,d43a5088-c779-4c74-8939-1f5b1af2d50c,4efaff6e-bbb5-4815-aef8-cac24fb97b0b,72515b9d-9587-40a6-9da9-68025509843c,a5979a9c-8bb9-4c99-9169-5191ccbdecb2,60c45dc5-009c-47c0-abcf-f1464815c048,b7913b5f-a014-4b09-a6c2-fdbbd64e2a7c,2f5c69ab-d958-4057-bc17-e956af52a28b,984bd637-aca4-4bf6-95f1-c66b132e29ca,ea583abf-30a4-4df0-afb7-990e8e723b64,7ae1bf3d-780e-4691-907e-0a519a030a32,ae910562-2d19-47e2-ac4a-bb8272af8e97,09e9a0b7-a3ad-4114-8a6f-cb5f5e77d6bf,7b548212-8d73-43e2-aa4b-603bd916eae5,8aeb0121-b332-4bcd-88cc-270d5dcdceef,111f8080-56bf-4a49-ba14-bf36fd764a09,5b1b2c01-b610-4e36-b522-bb29ee0db914,71e8205c-2b7d-4403-8755-af2f3d47e23f,d4d9add6-0d76-4fe1-b075-82e35eb67cc6,facdfcb7-1db7-48b0-8c21-aeb9a0647dfc,98f6a43d-0982-4fd7-947f-f896033b2821,ec3f6ad6-7aed-4bd9-9db1-72faf013194f,67e8371c-4abf-4b13-bcb7-72ec038942dc,176f2ba6-cf25-47c5-ba2d-d90b2157f141,e18710e3-abf7-4bb2-8854-c06e6772493c,ac767a9b-c198-4346-8170-c179b1a69ebc,7cf2367f-4cde-4b1c-a3b3-c950fc406d60,c8a6ddde-c364-41eb-8e6d-c3761732fceb,305ded0e-600b-4188-b515-18a74601e499,f3e25ed6-4806-4a5b-b0c6-e6781c9db6ed,bff4ebe0-c079-426f-aab3-6dbd7d603c61,bf505b79-6a8b-44aa-96de-803153c12753,638b50d0-5aeb-4eeb-a41c-a59b496e3459,ddee0716-41c4-4e75-ab5d-935a96cf5fea,b3c4620b-7def-47f2-b974-4639f0395a02,aeee9edd-030b-4de2-bf85-79fa488326d5,40facfbf-a30b-4df8-a809-ffdbead099d1,5d33b9f8-0df6-41d1-b89d-03468a6bc852,8b29dce0-c08c-4193-8691-f3775600ef2f,0fbe360b-7b1f-4cbf-977d-46fb428c99c0,2128e60a-f067-4977-8f2b-019d3cf876d1,f01922e0-8500-43cd-9ee8-5ac5eb106ebb,9574eeb2-e6ca-422b-85d9-cb352ed27d10,7657263b-f095-4b5d-99ed-680805a2172a,ce788b95-37fd-4dac-8def-1993443deac2,41beb1b3-b1fc-4832-8055-4dd0c2e2a8de,2272b74b-66b2-4d37-9d66-d5633bd175fd,4d054807-51ab-42d1-925d-14f5f8bf26c3,c4967817-694f-4e27-bb2d-5a6f80fc31b4,f783476f-42c1-4018-b57f-5266c820d400,f09112f1-e7b7-4838-bb66-4d3c54fa3a4f,9456e46c-b3b6-45c9-8e92-d0e3ebd84949,66e07bdc-0084-4623-97a3-e27b6bbd773b,64064f4b-5f2d-419c-9dc5-97374be5aefc,4499e19d-f941-477d-9c6e-9f7b0fac6d8f,385bd8b6-4dd1-4c20-818a-0e3e2eae8138,d7647a83-ebec-454a-9a0f-e0664a5ba294,b98b5dd9-1301-44f6-ad8e-2c77d8971177,37397376-5b5f-4bf6-b62a-89554e6bc22e,391c0ede-caa7-4bca-84ce-8436526711ca,ee19b56e-093f-4811-a42f-3a28f6fbc473,6452124d-2c2c-4e96-8325-776ddfdbe1d6,86772f2f-f77d-4323-92b9-a17068d3e9f2,aee4e7cd-26c1-4570-a9fd-5399a1715d83,1bb7190f-06aa-4ce3-b046-cdca9a9b8931,d3696c24-9226-40ea-84f2-ffd30225d683,baa0e845-572c-43ff-b6f5-8e55e440d3ac,36e6638a-05e2-4521-a9ba-f0c372e2fee4,6fa27657-6149-4321-af04-33f23f87a45e,f2be017a-e48c-41e8-affe-94fcddd19ade,5627af99-6f93-4208-a267-483d7a068144,41fe5c67-bfa0-4683-ad65-2a1bb0e1b74b,fdebd6d5-0e9a-4a82-94fa-a0f4cc563465,3bf834d3-e655-47b8-9c70-053b131f1446,e277fe8f-e1a8-4abc-86ae-9d835e9f7cdd,c4a8c06b-52a3-4523-84b8-b5c4e1f643fd,38567ccd-9ab9-4d79-9ba4-4893a0ff3261,31d99aea-afeb-4305-a1ed-b559f4187827,70a594a4-be28-4752-ae1b-c96a5d4e6cf0,52a42dbf-a9b8-410e-a220-d1cefa1b816a,a051f923-d245-48b5-af2c-2eb6f403c974,c18c8be1-79d4-4fb6-a7ad-5347995d3991,f9f54e55-fc4e-4523-bb36-d8b86d5a1ed1,1c5253c7-caa4-4e09-8094-b51b811e34c6,ebc7f625-749c-4099-bfe3-f29e33ead951,079c07d8-2e63-4c19-ad8e-77643f894da3,9d692012-fcef-4af0-bfcc-47137b976bac,0494a1a1-82a4-4cec-814b-0fc5dc99d8ef,3cb5fc5d-8de8-4741-98de-f130c0bc1a72,207bf68d-55d9-43be-97b0-a0bb73fa0d10,7b08f70e-449e-4c1f-910d-2a2407c29901,573e6c95-5132-414e-9edb-204f5109aa25,d3e52296-203f-4ad0-a335-e64de255b177,1bb38d0f-a9be-4715-8921-f053bd32c3db,02059f36-2a21-4dc7-979f-dd0c45c13e2e,93c8af30-f5c9-48bc-83a9-40476436fb03,60abbf08-c73c-4cb0-9f50-92ceb67ffc47,18c7aa78-8483-40de-8bcc-5bdbbbbff82d,63c2cb50-0750-4826-9fa5-c894a2dbd635,f2d2a12f-43cb-4bd0-9740-1876e567b1c1,55bfcc48-0419-4027-aea3-14f445e876c0,c38e270d-3054-4e2c-a076-7f04aa3ca6d8,fc2e1e66-ff18-4b7b-bc7e-a3a0c53f65bc,9a196daf-9740-4619-9d1d-bf1f2aa8c282,163c66fa-3652-4e24-818d-755aa61da69d,00f0774d-943f-44c9-913a-7b0a75457555,f595e6a3-5609-4aa4-94b3-106a595ebb9f,bf9e9c5a-5e11-41f5-a71e-ef430e8309b2,5ea00174-9ba3-4c7c-8a45-7418b868aec8,9703b37d-1bde-4661-9189-39dfa8c380c5,4f2a7fb7-0f82-4e99-865d-b57c79d5ad11,69f72295-a29e-4eb0-bf6a-6824b044879b,2f492b02-472f-4a78-b90a-da91c4fa4d5a,cfac66b3-409b-4b10-992c-18733ad12393,5535b525-9808-4a04-b329-7a3355471640,7a755f12-b22b-49e7-9f35-0be8a731221c,8c62e9cb-6fb9-4012-b2a5-67d40fb74733,f9567006-465f-46be-98be-afc423a29836,2cbfd930-c2a5-4454-93e3-e871a158514e,26abe150-97eb-40fe-9955-02c8e00f94d3,9b85cf0d-27a6-49ed-8702-4ad75c850841,fe52fe06-a9df-4809-9849-390fad5ec74a,941999a6-ac4d-4d0f-bd1f-ab40f6b05e41,488b4f37-9551-4931-aaee-2c2898db5785,771091cb-a429-4a9e-aca8-01fc96b07660,060c2dde-15f6-4538-977a-00377e46cdcc,2dd79471-6fda-4815-baa1-1804fd2bd6e6,3933a3a7-0c77-4a1b-9226-359839f44791,594b1a8a-668c-446c-9c86-aaf1fdaf0614,cf06d48b-7483-4717-8cea-b0464ec7ac68,7a9063cc-152c-461e-8084-e3cc38ce9bf4,0a4d5be9-6ccf-46ec-a6bc-abc36c5fac28,ae82773f-57b8-4cec-9570-6ea862ba2c8a,2b3c1b58-da57-40dd-a17d-cd382dec3a1b,ff4bcc38-5b69-418a-af00-e1b05afe23bf,ae5348ae-1af0-4241-8a47-be94e8715603,21304866-67e4-4a00-aa97-7463188bbd31,9dbebc7e-9368-4f4c-834e-d37f7dcf0504,e09df941-0fff-4ff8-a8fe-20ce04cdc4d6,2087cd27-70f2-4dca-977c-d446099403d6,75aa336a-9ed0-4adf-8084-9e8ddabd179e,6f9a6d34-5cde-45d8-8aaf-8b7bbe06d36b,63c391b4-a80b-4d7f-8144-015baf25626e,9f29f938-6d8b-4d41-8f23-cd070bcc9c6e,de907ffc-348d-4be9-a2e4-f4e63ba05909,623ad9a5-c579-4470-8efc-e72c5e2d1d7e,dbe40532-77d6-4f2f-9850-384e31e4a5c8,3b25936a-9b52-4c8f-bbcc-12df9889f7e4,4b027b05-ef34-41ec-a9cd-5dab197b58dc,5a8faae9-923e-40cf-989c-3ffae7750696,33208b2e-19d8-404f-ab7a-8b270d276899,e4fab90c-e416-4a13-99b6-c009defcbda9,4068a7d2-c8d8-438f-801f-0bc1b35238b7,e351eb67-c135-43ad-bf19-8254cec91cb7,0ce0ad79-4deb-4f19-ae3e-a1a5fd1aceeb,6f6ac608-42a2-46fd-8aa5-695e20df2a1f,8e66e878-02a9-4259-a17c-a12ea5a2a6c6,9d02d3fb-ab1c-44b8-9ec1-912c00dc9b13,71ce8a5e-f92f-44e6-8af3-efe94aa815c1,c8ce90cf-fa02-446f-ada5-7139cdf945ef,264c0e5c-d2eb-48b6-a93a-43a4d98ef000,db4d9c02-730f-4b03-811b-f34ed3c427fb,e9556258-e864-4cf0-b901-8beb4e485ee0,74938c31-e7f7-47aa-8671-cc3ed9ac420a,4f452fa4-b84d-47f6-938c-145aeb49f6d4,ff9e5713-5565-4f47-a903-a83e0177c89a,e91e8fd8-1b90-4fe7-a4f3-28b46182414c,cd59486a-e538-480b-acf4-4d1c0f9a5f34,872af0fa-6c08-4b56-a345-f5330c907003,65352da8-fb45-499c-abb3-27431af74a9f,e76db95f-f450-48ac-a62e-7fd45a17c55a,87d97be6-97f6-43fd-be23-ab41721f56a1,072fe060-5546-49dd-845a-58474ec346db,573e7bb7-a88b-4c4d-a486-c5998ee036d5,395f3416-8404-4064-ac97-d53dc325a928,b95b2968-5cf6-4e43-988d-a7c716af406d,f92c1a28-04e9-475e-917a-932e248487ef,b9c74492-9fe9-4ce0-befa-0f4a662465de,a1646462-0ae5-4c47-afdc-1cddd82161e9,0024d0da-8bd9-457c-a871-b710bea6f328,f065c0f2-3bac-4e4c-8bc3-68f2471140f8,f8b2aaf6-db00-45b1-8131-27fef4f9896d,43ff8aa1-998e-4e40-9dfa-4aa0ba9a6eb2,bafa5513-8c5d-4dfb-8b73-eaa38ce33cfc,f1ff0205-ccae-4eba-9877-68b561c2be93,cc4c564f-222b-4d82-bc06-18b01261e3ca,7cfbda28-e04c-43ea-9538-2b683f29efa0,d6e0108a-cfa7-4544-ac3d-70095b2faca0,f086b873-a9c5-45e8-99eb-b47d7c953fdc,d81a6b86-8e96-4728-b82f-b61085b9808e,547d0632-54df-4d93-ae13-d6f9d3eced0d,c49edb6a-f141-41a5-9bd9-a40aeb95d9f7}'::uuid[]))"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "small": {
+      "rows": 2211,
+      "exact_ms": {
+        "p50": 2.385,
+        "p95": 4.923,
+        "p99": 5.688,
+        "n": 24
+      },
+      "exact_plan": {
+        "Node Type": "Limit",
+        "Parallel Aware": false,
+        "Async Capable": false,
+        "Startup Cost": 9153.78,
+        "Total Cost": 9155.28,
+        "Plan Rows": 600,
+        "Plan Width": 32,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Parent Relationship": "Outer",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 9153.78,
+            "Total Cost": 9160.45,
+            "Plan Rows": 2667,
+            "Plan Width": 32,
+            "Sort Key": [
+              "((embedding <=> '[query vector omitted]'::halfvec))"
+            ],
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Relation Name": "phase6_dense",
+                "Alias": "phase6_dense",
+                "Startup Cost": 60.47,
+                "Total Cost": 9017.38,
+                "Plan Rows": 2667,
+                "Plan Width": 32,
+                "Recheck Cond": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607}'::uuid[]))",
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Index Name": "phase6_dense_video_id_idx",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 59.78,
+                    "Plan Rows": 2667,
+                    "Plan Width": 0,
+                    "Index Cond": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607}'::uuid[]))"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ann": {
+        "80": {
+          "ms": {
+            "p50": 1.72,
+            "p95": 3.318,
+            "p99": 3.651,
+            "n": 24
+          },
+          "mean_recall": 1.0,
+          "min_returned": 600,
+          "plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 9153.78,
+            "Total Cost": 9155.28,
+            "Plan Rows": 600,
+            "Plan Width": 32,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 9153.78,
+                "Total Cost": 9160.45,
+                "Plan Rows": 2667,
+                "Plan Width": 32,
+                "Sort Key": [
+                  "((embedding <=> '[query vector omitted]'::halfvec))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Heap Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "phase6_dense",
+                    "Alias": "phase6_dense",
+                    "Startup Cost": 60.47,
+                    "Total Cost": 9017.38,
+                    "Plan Rows": 2667,
+                    "Plan Width": 32,
+                    "Recheck Cond": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607}'::uuid[]))",
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Index Name": "phase6_dense_video_id_idx",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 59.78,
+                        "Plan Rows": 2667,
+                        "Plan Width": 0,
+                        "Index Cond": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607}'::uuid[]))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "240": {
+          "ms": {
+            "p50": 1.519,
+            "p95": 2.616,
+            "p99": 23.481,
+            "n": 24
+          },
+          "mean_recall": 1.0,
+          "min_returned": 600,
+          "plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 9153.78,
+            "Total Cost": 9155.28,
+            "Plan Rows": 600,
+            "Plan Width": 32,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 9153.78,
+                "Total Cost": 9160.45,
+                "Plan Rows": 2667,
+                "Plan Width": 32,
+                "Sort Key": [
+                  "((embedding <=> '[query vector omitted]'::halfvec))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Heap Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "phase6_dense",
+                    "Alias": "phase6_dense",
+                    "Startup Cost": 60.47,
+                    "Total Cost": 9017.38,
+                    "Plan Rows": 2667,
+                    "Plan Width": 32,
+                    "Recheck Cond": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607}'::uuid[]))",
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Index Name": "phase6_dense_video_id_idx",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 59.78,
+                        "Plan Rows": 2667,
+                        "Plan Width": 0,
+                        "Index Cond": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607}'::uuid[]))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "600": {
+          "ms": {
+            "p50": 1.665,
+            "p95": 2.627,
+            "p99": 2.82,
+            "n": 24
+          },
+          "mean_recall": 1.0,
+          "min_returned": 600,
+          "plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 9153.78,
+            "Total Cost": 9155.28,
+            "Plan Rows": 600,
+            "Plan Width": 32,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 9153.78,
+                "Total Cost": 9160.45,
+                "Plan Rows": 2667,
+                "Plan Width": 32,
+                "Sort Key": [
+                  "((embedding <=> '[query vector omitted]'::halfvec))"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Heap Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "phase6_dense",
+                    "Alias": "phase6_dense",
+                    "Startup Cost": 60.47,
+                    "Total Cost": 9017.38,
+                    "Plan Rows": 2667,
+                    "Plan Width": 32,
+                    "Recheck Cond": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607}'::uuid[]))",
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Index Name": "phase6_dense_video_id_idx",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 59.78,
+                        "Plan Rows": 2667,
+                        "Plan Width": 0,
+                        "Index Cond": "(video_id = ANY ('{5f64cf39-5223-4746-a161-d73173b51f74,ecd58d7a-abec-40e4-8641-ef1e06856bad,85277c05-816e-48dc-93aa-e373c6161ea8,0abbb09a-c3f9-419a-8c76-6bdac67c2667,0142e555-2ef0-498f-9ec0-c62c85f384a5,48757afb-389e-45df-a0af-83e741061df4,d75ae5ea-0373-47b3-8acf-3cde51e18c11,fe439387-fdc6-4035-87cd-648fab14bbb0,1c343f0a-0d5d-4a75-b12f-1071238e3607}'::uuid[]))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "table_bytes": 548929536,
+  "build_s": 46.97587150000618,
+  "hnsw_bytes": 541671424
+}

@@ -53,6 +53,30 @@ def paired_bootstrap_test(
     return sum(deltas) / m, lo, hi, min(1.0, 2 * min(below, above))
 
 
+def cluster_bootstrap_test(
+    deltas: list[float], clusters: list[str], n: int = 10_000, seed: int = 0
+) -> tuple[float, float, float, float]:
+    """paired_bootstrap_test resampling whole clusters (e.g. all queries of one video), for queries
+    that are not independent. Returns the per-query mean delta, its CI and two-sided p."""
+    if not deltas or all(d == 0 for d in deltas):
+        return 0.0, 0.0, 0.0, 1.0
+    groups: dict[str, list[float]] = {}
+    for d, c in zip(deltas, clusters, strict=True):
+        groups.setdefault(c, []).append(d)
+    sums = [(sum(v), len(v)) for v in groups.values()]
+    rng = random.Random(seed)
+    k = len(sums)
+    means = []
+    for _ in range(n):
+        draw = rng.choices(sums, k=k)
+        means.append(sum(s for s, _ in draw) / sum(c for _, c in draw))
+    means.sort()
+    lo, hi = means[int(0.025 * (n - 1))], means[int(0.975 * (n - 1))]
+    below = sum(1 for x in means if x <= 0) / n
+    above = sum(1 for x in means if x >= 0) / n
+    return sum(deltas) / len(deltas), lo, hi, min(1.0, 2 * min(below, above))
+
+
 def holm(pvals: list[float]) -> list[float]:
     """Holm-Bonferroni adjusted p-values (step-down, monotone), same order as the input."""
     order = sorted(range(len(pvals)), key=lambda i: pvals[i])

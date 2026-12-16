@@ -3,6 +3,7 @@
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from PIL import Image
 from sqlalchemy import delete, func, select
@@ -35,6 +36,7 @@ def index_chunk(ctx: JobContext, payload: dict) -> None:
     settings = get_settings()
     video_id, idx = payload["video_id"], int(payload["chunk_index"])
     with ctx.session() as s:
+        ctx.fence(s)
         chunk = s.scalar(select(VideoChunk).where(VideoChunk.video_id == video_id, VideoChunk.index == idx))
         if chunk is None:
             raise q.NonRetryableError(f"chunk {idx} missing")
@@ -58,6 +60,7 @@ def index_chunk(ctx: JobContext, payload: dict) -> None:
 def _set_stage(ctx: JobContext, chunk_id, stage: str) -> None:
     ctx.check_lease()
     with ctx.session() as s:
+        ctx.fence(s)
         s.get(VideoChunk, chunk_id).stage = stage
         s.commit()
 
@@ -66,10 +69,12 @@ def transcript_key(video_id: str, chunk_index: int) -> str:
     return f"videos/{video_id}/chunks/{chunk_index}/utterances.json"
 
 
-def _transcribe_chunk(ctx, video_id: str, idx: int, start: float, end: float) -> list[UtteranceOut]:
+def _transcribe_chunk(ctx, video_id: str, idx: int, chunk_id, start: float, end: float) -> list[UtteranceOut]:
     """Whisper is the expensive stage, so its output is checkpointed to storage: a retry after a
     crash in embedding/OCR/write reuses the transcript instead of re-running ASR."""
-    key = transcript_key(video_id, idx)
+    with ctx.session() as s:
+        checkpoint_key = s.get(VideoChunk, chunk_id).transcript_checkpoint_key
+    key = checkpoint_key or transcript_key(video_id, idx)
     model = get_settings().whisper_model
     exists, _ = storage.object_exists(key)
     if exists:
@@ -87,10 +92,11 @@ def _transcribe_chunk(ctx, video_id: str, idx: int, start: float, end: float) ->
             return utterances
 
     audio = media.cached(video_id, storage.audio_key(video_id), "audio.wav")
-    slice_path = media.workdir(video_id, f"chunk_{idx}") / "audio.wav"
     slice_start = max(0.0, start - AUDIO_PAD_S)
-    media.slice_audio(audio, slice_path, slice_start, end + AUDIO_PAD_S)
-    utterances = whisper.transcribe(slice_path, offset_s=slice_start)
+    with TemporaryDirectory(prefix="asr-", dir=media.workdir(video_id, f"chunk_{idx}")) as scratch:
+        slice_path = Path(scratch) / "audio.wav"
+        media.slice_audio(audio, slice_path, slice_start, end + AUDIO_PAD_S)
+        utterances = whisper.transcribe(slice_path, offset_s=slice_start)
     for u in utterances:
         u.words = [w for w in u.words if start <= w.s < end]
     utterances = [u for u in utterances if u.words]
@@ -107,15 +113,24 @@ def _transcribe_chunk(ctx, video_id: str, idx: int, start: float, end: float) ->
         for u in utterances
     ]
     checkpoint = json.dumps({"model": model, "utterances": payload}).encode()
-    storage.upload_bytes(checkpoint, key, "application/json")
+    # Upload outside the database transaction. Only the owner can publish the pointer.
+    # A stale worker can leave an unreferenced object but cannot overwrite a newer attempt.
+    attempt_key = f"videos/{video_id}/chunks/{idx}/transcripts/{ctx.job['id']}-{ctx.job['attempts']}.json"
+    ctx.check_lease()
+    storage.upload_bytes(checkpoint, attempt_key, "application/json")
+    with ctx.session() as s:
+        ctx.fence(s)
+        s.get(VideoChunk, chunk_id).transcript_checkpoint_key = attempt_key
+        s.commit()
     ctx.log.info("transcribed", utterances=len(utterances), words=sum(len(u.words) for u in utterances))
     return utterances
 
 
 def _index(ctx, video_id: str, idx: int, chunk_id, start: float, end: float, settings) -> None:
     # 1. transcribe (or reuse the checkpointed transcript)
-    utterances = _transcribe_chunk(ctx, video_id, idx, start, end)
+    utterances = _transcribe_chunk(ctx, video_id, idx, chunk_id, start, end)
     with ctx.session() as s:
+        ctx.fence(s)
         s.get(VideoChunk, chunk_id).transcribed_at = datetime.now(UTC)
         s.commit()
 

@@ -76,7 +76,7 @@ class QVHighlights:
                 meta={"saliency_scores": r.get("saliency_scores"), "duration": r.get("duration")},
             )
 
-    def fetch(self, video: VideoSpec, dest: Path) -> None:
+    def fetch(self, video: VideoSpec, dest: Path, max_height: int = 480) -> None:
         ytdlp = _ytdlp()
         if ytdlp is None:
             raise RuntimeError("yt-dlp is not installed (uv sync --extra bench)")
@@ -91,7 +91,7 @@ class QVHighlights:
             "--retries",
             "3",
             "-f",
-            "bv*[height<=480][ext=mp4]+ba[ext=m4a]/b[height<=480][ext=mp4]/b[height<=480]",
+            f"bv*[height<={max_height}][ext=mp4]+ba[ext=m4a]/b[height<={max_height}][ext=mp4]/b[height<={max_height}]",
             "--download-sections",
             f"*{start:.0f}-{end:.0f}",
             "--force-keyframes-at-cuts",
@@ -101,20 +101,24 @@ class QVHighlights:
             str(dest),
             video.source_url,
         ]
-        # yt-dlp hands the section download to ffmpeg; a stalled stream would otherwise hang the
-        # worker forever, because a plain timeout kills yt-dlp but not the ffmpeg it spawned
-        proc = subprocess.Popen(
-            cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True
-        )
-        try:
-            out, err = proc.communicate(timeout=600)
-        except subprocess.TimeoutExpired:
-            os.killpg(proc.pid, signal.SIGKILL)
-            proc.communicate()
-            dest.unlink(missing_ok=True)
-            raise RuntimeError(f"yt-dlp stalled for 10 minutes on {video.external_id}") from None
-        if proc.returncode != 0 or not dest.exists():
-            err = (err or out)[-2000:]
-            if any(m in err.lower() for m in _UNAVAILABLE_MARKERS):
-                raise Unavailable(err)
-            raise RuntimeError(f"yt-dlp failed: {err}")
+        run_ytdlp(cmd, dest, video.external_id, timeout_s=600)
+
+
+def run_ytdlp(cmd: list[str], dest: Path, label: str, timeout_s: int) -> None:
+    """Run yt-dlp in its own process group. A stalled ffmpeg child would otherwise hang the worker
+    forever, because a plain timeout kills yt-dlp but not the ffmpeg it spawned."""
+    proc = subprocess.Popen(
+        cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True
+    )
+    try:
+        out, err = proc.communicate(timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        proc.communicate()
+        dest.unlink(missing_ok=True)
+        raise RuntimeError(f"yt-dlp stalled for {timeout_s // 60} minutes on {label}") from None
+    if proc.returncode != 0 or not dest.exists():
+        err = (err or out)[-2000:]
+        if any(m in err.lower() for m in _UNAVAILABLE_MARKERS):
+            raise Unavailable(err)
+        raise RuntimeError(f"yt-dlp failed: {err}")

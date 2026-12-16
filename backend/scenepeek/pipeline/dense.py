@@ -3,8 +3,10 @@
 The same SigLIP image tower as the keyframes, at 1 fps over the web transcode. Index time adds one
 ffmpeg pass per chunk and ~14 ms of SigLIP per second of video on MPS (2.1 s per 150 s clip)."""
 
-import shutil
 import uuid
+from contextlib import ExitStack
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from PIL import Image
@@ -26,17 +28,11 @@ log = get_logger(__name__)
 def embed_span(video_id: str, idx: int, start: float, end: float) -> tuple[list[float], np.ndarray]:
     """(t_s, embeddings) for every second in [start, end) of the video."""
     src = media.cached(video_id, storage.web_key(video_id), "web.mp4")
-    out_dir = media.workdir(video_id, f"chunk_{idx}", "dense")
-    try:
-        paths = media.sample_frames(src, out_dir, start, end, FPS, WIDTH)
-        ims = [Image.open(p) for p in paths]
-        try:
-            vecs = siglip.embed_images(ims)
-        finally:
-            for im in ims:
-                im.close()
-    finally:
-        shutil.rmtree(out_dir, ignore_errors=True)
+    with TemporaryDirectory(prefix="dense-", dir=media.workdir(video_id, f"chunk_{idx}")) as scratch:
+        paths = media.sample_frames(src, Path(scratch), start, end, FPS, WIDTH)
+        with ExitStack() as stack:
+            images = [stack.enter_context(Image.open(path)) for path in paths]
+            vecs = siglip.embed_images(images)
     ts = [round(start + i / FPS, 3) for i in range(len(vecs))]
     keep = [i for i, t in enumerate(ts) if t < end]  # ffmpeg can emit a frame on the boundary
     return [ts[i] for i in keep], np.asarray(vecs)[keep]

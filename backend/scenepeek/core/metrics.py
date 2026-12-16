@@ -32,6 +32,9 @@ VIDEO_INDEX_WALL = Histogram(
     buckets=(30, 60, 120, 300, 600, 1200, 1800, 3600),
 )
 
+SEARCH_ACTIVE = Gauge("scenepeek_search_active", "Admitted HTTP searches in this process")
+SEARCH_REJECTED = Counter("scenepeek_search_rejected_total", "HTTP searches rejected at capacity")
+
 SEARCH_LATENCY = Histogram(
     "scenepeek_search_latency_seconds",
     "Search latency by stage",

@@ -94,7 +94,7 @@ export function VideoDetailPage() {
                   {search.data.hits.length} matches · {search.data.timings_ms.total.toFixed(0)} ms · markers shown on the timeline
                 </div>
                 {search.data.hits.map((h, i) => (
-                  <ResultCard key={h.segment_id} hit={h} index={i} showVideo={false} onPlay={(hit) => seek(hit.start_s)} />
+                  <ResultCard key={`${h.segment_id}:${h.start_s}:${h.end_s}`} hit={h} index={i} showVideo={false} onPlay={(hit) => seek(hit.start_s)} />
                 ))}
               </div>
             )}

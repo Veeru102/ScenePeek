@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scenepeek}
       POSTGRES_DB: ${POSTGRES_DB:-scenepeek}
     ports:
-      - "${POSTGRES_PORT:-5434}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -33,7 +33,7 @@ services:
         exec weed server -dir=/data -ip=s3 -ip.bind=0.0.0.0 -volume.max=0 -master.volumeSizeLimitMB=1024
         -s3 -s3.port=8333 -s3.config=/tmp/s3.json
     ports:
-      - "9000:8333"
+      - "127.0.0.1:9000:8333"
     volumes:
       - s3data:/data
     healthcheck:
@@ -54,7 +54,7 @@ services:
       HF_HOME: /models
       RERANK_TOP_K: 15  # CPU reranking; the host API (make api-dev) uses the default 30 on MPS
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./backend:/app
       - hfcache:/models
@@ -64,7 +64,12 @@ services:
       s3:
         condition: service_healthy
     command: >
-      sh -c "scenepeek migrate && scenepeek api --host 0.0.0.0 --port 8000 --reload"
+      sh -c "scenepeek migrate && scenepeek api --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
   web:
     image: node:24-alpine
@@ -74,12 +79,13 @@ services:
       # keep the container's linux node_modules out of the host checkout (macOS npm test/build)
       - /app/node_modules
     ports:
-      - "5173:5173"
+      - "127.0.0.1:5173:5173"
     environment:
       VITE_API_URL: http://localhost:8000
     command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
 
   # Optional: run the worker in Docker (CPU only). On macOS prefer `make worker` on the host.
   worker:
@@ -99,7 +105,7 @@ services:
       - workercache:/cache
       - hfcache:/models
     depends_on:
-      postgres:
+      api:
         condition: service_healthy
     command: scenepeek worker
 
@@ -109,7 +115,7 @@ services:
     volumes:
       - ./docs/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
@@ -120,7 +126,7 @@ services:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
     ports:
-      - "3001:3000"
+      - "127.0.0.1:3001:3000"
     volumes:
       - ./docs/observability/grafana:/etc/grafana/provisioning:ro
     depends_on:

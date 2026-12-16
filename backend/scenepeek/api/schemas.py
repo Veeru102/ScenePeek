@@ -1,7 +1,8 @@
 import uuid
 from datetime import datetime
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 
 class VideoCreate(BaseModel):
@@ -115,11 +116,59 @@ class SearchHit(BaseModel):
 
 
 class SearchResponse(BaseModel):
+    lane_sizes: dict[str, int] = Field(default_factory=dict)
     query: str
     plan: dict
     hits: list[SearchHit]
     timings_ms: dict[str, float]
     total_candidates: int
+
+
+EventClause = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+
+
+class SequenceRequest(BaseModel):
+    first: EventClause
+    second: EventClause
+    first_source: Literal["speech", "ocr"] | None = None
+    second_source: Literal["speech", "ocr"] | None = None
+    refine_ocr: bool = False
+    require_evidence: bool = False
+    min_gap_s: float = Field(default=0, ge=0, le=3600)
+    max_gap_s: float = Field(default=30, ge=0, le=3600)
+    video_ids: list[uuid.UUID] | None = Field(default=None, min_length=1)
+    limit: int = Field(default=10, ge=1, le=20)
+
+    @model_validator(mode="after")
+    def validate_gap(self):
+        if self.require_evidence and (self.first_source is None or self.second_source is None):
+            raise ValueError("require_evidence needs explicit sources for both clauses")
+        if self.min_gap_s > self.max_gap_s:
+            raise ValueError("min_gap_s must be at most max_gap_s")
+        return self
+
+
+class SequenceObservation(BaseModel):
+    kind: str
+    start_s: float
+    end_s: float
+    sample_times_s: tuple[float, ...]
+
+
+class SequenceHit(BaseModel):
+    first: SearchHit
+    second: SearchHit
+    gap_s: float
+    score: float
+    first_observation: SequenceObservation | None = None
+    second_observation: SequenceObservation | None = None
+
+
+class SequenceResponse(BaseModel):
+    hits: list[SequenceHit]
+    timings_ms: dict[str, float]
+    status: Literal["matched", "abstained", "no_match"]
+    refinement: dict[str, int] | None = None
 
 
 class JobOut(BaseModel):

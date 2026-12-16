@@ -174,7 +174,8 @@ def test_corpus_scope_searches_the_declared_corpus_and_refuses_sealed_clips(engi
         assert {q.video_key for q in qs} == {"v1"}
         assert set(ex.resolve_corpus(s, spec, vids)) == {ids["v1"], ids["v2"]}  # v2 is a distractor
         (tmp_path / "eval/subsets").mkdir(parents=True)
-        (tmp_path / ex.HELDOUT_FILE).write_text("v2\n")
+        monkeypatch.setattr(ex, "SEALED_FILES", {"unit_yaml": ["eval/subsets/sealed.txt"]})
+        (tmp_path / "eval/subsets/sealed.txt").write_text("v2\n")
         with pytest.raises(ex.SealedSplit):
             ex.resolve_corpus(s, spec, vids)
         narrow = ex.ExperimentSpec(

@@ -1,0 +1,30 @@
+{
+    "method": "Historical, unpaired worker timing samples in milliseconds; mixed videos and configurations",
+    "stages": {
+        "infer.rapidocr": {
+            "n": 70857,
+            "p50_ms": 149.9,
+            "p95_ms": 436.8
+        },
+        "job.index_chunk": {
+            "n": 4886,
+            "p50_ms": 14587.6,
+            "p95_ms": 38934.4
+        },
+        "infer.text_embed": {
+            "n": 14954,
+            "p50_ms": 55.4,
+            "p95_ms": 470.2
+        },
+        "infer.siglip_image": {
+            "n": 7929,
+            "p50_ms": 433.7,
+            "p95_ms": 1279.2
+        },
+        "infer.whisper_faster_whisper": {
+            "n": 4882,
+            "p50_ms": 10097.2,
+            "p95_ms": 34846.5
+        }
+    }
+}

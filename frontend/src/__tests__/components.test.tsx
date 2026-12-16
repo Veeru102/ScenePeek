@@ -1,4 +1,7 @@
 import { render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { ResultCard } from '@/components/ResultCard'
+import { SearchDiagnostics } from '@/components/SearchDiagnostics'
 import { describe, expect, it } from 'vitest'
 import { SignalChips } from '@/components/SignalChips'
 import { WhyPanel } from '@/components/WhyPanel'
@@ -39,4 +42,26 @@ describe('WhyPanel', () => {
     expect(screen.getByText('a robot standing in a room')).toBeInTheDocument()
     expect(screen.getByText('SLIDE TITLE')).toBeInTheDocument()
   })
+})
+
+it('keeps fractional timestamp links and treats transcript text as text', () => {
+  const text = '<img src=x onerror=alert(1)>'
+  render(<MemoryRouter><ResultCard
+    hit={{ ...hit, start_s: 12.34, text, snippet_html: text }}
+    index={0}
+    onPlay={() => undefined}
+  /></MemoryRouter>)
+  expect(screen.getByRole('link', { name: 'Lecture' })).toHaveAttribute('href', '/videos/v1?t=12.34')
+  expect(screen.getByText(text)).toBeInTheDocument()
+  expect(screen.queryByRole('img')).not.toBeInTheDocument()
+})
+
+it('distinguishes encoder queue time from stage wall time', () => {
+  render(<MemoryRouter><SearchDiagnostics result={{
+    query: 'lecture', plan: {}, hits: [], total_candidates: 38,
+    lane_sizes: { dense: 21 }, timings_ms: { total: 185, encode: 40, encode_queue: 15, encode_compute: 25 },
+  }} /></MemoryRouter>)
+  expect(screen.getByText('38 fused candidates')).toBeInTheDocument()
+  expect(screen.getByText('21')).toBeInTheDocument()
+  expect(screen.getByText(/15.0 ms waiting and 25.0 ms computing/)).toBeInTheDocument()
 })

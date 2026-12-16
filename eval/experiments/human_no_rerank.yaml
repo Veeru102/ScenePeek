@@ -1,9 +1,0 @@
-name: human_no_rerank
-dataset: scenepeek_human
-split: test
-scope: dataset
-limit: 10
-tolerance_s: 3
-search:
-  rerank: false
-role: dev

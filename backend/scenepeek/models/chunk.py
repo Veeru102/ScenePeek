@@ -36,6 +36,7 @@ class VideoChunk(Base):
     asr_model: Mapped[str | None] = mapped_column(String(128))
 
     extracted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    transcript_checkpoint_key: Mapped[str | None] = mapped_column(Text)
     transcribed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     embedded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     ocr_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

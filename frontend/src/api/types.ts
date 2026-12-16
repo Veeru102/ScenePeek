@@ -95,6 +95,7 @@ export interface SearchResponse {
   hits: SearchHit[]
   timings_ms: Record<string, number>
   total_candidates: number
+  lane_sizes?: Record<string, number>
 }
 
 export interface Job {

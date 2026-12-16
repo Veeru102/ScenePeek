@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown, SlidersHorizontal, X } from 'lucide-react'
+import { ApiError } from '@/api/client'
 import { useSearch } from '@/api/search'
 import type { SearchHit, SearchWeights } from '@/api/types'
 import { ResultCard } from '@/components/ResultCard'
+import { SearchDiagnostics } from '@/components/SearchDiagnostics'
 import { SearchBar } from '@/components/SearchBar'
 import { VideoPlayer, type PlayerHandle } from '@/components/VideoPlayer'
 import { Badge } from '@/components/ui/badge'
@@ -12,9 +14,8 @@ import { cn, fmtTime } from '@/lib/utils'
 
 const EXAMPLES = [
   'where the professor explains B+ tree leaf nodes',
-  'someone holding a red umbrella',
-  'mentions latency while showing an architecture diagram',
-  'slide titled "Transactions"',
+  'why does Raft elect a leader',
+  'the slide that lists the ACID properties',
 ]
 
 const LANES = ['text', 'lexical', 'visual', 'temporal', 'caption', 'ocr'] as const
@@ -24,40 +25,62 @@ function readControls(params: URLSearchParams) {
   const weights: SearchWeights = {}
   for (const k of LANES) {
     const v = params.get(`w.${k}`)
-    if (v != null && !Number.isNaN(Number(v))) weights[k] = Number(v)
+    if (v != null && Number.isFinite(Number(v)) && Number(v) >= 0 && Number(v) <= 2) weights[k] = Number(v)
   }
   return {
     weights,
-    rerank: params.get('rerank') !== '0',
+    rerank: params.get('rerank') === '1',
     fusion: (params.get('fusion') === 'rrf' ? 'rrf' : 'weighted') as 'rrf' | 'weighted',
   }
 }
 
 export function SearchPage() {
   const [params, setParams] = useSearchParams()
+  const [engineering, setEngineering] = useState(false)
+  return <SearchView
+    key={params.toString()}
+    params={params}
+    updateParams={setParams}
+    engineering={engineering}
+    toggleEngineering={() => setEngineering((open) => !open)}
+  />
+}
+
+function SearchView({ params, updateParams, engineering, toggleEngineering }: {
+  params: URLSearchParams
+  updateParams: (params: URLSearchParams) => void
+  engineering: boolean
+  toggleEngineering: () => void
+}) {
   const q = params.get('q') ?? ''
   const search = useSearch()
   const initial = readControls(params)
-  const [advanced, setAdvanced] = useState(Object.keys(initial.weights).length > 0 || !initial.rerank || initial.fusion !== 'weighted')
+  const [advanced, setAdvanced] = useState(Object.keys(initial.weights).length > 0 || initial.rerank || initial.fusion !== 'weighted')
   const [weights, setWeights] = useState<SearchWeights>(initial.weights)
   const [rerank, setRerank] = useState(initial.rerank)
   const [fusion, setFusion] = useState<'rrf' | 'weighted'>(initial.fusion)
   const [playing, setPlaying] = useState<SearchHit | null>(null)
   const player = useRef<PlayerHandle>(null)
+  const preview = useRef<HTMLElement>(null)
 
   const run = (query: string) => {
     // ranking controls live in the URL so a tuned search is shareable / survives reload
     const next: Record<string, string> = { q: query }
     for (const k of LANES) if (weights[k] != null) next[`w.${k}`] = String(weights[k])
-    if (!rerank) next.rerank = '0'
+    if (rerank) next.rerank = '1'
     if (fusion !== 'weighted') next.fusion = fusion
-    setParams(next)
-    search.mutate({ q: query, limit: 20, weights, rerank, fusion })
+    const nextParams = new URLSearchParams(next)
+    if (nextParams.toString() === params.toString()) {
+      setPlaying(null)
+      search.mutate({ q: query, limit: 20, weights, rerank, fusion })
+    } else {
+      updateParams(nextParams)
+    }
   }
+  const { mutate } = search
   useEffect(() => {
-    if (q) search.mutate({ q, limit: 20, weights, rerank, fusion })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    if (q) mutate({ q, limit: 20, ...readControls(params) })
+  }, [params, q, mutate])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
@@ -71,6 +94,7 @@ export function SearchPage() {
   }, [])
 
   const res = search.data
+  const busy = search.error instanceof ApiError && search.error.status === 503
   const hits = res?.hits ?? []
   const plan = res?.plan as { speech_q?: string; visual_q?: string; ocr_q?: string; cues?: string[]; source?: string } | undefined
 
@@ -79,7 +103,7 @@ export function SearchPage() {
       <div className={cn('mx-auto max-w-3xl space-y-4 transition-all', !res && 'pt-16')}>
         {!res && (
           <div className="text-center">
-            <h1 className="text-3xl font-semibold tracking-tight">Find any moment</h1>
+            <h1 className="text-3xl font-semibold tracking-tight">Find a moment in your videos</h1>
             <p className="mt-2 text-sm text-fg-muted">
               Search what was <span className="text-speech">said</span>, what was <span className="text-visual">shown</span>, and what was{' '}
               <span className="text-ocr">on screen</span> — across your whole library.
@@ -101,10 +125,13 @@ export function SearchPage() {
             <SlidersHorizontal size={13} /> Ranking controls <ChevronDown size={13} className={cn('transition-transform', advanced && 'rotate-180')} />
           </button>
           {res && (
-            <span className="font-mono">
-              {res.total_candidates} candidates · {res.timings_ms.total.toFixed(0)} ms
-              {res.timings_ms.rerank != null && ` (rerank ${res.timings_ms.rerank.toFixed(0)} ms)`}
-            </span>
+            <button
+              onClick={toggleEngineering}
+              aria-expanded={engineering}
+              className="inline-flex items-center gap-1 hover:text-fg"
+            >
+              Engineering <ChevronDown size={13} className={cn('transition-transform', engineering && 'rotate-180')} />
+            </button>
           )}
         </div>
         <AnimatePresence>
@@ -140,7 +167,7 @@ export function SearchPage() {
             </motion.div>
           )}
         </AnimatePresence>
-        {plan && (
+        {plan && engineering && (
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-fg-muted">
             <span>Query plan:</span>
             {plan.speech_q && <Badge tone="speech">said: {plan.speech_q}</Badge>}
@@ -154,8 +181,8 @@ export function SearchPage() {
 
       {search.isError && (
         <div role="alert" className="mx-auto max-w-3xl rounded-xl border border-err/40 bg-err/10 p-4 text-sm">
-          <div className="font-medium">Search failed</div>
-          <div className="mt-1 text-fg-muted">{(search.error as Error)?.message ?? 'The API did not respond.'}</div>
+          <div className="font-medium">{busy ? 'Search is busy' : 'Search failed'}</div>
+          <div className="mt-1 text-fg-muted">{busy ? 'Wait a second, then try again.' : search.error?.message}</div>
           <button onClick={() => q && run(q)} className="mt-3 rounded-md border border-border px-3 py-1 text-xs hover:border-accent/60">Retry</button>
         </div>
       )}
@@ -177,16 +204,20 @@ export function SearchPage() {
       {res && (
         <div className={cn('grid gap-6', playing ? 'lg:grid-cols-[minmax(0,1fr)_420px]' : '')}>
           <div className="min-w-0 space-y-3">
+            {engineering && <SearchDiagnostics result={res} />}
             {hits.length === 0 && <div className="rounded-xl border border-border py-12 text-center text-sm text-fg-muted">No matches. Try different wording or index more videos.</div>}
             {hits.map((h, i) => (
               <ResultCard
-                key={h.segment_id}
+                key={`${h.segment_id}:${h.start_s}:${h.end_s}`}
                 hit={h}
                 index={i}
-                active={playing?.segment_id === h.segment_id}
+                active={playing === h}
                 onPlay={(hit) => {
                   if (playing?.video.id === hit.video.id) player.current?.seek(hit.start_s)
                   setPlaying(hit)
+                  if (!window.matchMedia('(min-width: 1024px)').matches) {
+                    requestAnimationFrame(() => preview.current?.scrollIntoView({ block: 'start' }))
+                  }
                 }}
               />
             ))}
@@ -197,7 +228,8 @@ export function SearchPage() {
                 initial={{ opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 16 }}
-                className="lg:sticky lg:top-20 lg:self-start"
+                ref={preview}
+                className="order-first scroll-mt-20 lg:sticky lg:top-20 lg:order-none lg:self-start"
               >
                 <div className="overflow-hidden rounded-xl border border-border bg-bg-card">
                   <VideoPlayer ref={player} src={playing.video.playback_url} startAt={playing.start_s} autoPlay className="aspect-video w-full bg-black" />
@@ -207,8 +239,14 @@ export function SearchPage() {
                       <button onClick={() => setPlaying(null)} className="text-fg-dim hover:text-fg" aria-label="Close player"><X size={15} /></button>
                     </div>
                     <div className="font-mono text-xs text-fg-muted">
-                      playing from {fmtTime(playing.start_s)} · segment {fmtTime(playing.start_s)}–{fmtTime(playing.end_s)}
+                      Matched span {fmtTime(playing.start_s)}–{fmtTime(playing.end_s)}
                     </div>
+                    <div className="flex flex-wrap gap-3 pt-2 text-xs">
+                      <button className="text-accent hover:underline" onClick={() => player.current?.seek(playing.start_s)}>Replay from {fmtTime(playing.start_s)}</button>
+                      <Link className="text-accent hover:underline" to={`/videos/${playing.video.id}?t=${playing.start_s}`}>Open timestamp in video</Link>
+                    </div>
+                    {playing.text && <div className="border-t border-border pt-2 text-xs"><p className="font-medium text-speech">Nearby transcript</p><p className="mt-1 line-clamp-4">{playing.text}</p></div>}
+                    {playing.ocr_text && <div className="border-t border-border pt-2 text-xs"><p className="font-medium text-ocr">Nearby on-screen text</p><p className="mt-1 line-clamp-3">{playing.ocr_text}</p></div>}
                   </div>
                 </div>
               </motion.aside>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="276" viewBox="0 0 820 276" role="img" aria-labelledby="title description">
+<title id="title">Search overload at 15 offered requests per second</title>
+<desc id="description">With admission control, accepted p95 fell from 1.69–1.99 seconds to 0.62–0.66 seconds. Rejections rose from zero to 22.5 percent.</desc>
+<rect width="820" height="276" rx="14" fill="#121923"/>
+<g font-family="system-ui,sans-serif" font-size="15" fill="#edf2f9">
+<text x="30" y="42" font-size="23" font-weight="700">Search overload · 15 offered requests/s</text>
+<text x="30" y="69" fill="#aab7c9">Two 60-request runs per configuration on the same local corpus</text>
+<text x="178" y="108" fill="#aab7c9">Successful p95 latency</text>
+<text x="572" y="108" fill="#aab7c9">HTTP 503 share</text>
+
+<text x="30" y="148">Unlimited</text>
+<rect x="178" y="132" width="201.3" height="21" rx="4" fill="#68799a"/>
+<rect x="379.3" y="132" width="35.6" height="21" fill="#68799a" opacity=".45"/>
+<text x="435" y="148">1.69–1.99 s</text>
+<rect x="572" y="132" width="0.0" height="21" rx="4" fill="#68799a"/>
+<text x="665" y="148">0.0% (0/120)</text>
+<text x="30" y="220">Six admitted</text>
+<rect x="178" y="204" width="73.8" height="21" rx="4" fill="#30bbaa"/>
+<rect x="251.8" y="204" width="4.5" height="21" fill="#30bbaa" opacity=".45"/>
+<text x="435" y="220">0.62–0.66 s</text>
+<rect x="572" y="204" width="54.0" height="21" rx="4" fill="#30bbaa"/>
+<text x="665" y="220">22.5% (27/120)</text>
+<text x="30" y="252" fill="#aab7c9">Successful throughput held near 10–11 requests/s in both configurations.</text>
+</g></svg>

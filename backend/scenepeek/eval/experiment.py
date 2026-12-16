@@ -118,6 +118,9 @@ def load_queries(s: Session, spec: ExperimentSpec) -> tuple[list[_Q], list[uuid.
         .where(DatasetQuery.dataset_id == ds.id, DatasetQuery.split == spec.split)
         .order_by(DatasetVideo.external_id, DatasetQuery.external_id)
     ).all()
+    if spec.role != "heldout":
+        sealed = sealed_ids(spec.dataset)
+        rows = [r for r in rows if r[1].external_id not in sealed]
     videos = sorted({dv.external_id for _, dv, _ in rows})
     if "videos_file" in spec.subset:  # persisted clip list (eval/subsets/*.txt), repo-relative
         keep_f = set((provenance.REPO / spec.subset["videos_file"]).read_text().split())
@@ -177,7 +180,22 @@ def score_ranking(hits: list[Range], relevant: list[Range], tolerance_s: float) 
     }
 
 
-HELDOUT_FILE = "eval/subsets/qvh_val_heldout_150.txt"
+# Sealed subsets (eval/PROTOCOL.md). qvh_val_heldout_150 (v1) was retired to dev after two
+# pre-registered looks: it shares source videos with the dev subset. qvh_val_heldout_v2 and
+# chapters_test were retired to dev after pre-registration 3 (2026-12-10). Phase 3 sealed sets
+# are added here when they are drawn.
+SEALED_FILES: dict[str, list[str]] = {
+    "qvhighlights": ["eval/subsets/qvh_val_phase3_reserve.txt"],
+}
+
+
+def sealed_ids(dataset: str) -> set[str]:
+    out: set[str] = set()
+    for f in SEALED_FILES.get(dataset, []):
+        p = provenance.REPO / f
+        if p.exists():
+            out |= set(p.read_text().split())
+    return out
 
 
 def resolve_corpus(s, spec: ExperimentSpec, query_vids: list[uuid.UUID]) -> list[uuid.UUID]:
@@ -198,8 +216,7 @@ def resolve_corpus(s, spec: ExperimentSpec, query_vids: list[uuid.UUID]) -> list
             keep = set((provenance.REPO / c["videos_file"]).read_text().split())
             rows = [r for r in rows if r[1] in keep]
         if spec.role != "heldout":
-            sealed_f = provenance.REPO / HELDOUT_FILE
-            sealed = set(sealed_f.read_text().split()) if sealed_f.exists() else set()
+            sealed = sealed_ids(c["dataset"])
             if any(r[1] in sealed for r in rows):
                 raise SealedSplit(f"{spec.name}: corpus entry {c} contains sealed held-out clips")
         out.update(r[0] for r in rows)

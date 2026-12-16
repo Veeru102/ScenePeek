@@ -32,3 +32,15 @@ def test_r1_matches_official(case):
     assert max(iou(hits[0], g) for g in gt) == pytest.approx(case["r1_iou"], abs=1e-9)
     for thr in (0.3, 0.5, 0.7):
         assert recall_at_iou(hits, gt, 1, thr) == float(case["r1_iou"] >= thr)
+
+
+def test_center_hit_cannot_be_gamed_by_long_spans():
+    from scenepeek.eval.metrics import Range, center_metrics
+
+    chapter = [Range("v", 100.0, 200.0)]
+    assert center_metrics([Range("v", 140.0, 150.0)], chapter) == {"c@1": 1.0, "cmrr": 1.0}
+    assert center_metrics([Range("v", 0.0, 600.0)], chapter)["c@1"] == 0.0  # midpoint 300 is outside
+    assert center_metrics([Range("w", 140.0, 150.0), Range("v", 170.0, 210.0)], chapter) == {
+        "c@1": 0.0,
+        "cmrr": 0.5,
+    }

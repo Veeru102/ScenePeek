@@ -22,12 +22,13 @@ export const VideoPlayer = forwardRef<
   }))
   useEffect(() => {
     const v = vref.current
-    if (!v || startAt == null) return
+    if (!v || startAt == null || !Number.isFinite(startAt)) return
     const apply = () => {
-      v.currentTime = startAt
+      v.currentTime = Math.max(0, startAt)
     }
     if (v.readyState >= 1) apply()
     else v.addEventListener('loadedmetadata', apply, { once: true })
+    return () => v.removeEventListener('loadedmetadata', apply)
   }, [startAt, src])
   return (
     <video

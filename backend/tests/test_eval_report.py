@@ -155,3 +155,23 @@ def test_compare_allows_code_change_but_labels_it_the_treatment():
 
     notes = check_comparable([_report("before"), _report("after", sha="b" * 40)])
     assert any("code differs" in n for n in notes)
+
+
+def test_cluster_bootstrap_is_wider_when_queries_in_a_cluster_agree():
+    from scenepeek.eval.report import cluster_bootstrap_test, paired_bootstrap_test
+
+    # 10 videos x 5 identical queries: really 10 observations, not 50
+    deltas = [d for d in (1, 0, 1, 0, 1, 1, 0, 1, 0, 1) for _ in range(5)]
+    clusters = [str(i) for i in range(10) for _ in range(5)]
+    m1, lo1, hi1, _ = paired_bootstrap_test(deltas, n=2000)
+    m2, lo2, hi2, _ = cluster_bootstrap_test(deltas, clusters, n=2000)
+    assert m1 == m2 == 0.6
+    assert hi2 - lo2 > 1.5 * (hi1 - lo1)
+
+
+def test_cluster_bootstrap_singletons_match_plain_mean():
+    from scenepeek.eval.report import cluster_bootstrap_test
+
+    mean, lo, hi, p = cluster_bootstrap_test([0.5, 0.2, 0.3], ["a", "b", "c"], n=500)
+    assert abs(mean - 1 / 3) < 1e-9 and lo <= mean <= hi and p < 0.05
+    assert cluster_bootstrap_test([0, 0], ["a", "b"]) == (0.0, 0.0, 0.0, 1.0)

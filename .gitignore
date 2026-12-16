@@ -23,8 +23,12 @@ frontend/dist/
 eval/videos/*.mp4
 eval/reports/*.json
 *.mp4
+!/demo/media/*.mp4
 *.mkv
 *.mov
 *.wav
 backend/.python-version
 eval/videos/.work_*
+# Trained weights: only the shipped version is committed (git add -f)
+/backend/models/
+/logs/
