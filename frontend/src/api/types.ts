@@ -67,6 +67,8 @@ export interface SearchWeights {
 }
 
 export interface SearchRequest {
+  mode?: 'multimodal' | 'transcript'
+  include_visual_trace?: boolean
   q: string
   video_ids?: string[]
   limit?: number
@@ -90,6 +92,7 @@ export interface SearchHit {
 }
 
 export interface SearchResponse {
+  visual_traces?: Record<string, [number, number][]>
   query: string
   plan: Record<string, unknown>
   hits: SearchHit[]

@@ -2,6 +2,17 @@
 
 These measurements cover one machine and one library. [Aggregate results and SQL plans](../eval/results/phase6/) accompany the experiments. The [sample library](../demo/README.md) supports a smaller functional demonstration.
 
+## Retrieval and localization
+
+A historical end-to-end comparison searched 479 indexed videos, including QVHighlights clips and human-set distractors. Both arms used weighted fusion. The later arm enabled dense-frame retrieval at weight 0.8, switched from fixed segments to peak-based localization and disabled the cross-encoder reranker. Review the [aggregate extract from the original experiment artifacts](../eval/results/retrieval/summary.json).
+
+| Cohort | Queries | Top-1 recall at IoU ≥ 0.5 | mAP | p50 / p95 |
+|---|---:|---:|---:|---|
+| Original evaluation | 134 | 6.7% → 28.4% | 0.021 → 0.172 | 379.8 / 761.7 → 193.9 / 301.9 ms |
+| Source-disjoint reanalysis | 106 | 6.6% → 28.3% | 0.021 → 0.168 | — |
+
+Twenty-eight original evaluation queries came from source videos that also appeared in development. The post-hoc reanalysis removed those queries from scoring and kept the original predictions and search library. Its recall gain is descriptive. The original timing includes removal of the cross-encoder and cannot isolate the cost of the localizer. These measurements predate the current UI and [seven-video demonstration](../demo/field-notes.md). The source corpora and per-query artifacts are excluded. The [localizer and parity tests](../backend/tests/test_localize.py) document the evaluated peak-span method.
+
 ## Setup and baseline profile
 
 The local Mac was a Mac15,6 with 11 CPU cores and 18 GiB unified memory. Query encoders and the image benchmark used MPS. PostgreSQL ran in Docker with pgvector 0.8.1. Before the ingestion smoke test, the library contained 974 video rows, 26,359 segments and 267,909 dense vectors. Benchmarks ran sequentially with ordinary ingestion workers stopped. The HTTP driver used 24 to 60 requests per arm depending on the test, a fixed shuffled query order from the retired QVHighlights v2 evaluation, and a warm API. The fixed-rate runs counted latency from the scheduled arrival. Throughput uses the whole elapsed window including drain, so a short overloaded run can deliver less than the offered arrival rate. Only successful requests enter the success-latency percentiles.

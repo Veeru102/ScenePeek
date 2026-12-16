@@ -31,6 +31,13 @@ def test_span_grows_around_a_plateau():
     assert abs(best.start_s - 40) <= 2 and abs(best.end_s - 60) <= 2 and best.score > 0
 
 
+def test_shorter_than_smoothing_kernel():
+    for size in range(1, 7):
+        ts = np.arange(float(size))
+        spans = loc.localize(ts, {"visual": np.ones(size)}, {"visual": 1}, 0.5, 10)
+        assert spans and all(0 <= span.start_s < span.end_s <= size for span in spans)
+
+
 def test_identical_to_the_measured_dev_script():
     """The held-out/dev numbers were measured with the script; the system must compute the same spans."""
     script = _script()
@@ -115,15 +122,24 @@ def test_search_relocalises_inside_the_top_videos(engine, test_db_url, monkeypat
         lanes={"text": 1.0}, router="fixed", rerank=False, localizer="dense", max_hits_per_video=2
     )
 
-    async def go():
+    async def go(include_trace):
         aeng = create_async_engine(test_db_url.replace("+psycopg", "+asyncpg"))
         monkeypatch.setattr(service, "get_sessionmaker", lambda: async_sessionmaker(aeng))
         async with AsyncSession(aeng) as s:
-            res = await service.search(s, "anything", service.SearchOptions(limit=5, config=cfg))
+            res = await service.search(
+                s, "anything", service.SearchOptions(limit=5, config=cfg, include_visual_trace=include_trace)
+            )
         await aeng.dispose()
         return res
 
-    res = asyncio.run(go())
+    res = asyncio.run(go(True))
+    plain = asyncio.run(go(False))
+    assert plain.visual_traces == {}
+    assert [(h.video.id, h.start_s, h.end_s) for h in plain.hits] == [
+        (h.video.id, h.start_s, h.end_s) for h in res.hits
+    ]
+    assert set(res.visual_traces) == {a}
+    assert max(res.visual_traces[a], key=lambda point: point[1])[0] in range(100, 120)
     top = res.hits[0]
     assert top.video.id == a and abs(top.start_s - 100) <= 2 and abs(top.end_s - 120) <= 2
     assert top.segment.video_id == a and top.segment.start_s >= 90 and top.segment.end_s <= 130

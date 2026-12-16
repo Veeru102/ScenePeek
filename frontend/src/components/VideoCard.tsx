@@ -1,3 +1,4 @@
+import { mediaTitle } from '@/lib/mediaTitle'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -41,7 +42,7 @@ export function VideoCard({ video, index = 0 }: { video: Video; index?: number }
       <div className="space-y-2 p-3">
         <div className="flex items-start justify-between gap-2">
           <Link to={`/videos/${video.id}`} className="line-clamp-2 text-sm font-medium leading-snug hover:text-accent">
-            {video.title}
+            {mediaTitle(video.title)}
           </Link>
           <StatusBadge video={video} />
         </div>
@@ -60,7 +61,7 @@ export function VideoCard({ video, index = 0 }: { video: Video; index?: number }
         {/* always visible on touch/narrow screens; hover-revealed once a pointer exists */}
         <div className="flex items-center justify-end gap-1 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100">
           {(video.status === 'failed' || video.chunks_failed > 0) && (
-            <Button variant="ghost" size="sm" onClick={() => retry.mutate(video.id)} disabled={retry.isPending} aria-label={`Retry indexing ${video.title}`}>
+            <Button variant="ghost" size="sm" onClick={() => retry.mutate(video.id)} disabled={retry.isPending} aria-label={`Retry indexing ${mediaTitle(video.title)}`}>
               <RotateCcw size={13} /> Retry
             </Button>
           )}
@@ -74,13 +75,13 @@ export function VideoCard({ video, index = 0 }: { video: Video; index?: number }
                 className="text-err"
                 disabled={del.isPending}
                 onClick={() => del.mutate(video.id, { onSettled: () => setConfirm(false) })}
-                aria-label={`Confirm delete ${video.title}`}
+                aria-label={`Confirm delete ${mediaTitle(video.title)}`}
               >
                 <Trash2 size={13} /> {del.isPending ? 'Deleting…' : 'Delete'}
               </Button>
             </>
           ) : (
-            <Button variant="ghost" size="sm" className="text-err" onClick={() => setConfirm(true)} aria-label={`Delete ${video.title}`}>
+            <Button variant="ghost" size="sm" className="text-err" onClick={() => setConfirm(true)} aria-label={`Delete ${mediaTitle(video.title)}`}>
               <Trash2 size={13} /> Delete
             </Button>
           )}
