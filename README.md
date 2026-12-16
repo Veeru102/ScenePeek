@@ -1,10 +1,31 @@
 # ScenePeek
 
-ScenePeek searches a video library using transcripts, on-screen text, and visual similarity. Results link to a time span in the source video and show the nearby transcript and OCR text.
+**Search a video library by what you see, hear or read on screen.** ScenePeek combines transcript, OCR and visual search in PostgreSQL, then scores frames one second apart to find where to start playback.
 
-![Search result with the matching phrase highlighted below the player. Mission Control image courtesy of NASA](docs/screenshots/release-search.jpg)
+[Run locally](#run-locally) · [Retrieval examples](demo/README.md) · [Load tests on 974 videos](docs/benchmarks.md#concurrent-search-and-overload-behavior) · [pgvector plans](docs/benchmarks.md#dense-vector-tradeoff) · [Worker recovery](docs/local-setup.md#worker-recovery)
 
-[Demo results and NASA credits](demo/README.md) · [Systems measurements](docs/PHASE6_REPORT.md) · [Setup notes](docs/RELEASE.md)
+![Visual search finds a lunar crater at 0:30 and parachutes at 0:40. A phrase from Kennedy’s speech opens the same video at 0:10 and the transcript follows playback.](docs/screenshots/scenepeek.gif)
+
+The crater and parachutes appear **after the speech ends**. Searching for words from the speech jumps back to 0:10. This silent screen recording uses a three-video demo library with [NASA photographs and archival audio](demo/README.md#sources-and-edits).
+
+## Engineering decisions
+
+- **Separate retrieval from localization.** The [search service](backend/scenepeek/search/service.py) runs [PostgreSQL queries](backend/scenepeek/search/candidates.py) in parallel for transcript, OCR and visual matches. The [localizer](backend/scenepeek/search/localize.py) smooths frame scores within shortlisted videos, grows intervals around peaks and suppresses overlapping predictions. Nearby text may extend outside a predicted interval.
+- **Bound inference under load.** At 15 requests/s on one Mac, [six concurrent searches](backend/scenepeek/api/search_admission.py) reduced successful p95 from **1.69–1.99 s to 0.62–0.66 s**. The tradeoff was **27/120 requests rejected** with HTTP 503. Both configurations completed about 10–11 searches/s.
+- **Protect retries from stale workers.** [Workers](backend/scenepeek/jobs/queue.py) upload transcripts under attempt-specific keys. A transaction checks the lease before updating the checkpoint pointer. [Failure tests](backend/tests/test_fencing.py) show that a late upload cannot replace the winning transcript.
+
+## Measurements
+
+The recorded runs used a warm API, idle ingestion workers and a separate library of **974 videos, 26,359 segments and 267,909 frame vectors**. Each load configuration ran twice with 60 requests per run. Latency starts at scheduled arrival and includes only successful requests. Throughput includes drain time.
+
+| At 15 offered requests/s | Successful p95 | Successful requests/s | HTTP 503 |
+|---|---:|---:|---:|
+| Unbounded | 1,692–1,991 ms | 10.3–10.9 | 0/120 |
+| Six slots per process | 620–658 ms | 10.6–10.7 | 27/120 (22.5%) |
+
+**Why keep exact frame search?** In an isolated pgvector experiment, HNSW at `ef_search=600` took 11.8 ms p50 versus 220.8 ms for a serial exact scan. It recovered 87% of the exact top 600 frame IDs and added 517 MiB. The experiment measured frame overlap before segment aggregation. The effect on ranked moments remains untested.
+
+[Methods and limitations](docs/benchmarks.md) · [Unbounded run](eval/results/phase6/search_before_open.json) · [Six-slot run](eval/results/phase6/search_after_open.json) · [SQL plans](eval/results/phase6/vector_scale.json)
 
 ## Run locally
 
@@ -19,15 +40,13 @@ make migrate
 
 In separate terminals, run `make api-dev`, `make worker`, and `make web-dev`. Then run `make seed-demo` and open **http://localhost:5173/search**.
 
-Try **three parachutes in the sky**. The first result in the sample library opens at 0:40. Try **organize and measure the best of our energies and skills** to hear Kennedy in the same video, or **slide titled B+ Tree Leaf Nodes** for on-screen text. Open **Engineering** for candidate counts and stage timings.
+Try **three parachutes in the sky** and then **organize and measure the best of our energies and skills**. For OCR, try **slide titled B+ Tree Leaf Nodes**. Open **Engineering** to inspect candidate counts, encoder queue time and stage timings.
 
-Run `python3 scripts/check_demo.py` on the three-video library to check the top hits against known moments. [Observed spans, limitations and sources](demo/README.md) · [Recovery and overload demos](docs/RELEASE.md)
+Run `python3 scripts/check_demo.py` against a library containing only the three seeded videos. The [four checks](demo/README.md) verify selected examples. They do not estimate accuracy on unseen videos.
 
-The app has no user authentication. Keep the services local. Timestamp links require access to the same library.
+**Limitations.** Keep this unauthenticated app on localhost. Timestamp links require the same instance and library. The full Linux ARM64 worker image failed package integrity checks. Native x86-64 remains unverified. [Setup and troubleshooting](docs/local-setup.md)
 
-**Docker status:** PostgreSQL and object storage were verified with the native API and worker. The full Linux ARM64 stack built, but its worker image failed package integrity checks during a clean-start test. Use the native setup above. [Setup notes and Docker details](docs/RELEASE.md)
-
-## How it works
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -41,25 +60,6 @@ flowchart LR
     W -->|"Media and attempt-scoped checkpoints"| S
 ```
 
-The [search service](backend/scenepeek/search/service.py) runs [candidate queries](backend/scenepeek/search/candidates.py) in parallel across transcript, visual and OCR indexes. After fusion, the [localizer](backend/scenepeek/search/localize.py) smooths per-second frame similarities, grows spans around peaks and suppresses overlapping predictions. Nearby transcript and OCR can extend beyond the span. A spoken phrase can identify the right video even when the visual peak misses the phrase.
+The browser uploads and plays media through signed URLs. Workers lease chunks from PostgreSQL and make each chunk searchable as it commits. The default search path uses local encoders. Learned scoring and two-event search are experimental.
 
-Workers [lease chunk jobs in PostgreSQL](backend/scenepeek/jobs/queue.py). Completed chunks become searchable as they commit. A worker uploads its transcript to an attempt-specific object key, then publishes the pointer in a database transaction that checks the lease. A retry can reuse a published transcript, and a delayed upload cannot overwrite the selected checkpoint. [Failure tests](backend/tests/test_fencing.py) exercise that race with real database transactions and controlled storage.
-
-The [API admission gate](backend/scenepeek/api/search_admission.py) admits six concurrent searches per process by default. Requests above that limit receive HTTP 503 with `Retry-After` before entering the shared inference queue or acquiring a query session.
-
-## Recorded systems measurements
-
-These runs used a warm API on one Mac with 974 video rows, 26,359 segments and 267,909 dense vectors. Ingest workers were stopped. The three-video demo exercises functionality separately.
-
-At **15 offered requests/s**, successful throughput was roughly **10–11 searches/s** in both configurations. Each configuration ran twice for 60 requests per run.
-
-| Configuration | Successful p95 | HTTP 503 |
-|---|---:|---:|
-| Unbounded | 1.69–1.99 s | 0/120 |
-| Six admitted searches | 0.62–0.66 s | 27/120 (22.5%) |
-
-![Successful p95 latency and HTTP 503 share for the same offered load](docs/screenshots/overload.svg)
-
-An **isolated index experiment** on 267,909 vectors measured **221 ms exact versus 12 ms HNSW p50**, relative to a serial temporary-table scan. At `ef_search=600`, HNSW returned **87%** of the exact top 600 frame IDs and used **517 MiB** of additional index storage. The default dense lane uses exact search. The experiment measures frame overlap on one snapshot. End-to-end quality and latency would require a serving comparison. [Benchmark methods, raw results, and query plans](docs/PHASE6_REPORT.md)
-
-The learned ranker and two-event search are experimental. The repository snapshot excludes evaluation corpora, per-query excerpts, and learned checkpoints. The [asset and release notes](docs/PUBLICATION.md) describe what is included and which verification steps remain.
+[MIT license](LICENSE) · [Media, model and dataset terms](docs/attribution.md)

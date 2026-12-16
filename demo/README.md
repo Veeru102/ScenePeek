@@ -15,13 +15,15 @@ The check requires the expected video at rank one, a span containing a chosen re
 
 ![Parachute result at 40 seconds, NASA imagery](../docs/screenshots/visual.jpg)
 
+![Speech search highlighting the matching phrase, NASA imagery](../docs/screenshots/release-search.jpg)
+
 Open **Engineering** to inspect encoder wait, compute time and candidates. **Why this match** shows the raw scores available for each result. Select **Open video** for a filmstrip, timestamped transcript and search within that video. **Copy timestamp** links to the start on the current instance. Recipients need access to that same instance and library.
 
 ![Video page with timestamped transcript, NASA imagery](../docs/screenshots/release-video.jpg)
 
 ## Sources and edits
 
-The two silent database lectures are original project slides rendered from the [lecture source](../scripts/synth/lectures.yaml). Each contains one video stream with no narration, subtitles or chapter metadata. The [load generator queries](queries.json) exercise the API and include wording from earlier lectures. The 50-second `media/apollo.mp4` montage and screenshots use the following NASA material for an informational search demonstration, under [NASA’s media usage guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). The source pages credit NASA or identify mission photographs and list no separate third-party restriction for these selections. NASA does not endorse this project. The repository's MIT license does not grant rights to NASA media, marks or likenesses.
+The two silent database lectures are original project slides rendered from the [lecture source](../scripts/synth/lectures.yaml). Each contains one video stream with no narration, subtitles or chapter metadata. The [load generator queries](queries.json) exercise the API and include wording from earlier lectures. The 50-second `media/apollo.mp4` montage, screenshots and [animated demo](../docs/screenshots/scenepeek.gif) use the following NASA material for an informational search demonstration, under [NASA’s media usage guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). The source pages credit NASA or identify mission photographs and list no separate third-party restriction for these selections. NASA does not endorse this project. The repository's MIT license does not grant rights to NASA media, marks or likenesses.
 
 | Interval | NASA source |
 |---|---|
@@ -31,4 +33,4 @@ The two silent database lectures are original project slides rendered from the [
 | 0:40–0:50 | [Command module under parachutes, S70-35652](https://www.nasa.gov/history/apollo-13-crew-returns-safely-to-earth/) |
 | Audio from 0:01 to about 0:28 | John F. Kennedy, [We Choose the Moon](https://www.nasa.gov/wp-content/uploads/2015/01/586447main_JFKwechoosemoonspeech.mp3), via [NASA Historical Sounds](https://www.nasa.gov/historical-sounds/) |
 
-The 1962 speech accompanies 1970 photographs as an editorial pairing. It is separate from Apollo 13 mission audio. FFmpeg scaled and padded the four photographs to 960×540, encoded the sequence as H.264 at 12 fps and added the speech as AAC with silence before and after. SHA-256 of the bundled montage is `dac4442113daf311938b436c59b023b27978a08a7bb2e257c014b7454aada498`.
+The GIF shows the running application with editorial captions, shortened waits and silent playback. Its timing is illustrative. The 1962 speech accompanies 1970 photographs as an editorial pairing. It is separate from Apollo 13 mission audio. FFmpeg scaled and padded the four photographs to 960×540, encoded the sequence as H.264 at 12 fps and added the speech as AAC with silence before and after. SHA-256 of the bundled montage is `dac4442113daf311938b436c59b023b27978a08a7bb2e257c014b7454aada498`.
