@@ -4,16 +4,16 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-bg: #f5f6f4;
-  --color-bg-elev: #e9eeec;
+  --color-bg: #f7f8fa;
+  --color-bg-elev: #eef0f3;
   --color-bg-card: #ffffff;
-  --color-border: #d9e0de;
-  --color-border-strong: #98b0a9;
-  --color-fg: #132e30;
-  --color-fg-muted: #486064;
-  --color-fg-dim: #586d71;
-  --color-accent: #006b5e;
-  --color-accent-strong: #005045;
+  --color-border: #dce0e5;
+  --color-border-strong: #aab3bf;
+  --color-fg: #1f2530;
+  --color-fg-muted: #525d6c;
+  --color-fg-dim: #687382;
+  --color-accent: #375d9d;
+  --color-accent-strong: #2b497d;
   --color-speech: #245eab;
   --color-visual: #80449c;
   --color-ocr: #925300;
@@ -34,18 +34,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: color-mix(in oklab, var(--color-accent) 40%, transparent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 18%, white); }
 
 .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
 .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 8px; }
 
 mark { background: color-mix(in oklab, var(--color-ocr) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
 
-@keyframes shimmer { 0% { background-position: -400px 0 } 100% { background-position: 400px 0 } }
-.shimmer {
-  background: linear-gradient(90deg, var(--color-bg-card) 0%, var(--color-border) 50%, var(--color-bg-card) 100%);
-  background-size: 800px 100%;
-  animation: shimmer 1.6s infinite linear;
+@keyframes skeleton-pulse { 50% { opacity: .65; } }
+.skeleton {
+  background: var(--color-bg-elev);
+  animation: skeleton-pulse 1.8s ease-in-out infinite;
 }
 
 button:not(:disabled), summary { cursor: pointer; }

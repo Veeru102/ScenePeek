@@ -1,4 +1,4 @@
-"""Download, verify and index the seven real-world demo excerpts."""
+"""Download, verify and index a real-world demo collection."""
 
 import argparse
 import hashlib
@@ -32,6 +32,7 @@ def prepare(clip, directory):
                     f"Source checksum changed. Review {clip['source']} before updating the manifest."
                 )
         length = ["-t", str(clip["duration_s"])] if clip["duration_s"] is not None else []
+        audio = ["-an"] if clip.get("strip_audio") else ["-c:a", "aac"]
         subprocess.run(
             [
                 "ffmpeg",
@@ -51,8 +52,7 @@ def prepare(clip, directory):
                 "veryfast",
                 "-crf",
                 str(clip["crf"]),
-                "-c:a",
-                "aac",
+                *audio,
                 "-movflags",
                 "+faststart",
                 str(temp),
@@ -68,22 +68,24 @@ def prepare(clip, directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://localhost:8000")
-    parser.add_argument("--media-dir", type=Path, default=Path.home() / ".cache/scenepeek/field-notes")
+    parser.add_argument("--manifest", type=Path, default=MANIFEST)
+    parser.add_argument("--media-dir", type=Path)
     parser.add_argument("--wait", type=int, default=600)
     args = parser.parse_args()
-    clips = json.loads(MANIFEST.read_text())
+    clips = json.loads(args.manifest.read_text())
+    media_dir = args.media_dir or Path.home() / ".cache/scenepeek" / args.manifest.stem
     existing = request(f"{args.url.rstrip('/')}/api/videos")
     titles = {clip["title"] for clip in clips}
     if any(video["title"] not in titles for video in existing):
-        raise SystemExit("Use a separate demo library to reproduce the seven-video comparison.")
-    args.media_dir.mkdir(parents=True, exist_ok=True)
+        raise SystemExit("Use a separate demo library for this collection.")
+    media_dir.mkdir(parents=True, exist_ok=True)
     uploaded = {
         video["title"] for video in existing if video["status"] in ("uploaded", "processing", "ready")
     }
     for clip in clips:
         if clip["title"] not in uploaded:
-            prepare(clip, args.media_dir)
-    seed(args.url, args.wait, args.media_dir, {c["filename"]: c["title"] for c in clips})
+            prepare(clip, media_dir)
+    seed(args.url, args.wait, media_dir, {c["filename"]: c["title"] for c in clips})
 
 
 if __name__ == "__main__":

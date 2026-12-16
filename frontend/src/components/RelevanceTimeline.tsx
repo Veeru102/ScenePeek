@@ -24,28 +24,28 @@ export function RelevanceTimeline({ points, start, end, duration, playhead, onSe
     Math.abs(point[0] - playhead) < Math.abs(best[0] - playhead) ? point : best)
 
   return (
-    <section aria-label="Visual relevance" className="border-t border-white/15 bg-[#172725] px-4 py-3 text-white sm:px-5">
-      <header className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <h3 className="text-sm font-semibold">Visual relevance</h3>
-        <span className="text-xs tabular-nums text-[#cbd9d6]">{fmtTime(playhead)} / {fmtTime(duration)}</span>
+    <section aria-label="Visual relevance" className="border-t border-border bg-bg-card px-4 py-3.5 sm:px-5">
+      <header className="mb-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <h3 className="text-[13px] font-semibold">Visual relevance</h3>
+        <span className="text-xs tabular-nums text-fg-muted">{fmtTime(playhead)} / {fmtTime(duration)}</span>
       </header>
-      <div className="relative rounded-sm focus-within:ring-2 focus-within:ring-[#b5f0d6]">
+      <div className="relative rounded-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
         <svg aria-hidden="true" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="block h-[76px] w-full">
-          <rect x={x(start)} y={0} width={Math.max(0, x(end) - x(start))} height={height} fill="#36584c" />
-          {[0, 20, 40, 60, 80].map(row => <line key={row} x1={0} x2={width} y1={row} y2={row} stroke="#ffffff" opacity={0.14} />)}
-          {[start, end].map(time => <line key={time} x1={x(time)} x2={x(time)} y1={0} y2={height} stroke="#80ba9f" opacity={0.82} />)}
-          <path d={path} fill="none" stroke="#abe1c5" strokeWidth={1.7} vectorEffect="non-scaling-stroke" />
-          <line x1={x(playhead)} x2={x(playhead)} y1={0} y2={height} stroke="#ffffff" strokeWidth={1.7} vectorEffect="non-scaling-stroke" />
+          <rect x={x(start)} y={0} width={Math.max(0, x(end) - x(start))} height={height} className="fill-accent/12" />
+          {[0, 40, 80].map(row => <line key={row} x1={0} x2={width} y1={row} y2={row} className="stroke-border" />)}
+          {[start, end].map(time => <line key={time} x1={x(time)} x2={x(time)} y1={0} y2={height} className="stroke-accent/35" />)}
+          <path d={path} fill="none" className="stroke-accent" strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
+          <line x1={x(playhead)} x2={x(playhead)} y1={0} y2={height} className="stroke-fg" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
         </svg>
         <input type="range" aria-label="Seek on the relevance timeline" aria-valuetext={fmtTime(playhead)}
           min={0} max={duration} step={0.1} value={Math.min(playhead, duration)}
           onChange={event => onSeek(event.target.valueAsNumber)}
           className="absolute inset-0 m-0 h-full w-full cursor-ew-resize opacity-0" />
       </div>
-      <div className="mt-1 flex justify-between text-[11px] tabular-nums text-[#cbd9d6]" aria-hidden="true">
+      <div className="mt-1 flex justify-between text-[11px] tabular-nums text-fg-muted" aria-hidden="true">
         {[0, 0.25, 0.5, 0.75, 1].map(fraction => <span key={fraction}>{fmtTime(duration * fraction)}</span>)}
       </div>
-      {showScores && <p className="mt-2 text-xs tabular-nums text-[#cbd9d6]">
+      {showScores && <p className="mt-2 text-xs tabular-nums text-fg-muted">
         SigLIP cosine {nearest[1].toFixed(3)} at {fmtTime(nearest[0])}. The score scale is relative to this video.
       </p>}
     </section>

@@ -52,7 +52,7 @@ export function VideoDetailPage() {
         <Link to="/" className="inline-flex items-center gap-1 text-fg-muted hover:text-fg"><ArrowLeft size={15} /> Back to library</Link>
       </div>
     )
-  if (!video) return <div className="aspect-video max-w-4xl rounded-xl shimmer" aria-busy="true" aria-label="Loading video" />
+  if (!video) return <div className="aspect-video max-w-4xl rounded-xl skeleton" aria-busy="true" aria-label="Loading video" />
 
   return (
     <div className="space-y-4">

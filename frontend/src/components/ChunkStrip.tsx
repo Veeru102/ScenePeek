@@ -25,7 +25,7 @@ export function ChunkStrip({
   const cells: { status: ChunkStatus; start?: number; title?: string }[] = chunks
     ? chunks.map((c) => ({ status: c.status, start: c.start_s, title: `Chunk ${c.index} · ${c.status}${c.stage ? ' · ' + c.stage : ''}` }))
     : Array.from({ length: count ?? 0 }, (_, i) => ({ status: i < (done ?? 0) ? 'done' : 'pending' }))
-  if (cells.length === 0) return <div className={cn('h-1.5 w-full rounded-full shimmer', className)} />
+  if (cells.length === 0) return <div className={cn('h-1.5 w-full rounded-full skeleton', className)} />
   return (
     <div className={cn('flex h-1.5 w-full gap-px overflow-hidden rounded-full', className)}>
       {cells.map((c, i) => (

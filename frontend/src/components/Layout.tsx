@@ -1,38 +1,37 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { Activity, Film, Search, ScanLine } from 'lucide-react'
+import { ScanLine } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const nav = [
-  { to: '/', label: 'Library', icon: Film },
-  { to: '/search', label: 'Search', icon: Search },
-  { to: '/system', label: 'System', icon: Activity },
+  { to: '/', label: 'Library' },
+  { to: '/search', label: 'Search' },
+  { to: '/system', label: 'System' },
 ]
 
 export function Layout() {
   return (
     <div className="min-h-full flex flex-col">
-      <header className="sticky top-0 z-40 border-b border-border bg-bg-card/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:justify-start sm:gap-10 sm:px-6">
-          <NavLink to="/" className="flex items-center gap-1 text-sm sm:gap-2 sm:text-lg font-bold tracking-tight">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent text-white">
-              <ScanLine size={20} />
+      <header className="sticky top-0 z-40 border-b border-border bg-bg-card">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-4 sm:justify-start sm:gap-9 sm:px-6">
+          <NavLink to="/" className="flex items-center gap-1.5 text-sm font-semibold tracking-tight sm:gap-2 sm:text-[17px]">
+            <span className="grid size-6 place-items-center rounded-md border border-border bg-bg text-fg">
+              <ScanLine size={15} />
             </span>
             ScenePeek
           </NavLink>
-          <nav className="flex items-center gap-1 text-xs sm:text-sm">
-            {nav.map(({ to, label, icon: Icon }) => (
+          <nav aria-label="Main" className="flex h-full items-stretch gap-1 text-[13px] sm:gap-4">
+            {nav.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-1 rounded-md px-1 py-1.5 sm:gap-1.5 sm:px-3 text-fg-muted transition-colors hover:text-fg',
-                    isActive && 'bg-accent/10 font-semibold text-accent',
+                    'flex items-center border-b-2 border-transparent px-1.5 font-medium text-fg-muted hover:text-fg sm:px-2',
+                    isActive && 'border-fg font-semibold text-fg',
                   )
                 }
               >
-                <Icon size={15} className="hidden sm:block" />
                 {label}
               </NavLink>
             ))}

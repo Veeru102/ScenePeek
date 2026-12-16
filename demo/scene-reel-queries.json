@@ -1,0 +1,27 @@
+[
+  {
+    "query": "a column of red lava against the black crater wall",
+    "video": "Scene Reel 01",
+    "reference_s": 16
+  },
+  {
+    "query": "a rocket lifts off at night in a cloud of fire and smoke",
+    "video": "Scene Reel 02",
+    "reference_s": 33
+  },
+  {
+    "query": "an orange creature spreads like an umbrella on the seafloor",
+    "video": "Scene Reel 03",
+    "reference_s": 52
+  },
+  {
+    "query": "a white robotic arm reaches for a spacecraft against black space",
+    "video": "Scene Reel 04",
+    "reference_s": 55
+  },
+  {
+    "query": "bright arches of water with buildings lit behind them",
+    "video": "Scene Reel 05",
+    "reference_s": 58
+  }
+]

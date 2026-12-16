@@ -20,11 +20,11 @@ export function VideoCard({ video, index = 0 }: { video: Video; index?: number }
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(index * 0.04, 0.3) }}
-      className="group overflow-hidden rounded-xl border border-border bg-bg-card transition-colors hover:border-border-strong"
+      className="group overflow-hidden rounded-lg border border-border bg-bg-card transition-colors hover:border-border-strong"
     >
       <Link to={`/videos/${video.id}`} className="relative block aspect-video bg-bg-elev">
         {video.poster_url ? (
-          <img src={video.poster_url} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <img src={video.poster_url} alt="" className="h-full w-full object-cover" />
         ) : (
           <div className="grid h-full w-full place-items-center text-fg-dim">
             <Film size={28} />
