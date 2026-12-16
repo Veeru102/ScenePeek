@@ -10,8 +10,9 @@ from time import perf_counter
 
 import numpy as np
 import torch
-from phase6_search_load import distribution
+from benchmark_search_load import distribution
 from PIL import Image
+
 from scenepeek.ml import siglip
 from scenepeek.ml.registry import device
 from scenepeek.pipeline.media import sample_frames

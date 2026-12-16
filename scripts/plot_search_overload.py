@@ -1,10 +1,10 @@
-"""Render the Phase 6 fixed-arrival comparison as a dependency-free SVG."""
+"""Render the fixed-arrival comparison as a dependency-free SVG."""
 
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "eval/results/phase6"
+RESULTS = ROOT / "eval/results/systems"
 
 
 def cases(name):

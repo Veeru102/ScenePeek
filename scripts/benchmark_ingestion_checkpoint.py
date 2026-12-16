@@ -8,9 +8,10 @@ from pathlib import Path
 
 import httpx
 from phase4_sequence_benchmark import wait_ready
+from sqlalchemy import create_engine, text
+
 from scenepeek.core import storage
 from scenepeek.core.config import get_settings
-from sqlalchemy import create_engine, text
 
 
 def main():

@@ -1,31 +1,28 @@
-# Local setup and demo
+# Local development
 
-Use the native setup in the [README](../README.md) on Apple Silicon. The API and worker use cached local models when available. The bundled slides are silent and exercise visual and OCR retrieval. The [NASA montage](../demo/README.md) exercises speech and frame retrieval. The Compose configuration is for localhost.
+Follow the [native setup](../README.md#run-locally) and keep the final demo library separate from the bundled smoke test and Field Notes comparison. Run `make seed-demo` for the bundled samples or follow the [Scene Reel instructions](../demo/scene-reel.md#run-it).
 
-## Worker recovery
+| Service | Default endpoint |
+|---|---|
+| API | `http://localhost:8000` |
+| Frontend | `http://localhost:5173` |
+| PostgreSQL | `localhost:5434` |
+| Object storage | `http://localhost:9000` |
 
-Use a disposable local test cluster. The tests create and drop the `scenepeek_test` database. Run `make demo-recovery` to exercise a delayed checkpoint upload and recovery of unrelated expired jobs while one row is locked. The tests use PostgreSQL transactions and a controlled object store. [Checkpoint reuse tests](../backend/tests/test_index_checkpoint.py) also check that a retry can skip transcription.
+The first model-backed run downloads weights. The native API and worker can reuse cached weights. If uploads or playback fail, verify the browser can reach `S3_PUBLIC_ENDPOINT` and that its origin matches `CORS_ORIGINS`. Use the System page to inspect jobs and the failing chunk. `make down` stops Compose services while preserving named volumes.
 
-## Overload
+## Tests
 
-Keep the library, warmup and query order fixed. Run one API configuration at a time, with ingestion workers stopped. Start the API with `SEARCH_MAX_INFLIGHT=0 make api-dev`. In a second terminal, run
+Start the local PostgreSQL service with pgvector. Use a disposable local instance because backend tests create and drop the database named `scenepeek_test`. The harness accepts `TEST_ADMIN_URL` if the default development instance is unavailable.
 
 ```sh
-make demo-overload DEMO_RATES="12 32" DEMO_OUT=/tmp/scenepeek-unbounded.json
+make test
+make lint
+(cd frontend && npm test && npm run lint && npm run build)
 ```
 
-Restart the API with `SEARCH_MAX_INFLIGHT=2 make api-dev`, repeat the warmup and run
+[Worker recovery checks](ingestion.md#recovery-tests) · [Load test procedure](operations.md#run-a-local-load-comparison)
 
-```sh
-make demo-overload DEMO_RATES="12 32" DEMO_OUT=/tmp/scenepeek-capped.json
-```
+## Platform limits
 
-Compare successful p95, completed requests per second and the share of HTTP 503 responses together. Small collections may need higher arrival rates to saturate the host. This two-slot exercise differs from the [six-slot benchmark](benchmarks.md).
-
-The [earlier walkthrough](DEMO.md) shows the recovery tests and saved overload measurements.
-
-## Docker limitation
-
-The cache-free Linux ARM64 API and worker images built, and the stack started with fresh PostgreSQL and storage volumes using cached model weights. The worker transcribed demo media and then failed in the embedding stage. Its PyYAML extension did not match its wheel hash, and the image contained 439 mismatches against installed package manifests. The corresponding API extension matched its manifest. These checks establish a damaged worker image. The cause of the damaged image remains unresolved.
-
-Use the native worker instructions for the demo. Full Docker indexing and native x86-64 compatibility are unverified. The recorded benchmark measurements come from the local configuration described in the [systems report](benchmarks.md).
+The native Apple Silicon setup was exercised with PostgreSQL and object storage in Docker. The full Linux ARM64 worker image failed in embedding after a clean build began transcribing. Its package audit found 439 installed files that differed from their recorded hashes, including the PyYAML extension. The corresponding API extension matched its manifest. The root cause remains unresolved. Full Docker indexing and native x86-64 compatibility remain unverified.

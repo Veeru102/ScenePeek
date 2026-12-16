@@ -39,11 +39,7 @@ class SearchConfig:
     )
     localize_order: str = "interleave"  # best span per video first | video: a video's spans together
     localize_gate: str = "none"  # none: mix all evidence curves | sharpest: use the most peaked one
-    # localizer = "tempo": a learned second stage (search/rescore.py) re-ranks the first
-    # `rescore_videos` videos of the Phase 1 order and of the dense lane, and localises with the
-    # temporal grounding model; vscore_model "" keeps the Phase 1 video order
-    # lanes the final visual term reads (Phase 1: frame + temporal lanes only; Phase 2 found that
-    # this term ignores the dense lane, eval/results/phase2/lane_anomaly.json)
+    # The final visual term reads these lanes. Dense frame candidates still contribute through fusion.
     visual_term_lanes: tuple[str, ...] = ("visual", "temporal")
     tempo_model: str = ""
     vscore_model: str = ""

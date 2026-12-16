@@ -1,6 +1,6 @@
 # Search and ingestion benchmarks
 
-These measurements cover one machine and one library. [Aggregate results and SQL plans](../eval/results/phase6/) accompany the experiments. The [sample library](../demo/README.md) supports a smaller functional demonstration.
+The retrieval and systems experiments use separate libraries. The [aggregate results and SQL plans](../eval/results/systems/) cover the systems runs. The [sample library](../demo/README.md) supports a smaller functional demonstration.
 
 ## Retrieval and localization
 
@@ -69,11 +69,11 @@ The reaper skips locked rows so an unrelated expired lease can be recovered whil
 
 | Experiment | Driver | Recorded output |
 |---|---|---|
-| Fixed arrivals | [Load generator](../scripts/phase6_search_load.py) | [Unbounded](../eval/results/phase6/search_before_open.json) · [Six slots](../eval/results/phase6/search_after_open.json) |
-| Closed-loop clients | [Load generator](../scripts/phase6_search_load.py) | [Unbounded](../eval/results/phase6/search_before.json) · [Six slots](../eval/results/phase6/search_after.json) |
-| Ordered results | [Parity comparison](../scripts/phase6_search_parity.py) | [Counts](../eval/results/phase6/search_parity.json) |
-| Exact and approximate scans | [HNSW sweep](../scripts/phase6_vector_scale.py) · [Parallel scans](../scripts/phase6_dense_parallel.py) | [SQL plans](../eval/results/phase6/vector_scale.json) · [Parallelism](../eval/results/phase6/dense_parallel.json) |
-| Image batches | [Batch sweep](../scripts/phase6_image_batches.py) | [Timing and numerical differences](../eval/results/phase6/image_batches.json) |
-| Ingestion | [Upload check](../scripts/phase6_ingestion_smoke.py) | [Single upload](../eval/results/phase6/ingestion_smoke.json) · [Historical telemetry](../eval/results/phase6/ingestion_history.json) |
+| Fixed arrivals | [Load generator](../scripts/benchmark_search_load.py) | [Unbounded](../eval/results/systems/search_before_open.json) · [Six slots](../eval/results/systems/search_after_open.json) |
+| Closed-loop clients | [Load generator](../scripts/benchmark_search_load.py) | [Unbounded](../eval/results/systems/search_before.json) · [Six slots](../eval/results/systems/search_after.json) |
+| Ordered results | [Parity comparison](../scripts/check_search_parity.py) | [Counts](../eval/results/systems/search_parity.json) |
+| Exact and approximate scans | [HNSW sweep](../scripts/benchmark_dense_index.py) · [Parallel scans](../scripts/benchmark_dense_parallel.py) | [SQL plans](../eval/results/systems/vector_scale.json) · [Parallelism](../eval/results/systems/dense_parallel.json) |
+| Image batches | [Batch sweep](../scripts/benchmark_image_batches.py) | [Timing and numerical differences](../eval/results/systems/image_batches.json) |
+| Ingestion | [Upload check](../scripts/benchmark_ingestion_checkpoint.py) | [Single upload](../eval/results/systems/ingestion_smoke.json) · [Historical telemetry](../eval/results/systems/ingestion_history.json) |
 
 The fixed-rate driver used `--rates 6 15 --samples 60 --repetitions 2`, one warm API at a time and the same query order. Both vector experiments used cached query embeddings. The upload check used a synthetic clip and a running worker. The original library, evaluation queries, cached vectors and learned checkpoints are excluded, so exact replay requires additional data. Use the [local overload and recovery instructions](local-setup.md) to exercise these behaviors on the sample library.
