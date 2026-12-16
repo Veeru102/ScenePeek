@@ -1,7 +1,7 @@
 """Per-second evidence curves for one video: the inputs of the temporal grounding model.
 
-Shared by training (scripts/phase2_*.py) and serving (search/service.py) so the two can never
-drift. All curves are aligned with `ts` (seconds, ascending, ~1 fps).
+Training and serving share the same feature definitions. Curves align with `ts` in ascending
+seconds at approximately one sample per second.
 
     visual   cosine(SigLIP frame, SigLIP query)                       always present
     proj_k   frame . (P_k * query): a learned low-rank bilinear term  always present (from SQL)

@@ -44,7 +44,7 @@ seed-demo:
 	python3 scripts/seed_demo.py --url "$(DEMO_URL)"
 
 demo-overload:
-	backend/.venv/bin/python scripts/phase6_search_load.py "$(DEMO_OUT)" --label local-demo --url "$(DEMO_URL)" --query-file demo/queries.json --rates $(DEMO_RATES) --samples 60 --repetitions 1
+	backend/.venv/bin/python scripts/benchmark_search_load.py "$(DEMO_OUT)" --label local-demo --url "$(DEMO_URL)" --query-file demo/queries.json --rates $(DEMO_RATES) --samples 60 --repetitions 1
 
 demo-recovery:
 	cd backend && uv run --locked pytest -v tests/test_fencing.py::test_expired_checkpoint_upload_cannot_replace_new_owner_pointer tests/test_fencing.py::test_reaper_skips_a_fenced_row_and_recovers_other_jobs

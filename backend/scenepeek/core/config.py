@@ -45,9 +45,9 @@ class Settings(BaseSettings):
     frame_sample_fps: float = 1.0
     frame_max_width: int = 480
     keyframes_per_segment: int = 3
-    localizer: str = "dense"  # dense (held-out pre-registration 1) | segment | tempo (opt-in, prereg 3)
+    localizer: str = "dense"  # dense | segment | tempo (opt-in, prereg 3)
     tempo_model: str = ""  # models/tempo/<version>.npz, used when localizer = "tempo"
-    vscore_model: str = ""  # models/vscore/<version>.npz; "" keeps the Phase 1 video order
+    vscore_model: str = ""  # models/vscore/<version>.npz; empty keeps the default video order
     rescore_videos: int = 20
     dense_frames_enabled: bool = True  # 1 fps SigLIP embeddings for localisation (dense_frames)
 
@@ -82,7 +82,7 @@ class Settings(BaseSettings):
     search_candidates: int = 200
     search_max_inflight: int = Field(default=6, ge=0)
     rerank_top_k: int = 30
-    rerank_enabled: bool = False  # Phase 1: no measured benefit with dense localisation, ~60% of latency
+    rerank_enabled: bool = False  # disabled in the default dense retrieval configuration
     fusion_method: str = "weighted"  # weighted | rrf — weighted min-max measured +0.05 MRR on human queries
     rrf_k: int = 60
     weight_text: float = 1.0

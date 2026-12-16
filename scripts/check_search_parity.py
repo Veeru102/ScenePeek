@@ -6,7 +6,7 @@ import random
 from pathlib import Path
 
 import httpx
-from phase6_search_load import REPORT
+from benchmark_search_load import REPORT
 
 
 def signature(report):

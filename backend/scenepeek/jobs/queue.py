@@ -1,7 +1,7 @@
 """Postgres-backed durable job queue.
 
-Leasing uses `FOR UPDATE SKIP LOCKED` so any number of workers can pull concurrently without
-double-processing. Running jobs heartbeat; a reaper requeues jobs whose worker went silent.
+Workers claim available jobs using `FOR UPDATE SKIP LOCKED` and heartbeat while running.
+Expired leases can be retried. The publication fence rejects writes from a stale owner.
 """
 
 import random

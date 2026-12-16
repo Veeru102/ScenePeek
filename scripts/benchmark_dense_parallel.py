@@ -8,10 +8,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter
 
-from phase6_search_load import distribution
+from benchmark_search_load import distribution
+from sqlalchemy import create_engine, text
+
 from scenepeek.core.config import get_settings
 from scenepeek.search.candidates import _vec
-from sqlalchemy import create_engine, text
 
 ROOT = Path(__file__).resolve().parents[1]
 SCAN = """

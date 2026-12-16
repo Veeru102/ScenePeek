@@ -6,8 +6,8 @@ optional extra evidence curves), then grow spans around its peaks:
     smooth (Gaussian, sigma = 1 s) -> every local maximum p -> extend while the smoothed curve stays
     >= peak - delta * (peak - median) -> rank spans by mean inside minus mean outside -> NMS.
 
-This is the method of scripts/phase1_dense_siglip.py (`peak-span`), kept numerically identical so
-the dev/held-out numbers measured there are the numbers of the integrated system.
+The localization parity test compares this implementation with the offline peak-span reference
+used for the retrieval benchmarks.
 """
 
 from dataclasses import dataclass

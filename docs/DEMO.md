@@ -10,5 +10,5 @@ The [78-second recording](release-walkthrough.mp4) shows the earlier interface. 
 | 0:08–0:25 | Seek to the estimated interval and inspect evidence | Play past the slide change near 0:24 and open the timestamp |
 | 0:25–0:41 | Inspect candidate counts, inference wait and localization | Open **Engineering** and expand the retrieval trace |
 | 0:41–0:59 | Compare successful p95 and rejected requests at 15 requests/s | [Load test results](benchmarks.md#concurrent-search-and-overload-behavior) |
-| 0:59–1:12 | Recover a lease and reject a stale transcript pointer | [Worker recovery](local-setup.md#worker-recovery) |
-| 1:12–1:18 | Replay the examples locally | [Setup](../README.md#run-locally) and [overload exercise](local-setup.md#overload) |
+| 0:59–1:12 | Recover a lease and reject a stale transcript pointer | [Worker recovery](ingestion.md#recovery-tests) |
+| 1:12–1:18 | Replay the examples locally | [Setup](../README.md#run-locally) and [overload exercise](operations.md#run-a-local-load-comparison) |
